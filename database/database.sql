@@ -3,7 +3,7 @@ CREATE TABLE USER (
     name VARCHAR(100),
     username VARCHAR(20) UNIQUE,
     email TEXT UNIQUE,
-    password TEXT CHECK(length(password) >= 8),
+    password_hash TEXT NOT NULL,
     type INT CHECK(type >= 0 AND type <= 2),
 );
 
