@@ -1,5 +1,3 @@
-
-
 CREATE TABLE IF NOT EXISTS USER (
     id INT PRIMARY KEY,
     name VARCHAR(100),
@@ -40,6 +38,17 @@ CREATE TABLE IF NOT EXISTS CATEGORY (
     name VARCHAR(100) UNIQUE
 );
 
+CREATE TABLE IF NOT EXISTS LANGUAGE (
+    id INT PRIMARY KEY,
+    name TEXT UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS SERVICE_LANGUAGE (
+    service_id INT NOT NULL REFERENCES SERVICE(id),
+    language_id INT NOT NULL REFERENCES LANGUAGE(id),
+    PRIMARY KEY (service_id, language_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_username ON USER(username);
 CREATE INDEX IF NOT EXISTS idx_email ON USER(email);
 CREATE INDEX IF NOT EXISTS idx_service_category ON SERVICE(category);
@@ -52,6 +61,7 @@ CREATE INDEX IF NOT EXISTS idx_transaction_service ON TRANSACTIONS(service_id);
 CREATE INDEX IF NOT EXISTS idx_message_sender ON MESSAGE(sender_id);
 CREATE INDEX IF NOT EXISTS idx_message_receiver ON MESSAGE(receiver_id);
 CREATE INDEX IF NOT EXISTS idx_message_date ON MESSAGE(date);
+CREATE INDEX IF NOT EXISTS idx_service_language ON SERVICE_LANGUAGE(service_id);
 
 INSERT INTO CATEGORY (id, name) VALUES
 (1, 'Poetry'),
@@ -62,4 +72,17 @@ INSERT INTO CATEGORY (id, name) VALUES
 (6, 'Blog Posts'),
 (7, 'Social Media Content'),
 (8, 'Product Descriptions'),
-(9, 'Press Releases');
+(9, 'Press Releases'),
+(10, 'Translation');
+
+INSERT INTO LANGUAGE (id, name) VALUES
+(1, 'English'),
+(2, 'Spanish'),
+(3, 'French'),
+(4, 'German'),
+(5, 'Chinese'),
+(6, 'Japanese'),
+(7, 'Russian'),
+(8, 'Italian'),
+(9, 'Portuguese'),
+(10, 'Arabic');
