@@ -50,3 +50,14 @@ CREATE INDEX idx_transaction_service ON TRANSACTION(service_id);
 CREATE INDEX idx_message_sender ON MESSAGE(sender_id);
 CREATE INDEX idx_message_receiver ON MESSAGE(receiver_id);
 CREATE INDEX idx_message_date ON MESSAGE(date);
+
+INSERT INTO TABLE CATEGORY (id, name) VALUES
+(1, 'Poetry'),
+(2, 'News Articles'),
+(3, 'Short Stories'),
+(4, 'Essays'),
+(5, 'Technical Writing'),
+(6, 'Blog Posts'),
+(7, 'Social Media Content'),
+(8, 'Product Descriptions'),
+(9, 'Press Releases');
