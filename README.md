@@ -17,3 +17,7 @@ André
 - become a freelancer
 - client profile page
 - freelancer profile page
+
+NOVAS:
+- pagina para freelancer criar serviço novo
+- pagina de pedidos de orders para freelancers aceitarem ou negarem
