@@ -20,4 +20,4 @@ André
 
 NOVAS:
 - pagina para freelancer criar serviço novo
-- pagina de pedidos de orders para freelancers aceitarem ou negarem
+- pagina para freelancer editar serviço
