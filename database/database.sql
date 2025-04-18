@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS USER (
     email TEXT UNIQUE,
     password_hash TEXT NOT NULL,
     type INT CHECK(type >= 0 AND type <= 2)
+    motivation TEXT
 );
 
 CREATE TABLE IF NOT EXISTS SERVICE (
