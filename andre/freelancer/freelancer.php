@@ -1,19 +1,11 @@
 <?php
-session_start(); 
-
+//acho que temos q usar session_start() para guardar o id do user no login e depois usar aqui
+//nao temos id
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         // Conexão com o banco de dados
         $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-        // nao sei se esta a funcionar
-        $userId = $_SESSION['user_id'] ?? null;
-
-        if (!$userId) {
-            header("Location: ../login/login.php");
-            exit();
-        }
 
         $motivation = trim($_POST['motivation']);
 
@@ -23,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
 
         //provisorio
-        header("Location: freelancer.php?success=1");
+        header("Location: freelancer.php");
         exit();
     } catch (PDOException $e) {
         die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));

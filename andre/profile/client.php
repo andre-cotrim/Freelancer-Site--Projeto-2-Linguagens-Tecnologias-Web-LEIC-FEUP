@@ -11,13 +11,13 @@ try {
     $stmt->execute();
     $freelancer = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    /* para depois
-        if (!$userId) {
+    //para depois
+        /* if (!$userId) {
             // Redireciona para a página de login se o usuário não estiver logado
             header("Location: ../login/login.php");
             exit();
-        }
-    */
+        } */
+   
 
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));

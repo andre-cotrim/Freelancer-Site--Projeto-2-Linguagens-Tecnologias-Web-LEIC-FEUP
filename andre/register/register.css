@@ -17,9 +17,8 @@
     background-color: white;
     padding: 2.5rem;
     border-radius: 0.75rem;
-    max-width: 25rem;
-    width: 100%;
-    box-shadow: 0 8px 16px black;
+    width: 70rem;
+    box-shadow: 0 0.5rem 1rem black;
     margin-left: auto; 
     margin-right: 5%;
   }
@@ -64,7 +63,10 @@
   
   button[type="submit"]:hover {
     background-color: #d64a00;
-  }
+    transform: scale(1.05); 
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2); 
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; 
+}
   
   fieldset {
     border: none;
