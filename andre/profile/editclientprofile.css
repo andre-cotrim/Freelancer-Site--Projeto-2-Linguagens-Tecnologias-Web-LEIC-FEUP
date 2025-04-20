@@ -1,53 +1,98 @@
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 20px;
+    background-color: #f5f5f5;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    margin: 0;
 }
 
 .profile-container {
+    border: 0.125rem solid black; /* 2px convertido para rem */
+    border-radius: 2.5rem; /* 40px convertido para rem */
+    padding: 3.75rem 3.125rem; /* 60px 50px convertido para rem */
+    width: 37.5rem; /* 600px convertido para rem */
     background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    max-width: 600px;
-    width: 100%;
+    box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1); /* 4px 10px convertido para rem */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    position: relative;
 }
 
 h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.8rem;
+    font-size: 1.875rem; /* 30px convertido para rem */
+    font-weight: bold;
+    margin-bottom: 1.875rem; /* 30px convertido para rem */
     color: #333;
 }
 
-.profile-section {
-    margin-bottom: 20px;
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* 20px convertido para rem */
 }
 
 label {
-    display: block;
-    margin-bottom: 5px;
+    font-size: 1.125rem; /* 18px convertido para rem */
     font-weight: bold;
-    color: #555;
+    text-align: left;
+    margin-bottom: 0.3125rem; /* 5px convertido para rem */
 }
 
-.submit-button {
-    background-color: orange;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+input[type="text"], select {
     width: 100%;
+    padding: 0.625rem; /* 10px convertido para rem */
+    border: 0.0625rem solid #ccc; /* 1px convertido para rem */
+    border-radius: 0.625rem; /* 10px convertido para rem */
+    font-size: 1rem; /* 16px convertido para rem */
+    font-family: Arial, sans-serif;
+    box-shadow: inset 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.1); /* 1px 3px convertido para rem */
 }
 
-.submit-button:hover {
-    background-color: #0056b3;
+input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0.3125rem rgba(0, 123, 255, 0.5); /* 5px convertido para rem */
+}
+
+button.submit-button {
+    background-color: #f25c05;
+    color: white;
+    padding: 0.9375rem 1.25rem; /* 15px 20px convertido para rem */
+    border: none;
+    border-radius: 0.625rem; /* 10px convertido para rem */
+    font-size: 1.125rem; /* 18px convertido para rem */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button.submit-button:hover {
+    background-color: #d64a00;
+    transform: scale(1.05);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2); /* 8px 16px convertido para rem */
+}
+
+button.submit-button:active {
+    background-color: #b33e00;
+    transform: scale(0.95);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2); /* 4px 8px convertido para rem */
+}
+
+input[type="file"] {
+    font-size: 1rem;
+    margin-top: 10px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    border-color: #007bff;
+    background-color: #f0f8ff;
 }

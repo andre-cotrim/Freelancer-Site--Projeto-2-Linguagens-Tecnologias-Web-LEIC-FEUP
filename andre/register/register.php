@@ -33,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message = "✖ O username ou email já estão em uso.";
             } else {
                 $hashedPassword = password_hash($password, PASSWORD_DEFAULT); //nao fazer assim-> ppt
+                //nao estamos a defenir id
                 $stmt = $pdo->prepare("INSERT INTO USER (name, username, email, password_hash, type) VALUES (:name, :username, :email, :password_hash, 0)"); //confirmar type
                 $stmt->bindParam(':name', $name);
                 $stmt->bindParam(':username', $username);

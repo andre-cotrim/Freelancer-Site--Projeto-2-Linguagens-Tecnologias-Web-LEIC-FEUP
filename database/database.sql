@@ -4,8 +4,13 @@ CREATE TABLE IF NOT EXISTS USER (
     username VARCHAR(20) UNIQUE,
     email TEXT UNIQUE,
     password_hash TEXT NOT NULL,
-    type INT CHECK(type >= 0 AND type <= 2)
-    motivation TEXT
+    type INT CHECK(type >= 0 AND type <= 2),
+    motivation TEXT,
+    profile_pic TEXT DEFAULT 'default_profile_pic.png',
+    bio TEXT DEFAULT 'No bio available',
+    location TEXT DEFAULT 'Not specified',
+    timezone TEXT DEFAULT  'UTC',
+    rating INTEGER CHECK(rating >= 0 AND rating <= 5) DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS SERVICE (
@@ -63,7 +68,7 @@ CREATE INDEX IF NOT EXISTS idx_message_sender ON MESSAGE(sender_id);
 CREATE INDEX IF NOT EXISTS idx_message_receiver ON MESSAGE(receiver_id);
 CREATE INDEX IF NOT EXISTS idx_message_date ON MESSAGE(date);
 CREATE INDEX IF NOT EXISTS idx_service_language ON SERVICE_LANGUAGE(service_id);
-
+/* 
 INSERT INTO CATEGORY (id, name) VALUES
 (1, 'Poetry'),
 (2, 'News Articles'),
@@ -87,3 +92,4 @@ INSERT INTO LANGUAGE (id, name) VALUES
 (8, 'Italian'),
 (9, 'Portuguese'),
 (10, 'Arabic');
+ */
