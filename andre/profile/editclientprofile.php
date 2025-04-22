@@ -1,32 +1,61 @@
 <?php
+
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login/login.php");
+    exit();
+}
 try {
-    // Conexão com o banco de dados
+
     $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Obter o nome do cliente (via GET) -> por enquanto para teste, usar id dps
-    $clientName = $_GET['name'] ?? '';
+    $id = $_SESSION['user_id'];
 
-    // Verificar se o parâmetro "name" foi fornecido
-    if (empty($clientName)) {
-        die("Parâmetro 'name' não fornecido.");
-    }
-
-    $stmt = $pdo->prepare("SELECT name, username FROM USER WHERE name = :name"); //falta location e profile_pic
-    $stmt->bindParam(':name', $clientName, PDO::PARAM_STR); 
+    $stmt = $pdo->prepare("SELECT name, username, location, profile_pic FROM USER WHERE id = :id");
+    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();
     $client = $stmt->fetch(PDO::FETCH_ASSOC);
-
 
     if (!$client) {
         die("Cliente não encontrado.");
     }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name = trim($_POST['name']);
+        $username = trim($_POST['username']);
+        $location = trim($_POST['location']);
+        //falta profilepic
+    
+        //nao testado
+        $stmt = $pdo->prepare("SELECT id FROM USER WHERE username = :username AND id != :id");
+        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($existingUser) {
+            die("Erro: O nome de usuário já está em uso. Escolha outro."); // talvez fazer como message
+        }
+        
+        // Atualizar os dados no banco de dados
+        $stmt = $pdo->prepare("UPDATE USER SET name = :name, username = :username, location = :location WHERE id = :id");
+        $stmt->bindParam(':name', $name, PDO::PARAM_STR);
+        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+        $stmt->bindParam(':location', $location, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Redirecionar após salvar as alterações
+        header("Location: client.php");
+        exit();
+    }
+
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
 }
 ?>
 
-<!-- ta a dar um erro qq da base de dados -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,7 +67,7 @@ try {
 <body>
     <div class="profile-container">
         <h1>Edit Client Profile</h1>
-        <form action="saveclientprofile.php?name=<?= htmlspecialchars($clientName) ?>" method="POST" enctype="multipart/form-data">
+        <form action="editclientprofile.php" method="POST">
             <label for="name">Name:</label>
             <input type="text" id="name" name="name" value="<?= htmlspecialchars($client['name']) ?>" required>
             
@@ -49,7 +78,7 @@ try {
                 <input type="text" id="location" name="location" value="<?= htmlspecialchars($client['location']) ?>">
 
                 <label for="profile_picture">Profile Picture:</label>
-                <img src="<?= htmlspecialchars($client['profile_pic']) ?>" alt="" style="width: 120px; height: 120px; border-radius: 50%; margin-bottom: 10px;">
+                <img src="<?= $client['profile_pic']?>" alt="">
 
             <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
 

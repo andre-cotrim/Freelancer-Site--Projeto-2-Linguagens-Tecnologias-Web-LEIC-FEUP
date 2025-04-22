@@ -1,10 +1,10 @@
 CREATE TABLE IF NOT EXISTS USER (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(100),
     username VARCHAR(20) UNIQUE,
     email TEXT UNIQUE,
     password_hash TEXT NOT NULL,
-    type INT CHECK(type >= 0 AND type <= 2),
+    type INTEGER CHECK(type >= 0 AND type <= 2),
     motivation TEXT,
     profile_pic TEXT DEFAULT 'default_profile_pic.png',
     bio TEXT DEFAULT 'No bio available',
@@ -14,44 +14,44 @@ CREATE TABLE IF NOT EXISTS USER (
 );
 
 CREATE TABLE IF NOT EXISTS SERVICE (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     description TEXT,
-    category INT NOT NULL REFERENCES CATEGORY(id),
+    category INTEGER NOT NULL REFERENCES CATEGORY(id),
     price DECIMAL(10, 2) NOT NULL CHECK(price > 0),
-    max_delivery_time_days INT CHECK(max_delivery_time_days >= 0),
-    min_delivery_time_days INT CHECK(min_delivery_time_days >= 0),
+    max_delivery_time_days INTEGER CHECK(max_delivery_time_days >= 0),
+    min_delivery_time_days INTEGER CHECK(min_delivery_time_days >= 0),
     images TEXT,
-    provider_id INT NOT NULL REFERENCES USER(id)
+    provider_id INTEGER NOT NULL REFERENCES USER(id)
 );
 
 CREATE TABLE IF NOT EXISTS TRANSACTIONS (
-    id INT PRIMARY KEY,
-    buyer_id INT NOT NULL REFERENCES USER(id),
-    service_id INT NOT NULL REFERENCES SERVICE(id),
+    id INTEGER PRIMARY KEY,
+    buyer_id INTEGER NOT NULL REFERENCES USER(id),
+    service_id INTEGER NOT NULL REFERENCES SERVICE(id),
     date DATETIME
 );
 
 CREATE TABLE IF NOT EXISTS MESSAGE (
-    id INT PRIMARY KEY,
-    sender_id INT NOT NULL REFERENCES USER(id),
-    receiver_id INT NOT NULL REFERENCES USER(id),
+    id INTEGER PRIMARY KEY,
+    sender_id INTEGER NOT NULL REFERENCES USER(id),
+    receiver_id INTEGER NOT NULL REFERENCES USER(id),
     content TEXT,
     date DATETIME
 );
 
 CREATE TABLE IF NOT EXISTS CATEGORY (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     name VARCHAR(100) UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS LANGUAGE (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     name TEXT UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS SERVICE_LANGUAGE (
-    service_id INT NOT NULL REFERENCES SERVICE(id),
-    language_id INT NOT NULL REFERENCES LANGUAGE(id),
+    service_id INTEGER NOT NULL REFERENCES SERVICE(id),
+    language_id INTEGER NOT NULL REFERENCES LANGUAGE(id),
     PRIMARY KEY (service_id, language_id)
 );
 

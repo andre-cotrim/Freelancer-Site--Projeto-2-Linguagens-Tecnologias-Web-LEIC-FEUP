@@ -1,23 +1,24 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login/login.php");
+    exit();
+}
+
 try {
     $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $userId = $_SESSION['user_id'];
 
-    //em get por enquanto
-    $freelancerId = $_GET['id'] ?? 1; // Substitua "1" pelo ID padrão ou fornecido
-
-    $stmt = $pdo->prepare("SELECT name, username FROM USER WHERE id = :id");
-    $stmt->bindParam(':id', $freelancerId, PDO::PARAM_INT);
+    // Buscar os dados do cliente no banco de dados
+    $stmt = $pdo->prepare("SELECT name, username, location, rating, profile_pic FROM USER WHERE id = :id");
+    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
     $stmt->execute();
-    $freelancer = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    //para depois
-        /* if (!$userId) {
-            // Redireciona para a página de login se o usuário não estiver logado
-            header("Location: ../login/login.php");
-            exit();
-        } */
-   
+    $client = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$client) {
+        die("Erro: Cliente não encontrado.");
+    }
 
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
@@ -35,15 +36,13 @@ try {
 <body>
     <div>
     <a href="editclientprofile.php" class="edit-icon">✏️</a>
-        <img src="<?= htmlspecialchars($client['profile_pic'] ?? 'default-profile.png') ?>" alt="">
-        <h2 id="name"><?= htmlspecialchars($client['name']) ?></h2>
-        <h2 id="username"><?= htmlspecialchars($client['username']) ?></h2>
-        <h3>Bio:</h3>
-        <p id="bio"><?= htmlspecialchars($client['bio'] ?? 'No bio available.') ?></p>
+        <img src="<?= $client['profile_pic'] ?? 'default-profile.png' ?>" alt="">
+        <h2 id="name"><?= $client['name'] ?></h2>
+        <h2 id="username"><?=$client['username'] ?></h2>
         <h3>Location:</h3>
-        <p id="location"><?= htmlspecialchars($client['location'] ?? 'No location set.') ?></p>
+        <p id="location"><?= $client['location'] ?? 'No location set.' ?></p>
         <h3>Rating:</h3>
-        <p id="rating"><?= htmlspecialchars($client['rating'] ?? 'No rating available.') ?></p>
+        <p id="rating"><?= $client['rating'] ?? 'No rating available.' ?></p> <!-- fazer uma cena de estrelas dps -->
     </div>
 </body>
 </html>

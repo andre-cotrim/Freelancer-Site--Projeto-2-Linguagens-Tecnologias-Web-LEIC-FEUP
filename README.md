@@ -21,3 +21,4 @@ André
 - edit freelancer profile
 
 pagina principal->mudar entre freelancer e profile acccont
+chat

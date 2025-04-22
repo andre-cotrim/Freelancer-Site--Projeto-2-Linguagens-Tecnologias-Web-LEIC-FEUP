@@ -1,4 +1,5 @@
 <?php
+
 $message = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -37,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bindParam(':password_hash', $hashedPassword);
                 $stmt->execute();
 
-                header("Location:../login/login.php?success=1"); //fazer assim?
+                header("Location:../login/login.php?success=1"); //fazer assim? -> usar http_referer
                 exit();
             }
         }
@@ -63,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Welcome! Create your account to get started</h1>
     <form action="register.php" method="POST">
         <fieldset>
-            <legend>Login</legend>
+            <legend>Register</legend>
     <label for="name">Name</label>
     <input type="text" id="name" name="name" required>
     <label for="username">Username</label>
@@ -78,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="message">
     <?php if (!empty($message)): ?>
     <div class="message">
-        <?= htmlspecialchars($message) ?>
+        <?= htmlspecialchars($message) ?> <!-- nao serve -->
     </div>
 <?php endif; ?>
 <a href="../login/login.php"  class="login-link" >I have account already</a>

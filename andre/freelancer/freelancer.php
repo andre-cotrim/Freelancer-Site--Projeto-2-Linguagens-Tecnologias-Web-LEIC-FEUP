@@ -1,27 +1,33 @@
 <?php
-//acho que temos q usar session_start() para guardar o id do user no login e depois usar aqui
-//nao temos id
+session_start();
+
+if (!isset($_SESSION['user_id'])) { 
+    header("Location: ../login/login.php");
+    exit();
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        // Conexão com o banco de dados
         $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        $motivation = trim($_POST['motivation']);
+        $motivation = $_POST['motivation'];
+
+        $id = $_SESSION['user_id'];
 
         $stmt = $pdo->prepare("UPDATE USER SET motivation = :motivation WHERE id = :id");
-        $stmt->bindParam(':motivation', $motivation);
-        $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+        $stmt->bindParam(':motivation', $motivation, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
-        //provisorio
-        header("Location: freelancer.php");
+        /* header */
         exit();
     } catch (PDOException $e) {
         die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,4 +49,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </body>
 </html>
 
-<!-- tenho que editar tendo em conta a nova base de dados pa pedir mais coisas  e acabar php aqui-->
