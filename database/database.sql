@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS USER (
     profile_pic TEXT DEFAULT 'default_profile_pic.png',
     bio TEXT DEFAULT 'No bio available',
     location TEXT DEFAULT 'Not specified',
-    timezone TEXT DEFAULT  'UTC',
+    timezone TEXT DEFAULT  'Not specified'
     rating INTEGER CHECK(rating >= 0 AND rating <= 5) DEFAULT 0
 );
 

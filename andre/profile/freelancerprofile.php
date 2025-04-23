@@ -1,22 +1,27 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login/login.php");
+    exit();
+}
+
 try {
-    $pdo = new PDO('sqlite:/home/andrecotrim/Desktop/programação/2a2s/ltw/ltw-project-ltw05g03/database/database.db');
+    $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    //em get por enquanto
-    $freelancerId = $_GET['id'] ?? 1; // Substitua "1" pelo ID padrão ou fornecido
+    $id = $_SESSION['user_id'];
 
-    $stmt = $pdo->prepare("SELECT name, username FROM USER WHERE id = :id");
-    $stmt->bindParam(':id', $freelancerId, PDO::PARAM_INT);
+    $stmt = $pdo->prepare("SELECT name, username, bio, location, timezone, rating FROM USER WHERE id = :id");
+    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();
     $freelancer = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    //provisorio -> copiar funçao de client
     if (!$freelancer) {
-        $freelancer = ['name' => 'Unknown', 'username' => 'Unknown']; 
+        die("Erro: Freelancer não encontrado.");
     }
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
+    die("Erro ao conectar ao banco de dados: " . e->getMessage());
 }
 ?>
 
@@ -32,13 +37,24 @@ try {
     <div>
         <a href="editfreelancerprofile.php" class="edit-icon">✏️</a>
         <img src="" alt="">
-        <h2 id="name"><?= htmlspecialchars($freelancer['name']) ?></h2>
-        <h2 id="username"><?= htmlspecialchars($freelancer['username']) ?></h2>
+        <h2 id="name"><?= $freelancer['name'] ?></h2>
+        <h2 id="username"><?= $freelancer['username'] ?></h2>
         <label for="bio">Bio:</label>
-        <div id="bio"> </div>
-        <h2 id="location">Location:</h2>
-        <h2 id = "fuso">Fuso horário:</h2>
-        <h2 id= "rating">Rating do Freelancer:</h2>
+        <div id="bio"><?= $freelancer['bio']  ?></div>
+        <h2 id="location">Location: <?= $freelancer['location'] ?></h2>
+        <h2 id="timezone">Online: <?=$freelancer['timezone'] ?></h2>
+        <h2 id="rating">Rating: 
+            <?php
+            $rating = $freelancer['rating'] ?? 0;
+            for ($i = 1; $i <= 5; $i++) {
+                if ($i <= $rating) {
+                    echo '⭐'; // Estrela preenchida
+                } else {
+                    echo '☆'; // Estrela vazia
+                }
+            }
+            ?>
+        </h2>
     </div>
 </body>
 </html>

@@ -9,85 +9,83 @@ body {
   }
   
   div {
-    border: 2px solid black;
-    border-radius: 40px;
-    padding: 60px 50px;
-    width: 600px;
-    height: 750px;
+    border: 0.2rem solid black;
+    border-radius: 3rem;
+    padding: 4rem 3rem;
+    width: 38rem;
+    height: 47rem;
     text-align: center;
     background-color: white;
     display: flex;
     flex-direction: column;
     justify-content: start;
     position: relative;
-  }
-  
-  img {
-    width: 120px;
-    height: 120px;
-    border: 3px solid black;
+}
+
+img {
+    width: 7rem;
+    height: 7rem;
+    border: 0.2rem solid black;
     border-radius: 50%;
     object-fit: cover;
-    margin: 0 auto 30px;
-  }
-  
-  h2 {
-    margin: 15px 0;
-  }
-  
-  h2:nth-of-type(1) {
-    font-size: 30px;
+    margin: 0 auto 2rem;
+}
+
+h2 {
+    margin: 1rem 0;
+}
+
+h2:nth-of-type(1) {
+    font-size: 2rem;
     font-weight: bold;
-  }
-  
-  h2:nth-of-type(2) {
-    font-size: 26px;
+}
+
+h2:nth-of-type(2) {
+    font-size: 2rem;
     font-weight: bold;
     color: #444;
-    margin-bottom: 30px;
-  }
-  
-  h2:nth-of-type(3),
-  h2:nth-of-type(4),
-  h2:nth-of-type(5){
-    font-size: 22px;
-    margin: 20px 0;
+    margin-bottom: 2rem;
+}
+
+h2:nth-of-type(3),
+h2:nth-of-type(4),
+h2:nth-of-type(5) {
+    font-size: 1rem;
+    margin: 1rem 0;
     text-align: left;
-  }
-  
-  
-  label {
+}
+
+label {
     display: block;
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
     text-align: left;
     font-weight: bold;
-  }
-  
-  #bio {
+}
+
+#bio {
     width: 100%;
-    height: 120px;
-    border: 2px solid black;
-    border-radius: 25px;
-    padding: 15px;
-    font-size: 16px;
+    height: 7rem;
+    border: 0.2rem solid black;
+    border-radius: 2rem;
+    padding: 1rem;
+    font-size: 1rem;
     resize: none;
     box-sizing: border-box;
     outline: none;
     background-color: #fff;
-  }
-  
-  a.edit-icon {
+}
+
+a.edit-icon {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 28px;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
     text-decoration: none;
     cursor: pointer;
     transition: transform 0.2s ease;
-  }
-  
-  a.edit-icon:hover {
+}
+
+a.edit-icon:hover {
     transform: scale(1.2);
-  }
-  
+}

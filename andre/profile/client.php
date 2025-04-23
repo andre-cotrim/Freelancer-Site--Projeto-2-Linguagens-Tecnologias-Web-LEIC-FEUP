@@ -40,9 +40,20 @@ try {
         <h2 id="name"><?= $client['name'] ?></h2>
         <h2 id="username"><?=$client['username'] ?></h2>
         <h3>Location:</h3>
-        <p id="location"><?= $client['location'] ?? 'No location set.' ?></p>
+        <p id="location"><?= $client['location'] ?></p>
         <h3>Rating:</h3>
-        <p id="rating"><?= $client['rating'] ?? 'No rating available.' ?></p> <!-- fazer uma cena de estrelas dps -->
+        <h2 id="rating">Rating: 
+            <?php
+            $rating = $freelancer['rating'] ?? 0;
+            for ($i = 1; $i <= 5; $i++) {
+                if ($i <= $rating) {
+                    echo '⭐'; // Estrela preenchida
+                } else {
+                    echo '☆'; // Estrela vazia
+                }
+            }
+            ?>
+        </h2>
     </div>
 </body>
 </html>

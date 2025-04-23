@@ -1,32 +1,55 @@
 <?php
+session_start();
+
+//confirmar se é freelancer
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login/login.php");
+    exit();
+}
+
 try {
-    // Conexão com o banco de dados
     $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Obter o nome do freelancer (via GET) -> por enquanto para teste, usar id depois
-    $freelancerName = $_GET['name'] ?? '';
+    $id = $_SESSION['user_id'];
 
-    // Verificar se o parâmetro "name" foi fornecido
-    if (empty($freelancerName)) {
-        die("Parâmetro 'name' não fornecido.");
-    }
-
-    // Buscar os dados do freelancer
-    $stmt = $pdo->prepare("SELECT name, username FROM USER WHERE name = :name"); /* bio, location, profile_pic */
-    $stmt->bindParam(':name', $freelancerName, PDO::PARAM_STR);
+    $stmt = $pdo->prepare("SELECT name, username, bio, location, profile_pic FROM USER WHERE id = :id");
+    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();
     $freelancer = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Se o freelancer não for encontrado, interrompe a execução
     if (!$freelancer) {
         die("Freelancer não encontrado.");
     }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name = trim($_POST['name']);
+        $username = trim($_POST['username']);
+        $bio = trim($_POST['bio']);
+        $location = trim($_POST['location']);
+        $profilePic = $freelancer['profile_pic']; 
 
-    // Definir valores padrão para bio, location e profile_pic, se estiverem ausentes
-    $freelancer['bio'] = $freelancer['bio'] ?? 'No bio available';
-    $freelancer['location'] = $freelancer['location'] ?? 'Not specified';
-    $freelancer['profile_pic'] = $freelancer['profile_pic'] ?? 'default-profile.png';
+        // Verificar se o novo username já existe na base de dados
+        $stmt = $pdo->prepare("SELECT id FROM USER WHERE username = :username AND id != :id");
+        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($existingUser) {
+            die("Erro: O nome de usuário já está em uso. Escolha outro.");
+        }
+
+        $stmt = $pdo->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location WHERE id = :id");
+        $stmt->bindParam(':name', $name, PDO::PARAM_STR);
+        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+        $stmt->bindParam(':bio', $bio, PDO::PARAM_STR);
+        $stmt->bindParam(':location', $location, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        header("Location: freelancerprofile.php"); // meter uma mensagem também
+        exit();
+    }
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
 }
@@ -43,22 +66,21 @@ try {
 <body>
     <div class="profile-container">
         <h1>Edit Freelancer Profile</h1>
-        <form action="savefreelancerprofile.php?name=<?= htmlspecialchars($freelancerName) ?>" method="POST" enctype="multipart/form-data">
+        <form action="editfreelancerprofile.php" method="POST">
             <label for="name">Name:</label>
-            <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer['name']) ?>" required>
+            <input type="text" id="name" name="name" value="<?= $freelancer['name'] ?>" required>
             
             <label for="username">Username:</label>
-            <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer['username']) ?>" required>
+            <input type="text" id="username" name="username" value="<?= $freelancer['username'] ?>" required>
 
             <label for="bio">Bio:</label>
-            <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($freelancer['bio']) ?></textarea>
+            <textarea id="bio" name="bio" rows="5"><?= $freelancer['bio'] ?></textarea>
 
             <label for="location">Location:</label>
-            <input type="text" id="location" name="location" value="<?= htmlspecialchars($freelancer['location']) ?>">
+            <input type="text" id="location" name="location" value="<?= $freelancer['location'] ?>">
 
             <label for="profile_picture">Profile Picture:</label>
-            <img src="<?= htmlspecialchars($freelancer['profile_pic']) ?>" alt="Profile Picture" style="width: 120px; height: 120px; border-radius: 50%; margin-bottom: 10px;">
-            <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
+            <img src="<?= $freelancer['profile_pic']?>" alt="">
 
             <button type="submit" class="submit-button">Save Changes</button>
         </form>
