@@ -17,8 +17,10 @@ André
 - become a freelancer
 - client profile page
 - freelancer profile page
-- edit client profile
-- edit freelancer profile
+
 
 pagina principal->mudar entre freelancer e profile acccont
 chat
+NOVAS:
+- pagina para freelancer criar serviço novo
+- pagina para freelancer editar serviço

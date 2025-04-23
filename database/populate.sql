@@ -1,0 +1,132 @@
+INSERT INTO CATEGORY (id, name) VALUES
+(1, 'Poetry'),
+(2, 'News Articles'),
+(3, 'Short Stories'),
+(4, 'Essays'),
+(5, 'Technical Writing'),
+(6, 'Blog Posts'),
+(7, 'Social Media Content'),
+(8, 'Product Descriptions'),
+(9, 'Press Releases'),
+(10, 'Translation');
+
+INSERT INTO LANGUAGE (id, name) VALUES
+(1, 'English'),
+(2, 'Spanish'),
+(3, 'French'),
+(4, 'German'),
+(5, 'Chinese'),
+(6, 'Japanese'),
+(7, 'Russian'),
+(8, 'Italian'),
+(9, 'Portuguese'),
+(10, 'Arabic');
+
+-- freelancers
+INSERT INTO USER (id, name, username, email, password_hash, type) VALUES
+(1, 'Alice Fontaine', 'alicewrites', 'alice@example.com', '$2y$10$lMnOpYz', 1),
+(2, 'Marcus Li', 'marcuswords', 'marcus@example.com', '$2y$10$bcdefghi', 1),
+(3, 'Jenna Novak', 'jennastories', 'jenna@example.com', '$2y$10$890abcd', 1),
+(4, 'Tom Elridge', 'tomclient', 'tom@example.com', '$2y$10$hashedclientpass1234567890abcdefgHIJKL', 0),
+(5, 'Lucía Gomez', 'luciabuyer', 'lucia@example.com', '$2y$10$hashedclientpass9876543210ZYXWVUTSRQ', 0),
+(6, 'Sandra Kim', 'sandrak', 'sandra@example.com', '$2y$10$hash6', 1),
+(7, 'Diego Ramos', 'diegor', 'diego@example.com', '$2y$10$hash7', 1),
+(8, 'Chloe Zhang', 'chloe_z', 'chloe@example.com', '$2y$10$hash8', 0),
+(9, 'Mikael Sorensen', 'mikaels', 'mikael@example.com', '$2y$10$hash9', 0),
+(10, 'Priya Mehta', 'priyam', 'priya@example.com', '$2y$10$hash10', 2),
+(11, 'Arjun Patel', 'arjunp', 'arjun@example.com', '$2y$10$hash11', 1),
+(12, 'Fatima Noor', 'fatiman', 'fatima@example.com', '$2y$10$hash12', 1),
+(13, 'Igor Volkov', 'igorv', 'igor@example.com', '$2y$10$hash13', 0),
+(14, 'Giulia Rossi', 'giuliar', 'giulia@example.com', '$2y$10$hash14', 0),
+(15, 'Yuki Tanaka', 'yukit', 'yuki@example.com', '$2y$10$hash15', 2);
+
+
+INSERT INTO SERVICE (id, description, category, price, max_delivery_time_days, min_delivery_time_days, image_path, provider_id) VALUES
+(1, 'I will write a custom romantic poem for your special someone', 1, 25.00, 3, 1, 'images/poem1.jpg', 1),
+(2, 'Craft compelling news articles based on current events or your input', 2, 40.00, 5, 2, 'images/news1.jpg', 2),
+(3, 'Short fictional stories with strong characters and plot twists', 3, 60.00, 7, 3, 'images/story1.jpg', 3),
+(4, 'Technical documentation and how-to guides for your product', 5, 100.00, 10, 4, 'images/tech1.jpg', 2),
+(5, 'Engaging blog posts for your business or personal brand', 6, 50.00, 5, 2, 'images/blog1.jpg', 6),
+(6, 'Creative social media content for various platforms', 7, 30.00, 3, 1, 'images/social1.jpg', 7),
+(7, 'Detailed product descriptions optimized for SEO', 8, 45.00, 4, 2, 'images/product1.jpg', 6),
+(8, 'Professional press releases to promote your events', 9, 70.00, 6, 3, 'images/press1.jpg', 1),
+(9, 'Essay writing on academic or general topics', 4, 80.00, 7, 5, 'images/essay1.jpg', 11),
+(10, 'Accurate translation services from English to Spanish', 10, 55.00, 4, 2, 'images/translate1.jpg', 12),
+(11, 'News summaries in French and English', 2, 35.00, 4, 2, 'images/news2.jpg', 2),
+(12, 'Writing compelling short stories in multiple genres', 3, 65.00, 6, 3, 'images/story2.jpg', 3),
+(13, 'Bilingual poetry writing in English and Japanese', 1, 90.00, 5, 3, 'images/poem2.jpg', 7),
+(14, 'Technical whitepapers and research documentation', 5, 120.00, 10, 6, 'images/tech2.jpg', 2);
+
+INSERT INTO SERVICE_LANGUAGE (service_id, language_id) VALUES
+(1, 1),
+(2, 1), (2, 2),
+(3, 1), (3, 3),
+(4, 1), (4, 4),
+(5, 1),
+(6, 1), (6, 2),
+(7, 1),
+(8, 1), (8, 4),
+(9, 1),
+(10, 1), (10, 2),
+(11, 1), (11, 3),
+(12, 1), (12, 3), (12, 5),
+(13, 1), (13, 6),
+(14, 1), (14, 4);
+
+INSERT INTO ORDERS (id, buyer_id, service_id, placed_date, service_language, status) VALUES
+(1, 5, 1, '2023-10-01 10:00:00', 2, 0),
+(2, 4, 2, '2023-10-02 11:00:00', 2, 0),
+(3, 5, 3, '2023-10-03 12:00:00', 2, 3),
+(4, 8, 4, '2023-10-04 14:00:00', 4, 1),
+(5, 9, 5, '2023-10-05 15:00:00', 1, 0),
+(6, 13, 6, '2023-10-06 16:00:00', 1, 1),
+(7, 14, 7, '2023-10-07 17:00:00', 1, 3),
+(8, 9, 8, '2023-10-08 18:00:00', 1, 2),
+(9, 13, 9, '2023-10-09 19:00:00', 1, 0),
+(10, 4, 10, '2023-10-10 20:00:00', 2, 1),
+(11, 5, 11, '2023-10-11 21:00:00', 3, 0),
+(12, 14, 12, '2023-10-12 22:00:00', 3, 2),
+(13, 13, 13, '2023-10-13 23:00:00', 6, 2),
+(14, 5, 1, '2023-10-14 09:00:00', 2, 1),
+(15, 9, 1, '2023-10-15 09:30:00', 1, 2),
+(16, 13, 1, '2023-10-16 10:00:00', 2, 0),
+(17, 8, 2, '2023-10-17 11:00:00', 1, 1),
+(18, 14, 2, '2023-10-18 11:30:00', 2, 3),
+(19, 4, 11, '2023-10-19 12:00:00', 1, 0),
+(20, 4, 3, '2023-10-20 13:00:00', 1, 1),
+(21, 5, 3, '2023-10-21 13:30:00', 3, 2),
+(22, 14, 12, '2023-10-22 14:00:00', 1, 3),
+(23, 13, 5, '2023-10-23 15:00:00', 1, 2),
+(24, 9, 7, '2023-10-24 16:00:00', 1, 0),
+(25, 14, 5, '2023-10-25 17:00:00', 1, 1),
+(26, 4, 6, '2023-10-26 18:00:00', 1, 1),
+(27, 5, 6, '2023-10-27 19:00:00', 2, 0),
+(28, 8, 13, '2023-10-28 20:00:00', 6, 2),
+(29, 4, 9, '2023-10-29 21:00:00', 1, 0),
+(30, 5, 9, '2023-10-30 22:00:00', 1, 1),
+(31, 9, 9, '2023-10-31 23:00:00', 1, 2),
+(32, 4, 14, '2023-11-01 10:00:00', 1, 3),
+(33, 4, 2, '2023-11-02 10:30:00', 2, 1),
+(34, 5, 10, '2023-11-03 11:00:00', 2, 0),
+(35, 5, 8, '2023-11-04 11:30:00', 1, 2),
+(36, 5, 13, '2023-11-05 12:00:00', 6, 2);
+
+INSERT INTO FREELANCER_REQUEST (id, user_id, request_date, motivation) VALUES
+(1, 4, '2023-10-01 09:00:00', 'I am passionate about writing and would love to join your platform.'),
+(2, 8, '2023-10-04 08:00:00', 'I want to share my stories with a broader audience.'),
+(3, 9, '2023-10-05 08:00:00', 'Looking to transition into freelance writing.'),
+(4, 13, '2023-10-06 08:00:00', 'Passionate about creative writing.'),
+(5, 14, '2023-10-07 08:00:00', 'Would love to work with clients on poetry and translations.'),
+(6, 5, '2023-10-08 08:00:00', 'I have experience writing for blogs and want to contribute.');
+
+INSERT INTO MESSAGE (id, sender_id, receiver_id, content, date) VALUES
+(1, 4, 1, 'Hi, I’m interested in your poem service.', '2023-10-01 10:05:00'),
+(2, 1, 4, 'Thanks! I’ll be happy to write it for you.', '2023-10-01 10:10:00'),
+(3, 5, 2, 'Can we discuss the details of the article?', '2023-10-02 11:15:00'),
+(4, 2, 5, 'Sure, let me know your requirements.', '2023-10-02 11:20:00'),
+(5, 8, 3, 'Loved your short stories!', '2023-10-03 12:30:00'),
+(6, 3, 8, 'Thank you!', '2023-10-03 12:35:00'),
+(7, 13, 7, 'Can you make Instagram posts?', '2023-10-05 10:00:00'),
+(8, 7, 13, 'Absolutely, I specialize in that.', '2023-10-05 10:05:00'),
+(9, 9, 6, 'Need help writing a blog.', '2023-10-06 09:00:00'),
+(10, 6, 9, 'Sure, what’s the topic?', '2023-10-06 09:05:00');
