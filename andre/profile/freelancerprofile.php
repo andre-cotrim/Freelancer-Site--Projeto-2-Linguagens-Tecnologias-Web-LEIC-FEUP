@@ -1,0 +1,61 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login/login.php");
+    exit();
+}
+
+try {
+    $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $id = $_SESSION['user_id'];
+
+    $stmt = $pdo->prepare("SELECT name, username, bio, location, timezone, rating FROM USER WHERE id = :id");
+    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+    $stmt->execute();
+    $freelancer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$freelancer) {
+        die("Erro: Freelancer não encontrado.");
+    }
+} catch (PDOException $e) {
+    die("Erro ao conectar ao banco de dados: " . e->getMessage());
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="freelancerprofile.css">
+</head>
+<body>
+    <div>
+        <a href="editfreelancerprofile.php" class="edit-icon">✏️</a>
+        <img src="" alt="">
+        <h2 id="name"><?= $freelancer['name'] ?></h2>
+        <h2 id="username"><?= $freelancer['username'] ?></h2>
+        <label for="bio">Bio:</label>
+        <div id="bio"><?= $freelancer['bio']  ?></div>
+        <h2 id="location">Location: <?= $freelancer['location'] ?></h2>
+        <h2 id="timezone">Online: <?=$freelancer['timezone'] ?></h2>
+        <h2 id="rating">Rating: 
+            <?php
+            $rating = $freelancer['rating'] ?? 0;
+            for ($i = 1; $i <= 5; $i++) {
+                if ($i <= $rating) {
+                    echo '⭐'; // Estrela preenchida
+                } else {
+                    echo '☆'; // Estrela vazia
+                }
+            }
+            ?>
+        </h2>
+    </div>
+</body>
+</html>
+<!-- meter emojis -->

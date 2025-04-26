@@ -1,16 +1,22 @@
 CREATE TABLE IF NOT EXISTS USER (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(100),
     username VARCHAR(20) UNIQUE,
     email TEXT UNIQUE,
     password_hash TEXT NOT NULL,
-    type INT CHECK(type >= 0 AND type <= 2)
+    type INTEGER CHECK(type >= 0 AND type <= 2),
+    motivation TEXT,
+    profile_pic TEXT DEFAULT 'default_profile_pic.png',
+    bio TEXT DEFAULT 'No bio available',
+    location TEXT DEFAULT 'Not specified',
+    timezone TEXT DEFAULT  'Not specified'
+    rating INTEGER CHECK(rating >= 0 AND rating <= 5) DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS SERVICE (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     description TEXT,
-    category INT NOT NULL REFERENCES CATEGORY(id),
+    category INTEGER NOT NULL REFERENCES CATEGORY(id),
     price DECIMAL(10, 2) NOT NULL CHECK(price > 0),
     max_delivery_time_days INT CHECK(max_delivery_time_days >= 0),
     min_delivery_time_days INT CHECK(min_delivery_time_days >= 0),
@@ -26,29 +32,30 @@ CREATE TABLE IF NOT EXISTS ORDERS (
     placed_date DATETIME,
     comment TEXT,
     status INT CHECK(status >= 0 AND status <= 3) -- 0: pending, 1: in progress, 2: completed, 3: cancelled
+>>>>>>> 7295049f2dc6d6e38d91de63d66a2cbe13940743
 );
 
 CREATE TABLE IF NOT EXISTS MESSAGE (
-    id INT PRIMARY KEY,
-    sender_id INT NOT NULL REFERENCES USER(id),
-    receiver_id INT NOT NULL REFERENCES USER(id),
+    id INTEGER PRIMARY KEY,
+    sender_id INTEGER NOT NULL REFERENCES USER(id),
+    receiver_id INTEGER NOT NULL REFERENCES USER(id),
     content TEXT,
     date DATETIME
 );
 
 CREATE TABLE IF NOT EXISTS CATEGORY (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     name VARCHAR(100) UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS LANGUAGE (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     name TEXT UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS SERVICE_LANGUAGE (
-    service_id INT NOT NULL REFERENCES SERVICE(id),
-    language_id INT NOT NULL REFERENCES LANGUAGE(id),
+    service_id INTEGER NOT NULL REFERENCES SERVICE(id),
+    language_id INTEGER NOT NULL REFERENCES LANGUAGE(id),
     PRIMARY KEY (service_id, language_id)
 );
 
@@ -73,3 +80,4 @@ CREATE INDEX IF NOT EXISTS idx_message_sender ON MESSAGE(sender_id);
 CREATE INDEX IF NOT EXISTS idx_message_receiver ON MESSAGE(receiver_id);
 CREATE INDEX IF NOT EXISTS idx_message_date ON MESSAGE(date);
 CREATE INDEX IF NOT EXISTS idx_service_language ON SERVICE_LANGUAGE(service_id);
+
