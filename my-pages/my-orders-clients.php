@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <title>Freelancer Authors - Main Page</title>
+  <link rel="stylesheet" href="my-orders.css">
 </head>
 <body>
 <?php
+  session_start();
+
+  if (!isset($_SESSION['user_id'])) {
+      header("Location: ../login/login.php");
+      exit();
+  }
   try {
       $db = new PDO('sqlite:../database/database.db');
       $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -16,7 +23,8 @@
       $categories = $stmtCategories->fetchAll();
 
       // Retrieve services
-      $stmtServices = $db->prepare("SELECT description, image_path, LANGUAGE.name as language, ORDERS.status FROM ORDERS JOIN SERVICE ON SERVICE.id=ORDERS.service_id JOIN LANGUAGE ON LANGUAGE.id=ORDERS.service_language WHERE buyer_id = 14"); // Assuming buyer_id is 1 for demonstration
+      $stmtServices = $db->prepare("SELECT description, image_path, LANGUAGE.name as language, ORDERS.status FROM ORDERS JOIN SERVICE ON SERVICE.id=ORDERS.service_id JOIN LANGUAGE ON LANGUAGE.id=ORDERS.service_language WHERE buyer_id = :buyer_id");
+      $stmtServices->bindParam(':buyer_id', $_SESSION['user_id'], PDO::PARAM_INT);
       $stmtServices->execute();
       $services = $stmtServices->fetchAll();
       $pendingOrders = array_filter($services, function($service) {

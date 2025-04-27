@@ -1,0 +1,126 @@
+/* Reset and global styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 1.25rem; /* 20px */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f4f4f4;
+  flex-direction: column; /* Stack content vertically */
+  text-align: center; /* Center all text content */
+}
+
+/* Header styles */
+h1 {
+  font-size: 1.75rem; /* 28px */
+  margin-bottom: 1.25rem; /* 20px */
+  color: #333;
+  width: 100%; /* Ensure the title takes up full width */
+}
+
+/* Form container */
+form {
+  background-color: #fff;
+  padding: 1.25rem; /* 20px */
+  border-radius: 0.5rem; /* 8px */
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1); /* 4px 10px */
+  width: 100%;
+  max-width: 37.5rem; /* 600px */
+  margin-top: 1.25rem; /* 20px */
+}
+
+form label {
+  display: block;
+  font-size: 1rem; /* 16px */
+  margin-bottom: 0.3125rem; /* 5px */
+  color: #333;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 0.625rem; /* 10px */
+  margin-bottom: 0.9375rem; /* 15px */
+  border: 1px solid #ddd;
+  border-radius: 0.3125rem; /* 5px */
+  font-size: 1rem; /* 16px */
+}
+
+form textarea {
+  resize: vertical;
+  height: 9.375rem; /* 150px */
+}
+
+form input[type="number"] {
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+}
+
+form button {
+  padding: 0.625rem 1.25rem; /* 10px 20px */
+  font-size: 1rem; /* 16px */
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 0.3125rem; /* 5px */
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #0056b3;
+}
+
+/* Language selection styles */
+#language_input {
+  width: calc(100% - 1.25rem); /* 100% - 20px */
+  padding: 0.625rem; /* 10px */
+  margin-bottom: 0.9375rem; /* 15px */
+  border: 1px solid #ddd;
+  border-radius: 0.3125rem; /* 5px */
+  font-size: 1rem; /* 16px */
+}
+
+#selected_languages_list {
+  list-style: none;
+  padding: 0;
+}
+
+#selected_languages_list li {
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  padding: 0.3125rem 0.625rem; /* 5px 10px */
+  border-radius: 1.25rem; /* 20px */
+  margin-right: 0.3125rem; /* 5px */
+  margin-bottom: 0.3125rem; /* 5px */
+}
+
+#selected_languages_list li:hover {
+  background-color: #0056b3;
+}
+
+/* Error and success message styles */
+p {
+  font-size: 1rem; /* 16px */
+  color: #ff0000;
+  text-align: center;
+  margin-top: 0.625rem; /* 10px */
+}
+
+/* Footer styles */
+footer {
+  margin-top: 2.5rem; /* 40px */
+  text-align: center;
+  font-size: 0.875rem; /* 14px */
+  color: #777;
+}

@@ -9,12 +9,12 @@ CREATE TABLE IF NOT EXISTS USER (
     profile_pic TEXT DEFAULT 'default_profile_pic.png',
     bio TEXT DEFAULT 'No bio available',
     location TEXT DEFAULT 'Not specified',
-    timezone TEXT DEFAULT  'Not specified'
-    rating INTEGER CHECK(rating >= 0 AND rating <= 5) DEFAULT 0
+    timezone TEXT DEFAULT  'Not specified',
+    rating INTEGER DEFAULT 0 CHECK(rating >= 0 AND rating <= 5)
 );
 
 CREATE TABLE IF NOT EXISTS SERVICE (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     description TEXT,
     category INTEGER NOT NULL REFERENCES CATEGORY(id),
     price DECIMAL(10, 2) NOT NULL CHECK(price > 0),
@@ -32,7 +32,6 @@ CREATE TABLE IF NOT EXISTS ORDERS (
     placed_date DATETIME,
     comment TEXT,
     status INT CHECK(status >= 0 AND status <= 3) -- 0: pending, 1: in progress, 2: completed, 3: cancelled
->>>>>>> 7295049f2dc6d6e38d91de63d66a2cbe13940743
 );
 
 CREATE TABLE IF NOT EXISTS MESSAGE (

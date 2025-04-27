@@ -6,9 +6,26 @@
 </head>
 <body>
 <?php
+  session_start();
+
+  if (!isset($_SESSION['user_id'])) {
+      header("Location: ../andre/login/login.php");
+      exit();
+  }
   try {
       $db = new PDO('sqlite:../database/database.db');
       $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+      // Check if the logged-in user's type is 2
+      $stmtUserType = $db->prepare("SELECT type FROM USER WHERE id = :user_id");
+      $stmtUserType->bindParam(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
+      $stmtUserType->execute();
+      $user = $stmtUserType->fetch(PDO::FETCH_ASSOC);
+
+      if (!$user || $user['type'] != 2) {
+          header("Location: ../andre/profile/client.php");
+          exit();
+      }
       
       // Retrieve categories
       $stmtCategories = $db->prepare("SELECT name FROM CATEGORY");
@@ -16,7 +33,7 @@
       $categories = $stmtCategories->fetchAll();
 
       // Retrieve services
-      $stmtRequests = $db->prepare("SELECT name, username, email, motivation FROM FREELANCER_REQUEST JOIN USER ON FREELANCER_REQUEST.user_id=USER.id"); // Assuming buyer_id is 1 for demonstration
+      $stmtRequests = $db->prepare("SELECT name, username, email, FREELANCER_REQUEST.motivation as motivation FROM FREELANCER_REQUEST JOIN USER ON FREELANCER_REQUEST.user_id=USER.id");
       $stmtRequests->execute();
       $requests = $stmtRequests->fetchAll();
   } catch (PDOException $e) {
