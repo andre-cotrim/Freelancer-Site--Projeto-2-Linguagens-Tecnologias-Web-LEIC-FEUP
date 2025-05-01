@@ -1,0 +1,109 @@
+<?php
+declare(strict_types = 1);
+
+class User {
+  public int $id;
+  public string $name;
+  public string $username;
+  public string $email;
+  public string $passwordHash;
+  public int $type;
+  public ?string $motivation;
+  public string $profilePic;
+  public string $bio;
+  public string $location;
+  public string $timezone;
+  public int $rating;
+
+  public function __construct(
+    int $id, string $name, string $username, string $email,
+    string $passwordHash, int $type, ?string $motivation,
+    string $profilePic, string $bio, string $location,
+    string $timezone, int $rating
+  ) {
+    $this->id = $id;
+    $this->name = $name;
+    $this->username = $username;
+    $this->email = $email;
+    $this->passwordHash = $passwordHash;
+    $this->type = $type;
+    $this->motivation = $motivation;
+    $this->profilePic = $profilePic;
+    $this->bio = $bio;
+    $this->location = $location;
+    $this->timezone = $timezone;
+    $this->rating = $rating;
+  }
+
+  public static function getUserById(PDO $db, int $id): ?User {
+    $stmt = $db->prepare('SELECT * FROM USER WHERE id = ?');
+    $stmt->execute([$id]);
+
+    $user = $stmt->fetch();
+    if (!$user) return null;
+
+    return new User(
+      $user['id'], $user['name'], $user['username'], $user['email'],
+      $user['password_hash'], $user['type'], $user['motivation'],
+      $user['profile_pic'], $user['bio'], $user['location'],
+      $user['timezone'], $user['rating']
+    );
+  }
+
+  public static function getUserByCredentials(PDO $db, string $username, string $password): ?User {
+    $stmt = $db->prepare('SELECT * FROM USER WHERE username = ? AND password_hash = ?');
+    $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT)]); // Using password_hash() instead of sha1() for now (could change it in the future)
+
+    $user = $stmt->fetch();
+    if (!$user) return null;
+
+    return new User(
+      $user['id'], $user['name'], $user['username'], $user['email'],
+      $user['password_hash'], $user['type'], $user['motivation'],
+      $user['profile_pic'], $user['bio'], $user['location'],
+      $user['timezone'], $user['rating']
+    );
+  }
+
+  public static function name(PDO $db, int $providerId): ?string {
+    $stmt = $db->prepare('SELECT name FROM USER WHERE id = ?');
+    $stmt->execute([$providerId]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    return $user ? $user['name'] : null;
+}
+
+  public static function isAdmin(PDO $db, int $userId): bool {
+    $stmt = $db->prepare('SELECT type FROM USER WHERE id = ?');
+    $stmt->execute([$userId]);
+
+    $user = $stmt->fetch();
+    if (!$user) return false;
+
+    return $user['type'] === 2;
+  }
+
+  public static function isFreelancer(PDO $db, int $userId): bool {
+    $stmt = $db->prepare('SELECT type FROM USER WHERE id = ?');
+    $stmt->execute([$userId]);
+
+    $user = $stmt->fetch();
+    if (!$user) return false;
+
+    return $user['type'] === 1;
+  }
+
+  public function save(PDO $db): void {
+    $stmt = $db->prepare('
+      UPDATE USER
+      SET name = ?, username = ?, email = ?, password_hash = ?, type = ?, motivation = ?, 
+          profile_pic = ?, bio = ?, location = ?, timezone = ?, rating = ?
+      WHERE id = ?
+    ');
+    $stmt->execute([
+      $this->name, $this->username, $this->email, $this->passwordHash, $this->type,
+      $this->motivation, $this->profilePic, $this->bio, $this->location,
+      $this->timezone, $this->rating, $this->id
+    ]);
+  }
+}

@@ -1,0 +1,214 @@
+/* Page Wrapper */
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;  
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: hidden; 
+}
+
+/* Contacts Container */
+.messages-container {
+  flex: 1;
+  display: flex;
+  min-height: 0; 
+  border: 1px solid #ccc;
+}
+
+.no-contact-selected {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #252525;
+  font-size: 1rem;
+  text-align: center;
+  padding: 2rem;
+  background-color: #fafafa;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+}
+
+.contact-list {
+    width: 250px;
+    border-right: 1px solid #ccc;
+    background: #f4f4f4;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.contact-item {
+    display: block;
+    padding: 10px;
+    margin-bottom: 5px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 5px;
+}
+
+.contact-item:hover,
+.contact-item.active {
+    background-color: #ddd;
+}
+
+/* Messages Container */
+.message-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 0; 
+}
+
+  
+  .conversation {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+  }
+
+  .send-message-form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  
+  .send-message-form textarea {
+    flex: 1;
+    resize: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    overflow-y: auto;
+  
+    max-height: 30vh; 
+    min-height: 60px;
+    line-height: 1.4;
+  }
+  
+  
+  .send-message-form button {
+    padding: 0.6rem 1.2rem;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  .send-message-form button:hover {
+    background-color: #000000;
+  }
+
+  /* Ensure conversation is scrollable */
+  .conversation {
+    display: flex;
+    flex-direction: column-reverse;
+    overflow-y: auto;
+    padding-right: 15px;
+  }
+
+/* Style for messages */
+.message {
+  max-width: 65%;
+  font-size: 0.95rem;
+  padding: 3px 14px 8px;
+  margin: 4px 0;
+  line-height: 1.3;
+  border-radius: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.message.sent {
+  background-color: #007bff;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message.received {
+  background-color: #6e6e6e;
+  color: white;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+/* For date in message */
+.message small {
+    display: block;
+    font-size: 0.75rem;
+    color: #000000;
+    margin-top: 5px;
+}
+  
+@media (max-width: 768px) {
+  .contact-list {
+    width: 180px;
+    padding: 10px;
+  }
+
+  .contact-item {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .messages-container {
+    flex-direction: column;
+  }
+
+  .contact-list {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    overflow-y: auto;
+    white-space: nowrap;
+  }
+
+  .contact-item {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  .message-view {
+    flex: 1;
+    padding: 10px;
+  }
+
+  .send-message-form textarea {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .send-message-form textarea {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .send-message-form button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+
+
+

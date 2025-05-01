@@ -1,0 +1,120 @@
+/* Page Wrapper */
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;  
+}
+
+main {
+    flex: 1;
+    overflow-x: hidden;
+}
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.service-card {
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    padding: 20px; 
+}
+
+.service-card a {
+    display: block;
+    text-decoration: none;  
+    color: inherit;  
+}       
+
+.service-card:hover {
+    transform: scale(1.05);
+}
+
+.service-card figure {
+    margin: 0;
+    padding: 0;
+}
+
+.service-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.service-card figcaption {
+    padding: 15px;
+}
+
+.service-card h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.service-card strong {
+    font-weight: bold;
+}
+
+.services-title {
+    font-size: 2rem;
+    text-align: center;
+    margin: 30px 0 20px;
+    color: #333;
+    font-weight: bold;
+}
+
+.no-results {
+    background-color: #f8f8f8;
+    padding: 30px;
+    margin: 0 auto 40px;
+    max-width: 600px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.no-results h3 {
+    margin-bottom: 10px;
+    color: #ff6600;
+    font-size: 1.5rem;
+}
+
+.no-results p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header .form {
+        margin-top: 10px;
+        width: 80%;
+    }
+
+    header .nav-buttons {
+        margin-top: 10px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}

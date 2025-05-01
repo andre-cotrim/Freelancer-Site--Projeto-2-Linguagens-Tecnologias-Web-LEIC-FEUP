@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+/* Styling the header */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #333;
+    padding: 15px;
+}
+
+.sub-header {
+    background-color: #ffffff;
+    padding: 10px 15px;
+    border-top: 1px solid #aaa;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none; /* Removes underline */
+    color: inherit; /* Keeps text white */
+}
+
+.logo {
+    max-width: 100px;
+    height: auto;
+    margin-right: 15px;
+}
+
+.logo-title {
+    font-size: 28px;
+    font-family: 'Special Elite', cursive;
+    color: #ffffff;
+}
+
+header .search-form {
+    display: flex;
+    align-items: center;
+    flex: 2;
+    justify-content: center;
+}
+
+header .search-input {
+    padding: 8px;
+    width: 60%;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+header .search-button {
+    padding: 8px;
+    background-color: #444;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+header nav {
+    flex: 2;
+    display: flex;
+    justify-content: flex-end;
+}
+
+header .nav-buttons a {
+    text-decoration: none;
+    color: #fff;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+header .nav-buttons a:hover {
+    color: #ffcc00;
+}
+
+/* Category Filter Styles */
+.category-list {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox: hide scrollbar */
+}
+
+.category-list::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge: hide scrollbar */
+}
+
+.category-button {
+    white-space: nowrap; 
+    background-color: #444;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.category-button:hover {
+    background-color: #ffcc00;
+    color: #333;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sub-header {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .logo-title {
+        font-size: 24px;
+        margin-right: 10px; /* Reduce logo size */
+    }
+
+    .logo {
+        max-width: 80px; /* Reduce the size of the logo */
+    }
+
+    header .search-form {
+        width: 100%;
+        margin-top: 10px;
+        justify-content: flex-start;
+        margin-left: 5px; /* Move search bar 5px to the right */
+    }
+
+    header .search-input {
+        width: 70%;
+    }
+
+    header .nav-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 10px;
+    }
+
+    header .nav-buttons a {
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+
+    .category-list {
+        flex-wrap: nowrap; /* Keep horizontal scrolling */
+        overflow-x: auto; /* Keep horizontal scroll */
+    }
+
+    .category-button {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-title {
+        font-size: 20px;
+    }
+
+    header .search-input {
+        width: 80%;
+    }
+
+    header .search-button {
+        width: 20%;
+    }
+
+    .category-button {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    header .nav-buttons {
+        margin-top: 10px;
+    }
+}
