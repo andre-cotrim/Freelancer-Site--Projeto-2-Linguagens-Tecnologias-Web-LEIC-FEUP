@@ -1,17 +1,3 @@
-/* Page Wrapper */
-html, body {
-    height: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;  
-}
-
-main {
-    flex: 1;
-    overflow-x: hidden;
-}
-
 /* Services Grid */
 .services-grid {
     display: grid;

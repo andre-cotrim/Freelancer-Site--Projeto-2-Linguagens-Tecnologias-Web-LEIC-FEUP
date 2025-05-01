@@ -13,13 +13,14 @@
     if ($userIsLoggedIn) {
         $user = User::getUserById($db, $_SESSION['user_id']);
         $userIsFreelancer = $user->isFreelancer($db, $user->id);
-
+        $userIsAdmin = $user->isAdmin($db, $user->id);
     }
 ?>
 
 <?php function drawHeader(string $filename): void { 
     global $userIsLoggedIn;
     global $userIsFreelancer; 
+    global $userIsAdmin;
     global $db;
 ?>
   <head>
@@ -46,6 +47,7 @@
         <div class="nav-buttons">
           <?php if ($userIsLoggedIn): ?>
             <?php if ($userIsFreelancer): drawFreelancerNav(); ?>
+            <?php elseif ($userIsAdmin): drawAdminNav(); ?>
             <?php else: drawUserNav(); ?>
             <?php endif; ?>
           <?php else: drawGuestNav(); ?>
@@ -78,6 +80,14 @@
 <?php function drawFreelancerNav(): void { ?>
     <a href="../../my-pages/my-orders-freelancers.php">My Orders</a>
     <a href="../../my-pages/my-services.php">My services</a>
+    <a href="../../kiko/pages/messages.php">Messages</a>
+    <a href="../../andre/profile/freelancerprofile.php">Profile</a>
+    <a href="../../kiko/pages/logout.php">Log Out</a>
+<?php } ?>
+
+<?php function drawAdminNav(): void { ?>
+    <a href="../../kiko/pages/requests.php">Freelancer Requests</a>
+    <a href="../../my-pages/my-orders-clients.php">My Orders</a>
     <a href="../../kiko/pages/messages.php">Messages</a>
     <a href="../../andre/profile/client.php">Profile</a>
     <a href="../../kiko/pages/logout.php">Log Out</a>
