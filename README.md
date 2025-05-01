@@ -10,6 +10,8 @@ Lourenço
 - "my services" for freelancers (services that they provide)
 - "my orders" for freelancers (orders they received)
 - "become a freelancer" request page for admins
+- pagina para freelancer criar serviço novo
+- pagina para freelancer editar serviço
 
 André
 - login page
@@ -17,3 +19,8 @@ André
 - become a freelancer
 - client profile page
 - freelancer profile page
+
+
+pagina principal->mudar entre freelancer e profile acccont
+chat
+NOVAS:
