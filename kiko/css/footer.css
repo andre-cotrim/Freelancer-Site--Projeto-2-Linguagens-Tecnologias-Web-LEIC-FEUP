@@ -1,0 +1,35 @@
+/* Footer styles */
+.site-footer {
+    background-color: #333;
+    color: #fff;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box; 
+    margin-top: auto; 
+    overflow: hidden; 
+}
+
+.site-footer .footer-logo-container,
+.site-footer .footer-center,
+.site-footer .footer-right {
+    flex: 1;
+    min-width: 0; 
+}
+
+.site-footer .footer-logo {
+    max-width: 25px;
+    height: auto;
+}
+
+.site-footer .footer-center {
+    flex: 2;
+    text-align: center;
+}
+
+.site-footer .footer-right {
+    flex: 1;
+    text-align: right;
+}
