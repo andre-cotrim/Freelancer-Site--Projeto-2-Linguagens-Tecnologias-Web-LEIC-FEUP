@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bindParam(':password_hash', $hashedPassword);
                 $stmt->execute();
 
-                header("Location:../login.php?success=1"); //fazer assim? -> usar http_referer
+                header("Location:../pages/login.php?success=1"); //fazer assim? -> usar http_referer
                 exit();
             }
         }
@@ -79,14 +79,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="message">
     <?php if (!empty($message)): ?>
     <div class="message">
-        <?= htmlspecialchars($message) ?> <!-- nao serve -->
+        <?= $message ?> <!-- nao serve -->
     </div>
 <?php endif; ?>
-<a href="../login.php"  class="login-link" >I have account already</a>
+<a href="../pages/login.php"  class="login-link" >I have account already</a>
 
     </div>
 </fieldset>
     </form>
 </body>
 </html>
-<!-- meter criar conta de baixo de welcome back com uma frase -->

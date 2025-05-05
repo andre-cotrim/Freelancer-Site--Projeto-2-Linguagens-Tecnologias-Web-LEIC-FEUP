@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Become a Freelancer!</title>
-    <link rel="stylesheet" href="freelancer.css">
+    <link rel="stylesheet" href="../css/freelancer.css">
 </head>
 <body>
     <h1>Welcome to the world of freelancing — where your skills meet freedom, and every project is a new adventure</h1>  

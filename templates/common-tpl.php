@@ -70,15 +70,15 @@
 <?php } ?>
 
 <?php function drawUserNav(): void { ?>
-    <a href="/../../freelancer.php">Become a Freelancer</a>
-    <a href="../../my-orders-clients.php">My Orders</a>
+    <a href="/../pages/freelancer.php">Become a Freelancer</a>
+    <a href="../pages/my-orders-clients.php">My Orders</a>
     <a href="../../pages/messages.php">Messages</a>
-    <a href="../../client.php">Profile</a>
+    <a href="../pages/client.php">Profile</a>
     <a href="../../pages/logout.php">Log Out</a>
 <?php } ?>
 
 <?php function drawFreelancerNav(): void { ?>
-    <a href="../../my-orders-freelancers.php">My Orders</a>
+    <a href="../pages/my-orders-freelancers.php">My Orders</a>
     <a href="../../my-services.php">My services</a>
     <a href="../../pages/messages.php">Messages</a>
     <a href="../../freelancerprofile.php">Profile</a>

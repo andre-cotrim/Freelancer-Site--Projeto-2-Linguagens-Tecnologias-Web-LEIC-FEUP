@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Freelancer Authors - Main Page</title>
-  <link rel="stylesheet" href="my-orders.css">
+  <link rel="stylesheet" href="../css/my-orders.css">
 </head>
 <body>
 <?php
