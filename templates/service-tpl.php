@@ -17,7 +17,7 @@
     <section class="services-grid">
         <?php foreach ($services as $service): ?>
           <article class="service-card">
-            <a href="../../kiko/pages/service.php?id=<?=$service->id?>">
+            <a href="../../pages/service.php?id=<?=$service->id?>">
             <figure>
               <img src="https://picsum.photos/300/200?random=<?= $service->id ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
               <figcaption>
@@ -41,7 +41,7 @@
           <h3><?= htmlspecialchars($provider->name) ?></h3>
           <div class="provider-profile">
               <figure class="profile-pic-container">
-                  <a href="../../andre/profile/client.php?id=<?= $provider->id ?>" class="profile-link">
+                  <a href="../../client.php?id=<?= $provider->id ?>" class="profile-link">
                     <img src="https://picsum.photos/300/200?random=<?=$provider->id * 3?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
                   </a>
               </figure>

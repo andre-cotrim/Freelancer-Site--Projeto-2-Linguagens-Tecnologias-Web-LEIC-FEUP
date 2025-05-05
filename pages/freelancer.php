@@ -2,13 +2,13 @@
 session_start();
 
 if (!isset($_SESSION['user_id'])) { 
-    header("Location: ../login/login.php");
+    header("Location: ../login.php");
     exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
+        $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $motivation = $_POST['motivation'];

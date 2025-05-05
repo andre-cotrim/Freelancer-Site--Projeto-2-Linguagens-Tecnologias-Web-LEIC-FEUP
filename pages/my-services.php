@@ -10,7 +10,7 @@
   session_start();
 
   if (!isset($_SESSION['user_id'])) {
-      header("Location: ../login/login.php");
+      header("Location: ../login.php");
       exit();
   }
   try {
@@ -24,7 +24,7 @@
       $user = $stmtUserType->fetch(PDO::FETCH_ASSOC);
 
       if (!$user || $user['type'] < 1) {
-          header("Location: ../andre/profile/client.php");
+          header("Location: client.php");
           exit();
       }
       

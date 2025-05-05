@@ -10,23 +10,12 @@
   session_start();
 
   if (!isset($_SESSION['user_id'])) {
-      header("Location: ../login/login.php");
+      header("Location: ../login.php");
       exit();
   }
   try {
       $db = new PDO('sqlite:../database/database.db');
       $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-      // Check if the logged-in user's type is 1
-      $stmtUserType = $db->prepare("SELECT type FROM USER WHERE id = :user_id");
-      $stmtUserType->bindParam(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
-      $stmtUserType->execute();
-      $user = $stmtUserType->fetch(PDO::FETCH_ASSOC);
-
-      if (!$user || $user['type'] < 1) {
-          header("Location: ../andre/profile/client.php");
-          exit();
-      }
       
       // Retrieve categories
       $stmtCategories = $db->prepare("SELECT name FROM CATEGORY");
@@ -34,8 +23,8 @@
       $categories = $stmtCategories->fetchAll();
 
       // Retrieve services
-      $stmtServices = $db->prepare("SELECT description, image_path, LANGUAGE.name as language, status, ORDERS.id as id FROM ORDERS JOIN SERVICE ON SERVICE.id=ORDERS.service_id JOIN LANGUAGE ON LANGUAGE.id=ORDERS.service_language WHERE SERVICE.provider_id = :provider_id");
-      $stmtServices->bindParam(':provider_id', $_SESSION['user_id'], PDO::PARAM_INT);
+      $stmtServices = $db->prepare("SELECT description, image_path, LANGUAGE.name as language, ORDERS.status FROM ORDERS JOIN SERVICE ON SERVICE.id=ORDERS.service_id JOIN LANGUAGE ON LANGUAGE.id=ORDERS.service_language WHERE buyer_id = :buyer_id");
+      $stmtServices->bindParam(':buyer_id', $_SESSION['user_id'], PDO::PARAM_INT);
       $stmtServices->execute();
       $services = $stmtServices->fetchAll();
       $pendingOrders = array_filter($services, function($service) {
@@ -72,12 +61,16 @@
     </ul>
 </header>
 
+<form action="main.php" method="get">
+    <button type="submit">Make a new Order</button>
+</form>
+
 <main>
 <?php if (!empty($pendingOrders)) : ?>
   <h2>My Pending Orders</h2>
   <section id="pending-orders">
       <?php foreach ($pendingOrders as $order) : ?>
-        <article id="pending-order" data-order-id="<?= (int)$order['id'] ?>">
+        <article id="pending-order">
           <figure>
             <img 
               src="<?php echo htmlspecialchars($order['image_path'], ENT_QUOTES, 'UTF-8'); ?>" 
@@ -86,8 +79,7 @@
             <figcaption><?php echo htmlspecialchars($order['description'], ENT_QUOTES, 'UTF-8'); ?></figcaption>
           </figure>
           <p>Language: <?php echo htmlspecialchars($order['language'], ENT_QUOTES, 'UTF-8'); ?></p>
-          <button data-action="accept" data-order-id="<?= (int)$order['id'] ?>">Accept</button>
-          <button data-action="reject" data-order-id="<?= (int)$order['id'] ?>">Reject</button>
+          <button type="button">Cancel Order</button>
         </article>
       <?php endforeach; ?>
   </section>
@@ -162,8 +154,6 @@
 <footer>
   <p>&copy; <?php echo date("Y"); ?> Freelancer Authors. All rights reserved.</p>
 </footer>
-
-<script src="orders.js" defer></script>
 
 </body>
 </html>

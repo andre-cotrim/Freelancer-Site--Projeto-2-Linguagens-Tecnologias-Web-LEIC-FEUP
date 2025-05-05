@@ -5,7 +5,7 @@ $message = "";
 $success = isset($_GET['success']) && $_GET['success'] == 1;
 
 try {
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
+    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -42,7 +42,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="/../css/login.css">
 </head>
 <body>
     <h1>Welcome Back!</h1>

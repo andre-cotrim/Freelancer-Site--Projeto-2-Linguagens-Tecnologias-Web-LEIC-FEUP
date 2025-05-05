@@ -8,8 +8,8 @@
 <?php
   session_start();
 
-  if (!isset($_SESSION['user_id'])) {
-      header("Location: ../andre/login/login.php");
+  if (!isset($_SESSION['user_id'])) {      
+    header("Location: ../login.php");
       exit();
   }
   try {
@@ -23,7 +23,7 @@
       $user = $stmtUserType->fetch(PDO::FETCH_ASSOC);
 
       if (!$user || $user['type'] != 2) {
-          header("Location: ../andre/profile/client.php");
+          header("Location: client.php");
           exit();
       }
       

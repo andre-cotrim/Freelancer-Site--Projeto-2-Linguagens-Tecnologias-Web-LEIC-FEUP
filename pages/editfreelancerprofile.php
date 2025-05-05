@@ -3,12 +3,12 @@ session_start();
 
 //confirmar se é freelancer
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../login/login.php");
+    header("Location: ../login.php");
     exit();
 }
 
 try {
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
+    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     $id = $_SESSION['user_id'];

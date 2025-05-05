@@ -1,7 +1,7 @@
 <?php
     declare(strict_types = 1);
 
-    require_once(__DIR__ . '/../../database/db-connection.php');
+    require_once(__DIR__ . '/../database/db-connection.php');
     require_once(__DIR__ . '/../classes/user-class.php');
     require_once(__DIR__ . '/../classes/category-class.php');
     require_once(__DIR__ . '/../templates/category-tpl.php');
@@ -27,19 +27,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Writter</title>
-    <?php echo '<link rel="stylesheet" href="../../kiko/css/' . $filename . '.css">'; ?>
+    <?php echo '<link rel="stylesheet" href="../../css/' . $filename . '.css">'; ?>
   </head>
   <body>
   <header>
-    <link rel="stylesheet" href="../../kiko/css/header.css">
+    <link rel="stylesheet" href="../../css/header.css">
     <div class="main-header">
       <div class="logo-container">
-      <a href="../../kiko/pages/index.php" class="logo-link">
+      <a href="../../pages/index.php" class="logo-link">
         <img src="https://picsum.photos/100" alt="Logo" class="logo">
         <span class="logo-title">Writerr</span>
       </a>
       </div>
-      <form method="get" action="../../kiko/pages/index.php" class="search-form">
+      <form method="get" action="../../pages/index.php" class="search-form">
         <input type="text" name="search" placeholder="Search" aria-label="Search" class="search-input">
         <button type="submit" class="search-button">🔍</button>
       </form>
@@ -64,38 +64,38 @@
 <?php } ?>
 
 <?php function drawGuestNav(): void { ?>
-    <a href="../../andre/freelancer/freelancer.php">Becoma a Freelancer</a>
-    <a href="../../andre/login/login.php">Log in</a>
-    <a href="../../andre/register/register.php">Register</a>
+    <a href="freelancer.php">Become a Freelancer</a>
+    <a href="login.php">Log in</a>
+    <a href="register.php">Register</a>
 <?php } ?>
 
 <?php function drawUserNav(): void { ?>
-    <a href="../../andre/freelancer/freelancer.php">Becoma a Freelancer</a>
+    <a href="/../../freelancer.php">Become a Freelancer</a>
     <a href="../../my-pages/my-orders-clients.php">My Orders</a>
-    <a href="../../kiko/pages/messages.php">Messages</a>
-    <a href="../../andre/profile/client.php">Profile</a>
-    <a href="../../kiko/pages/logout.php">Log Out</a>
+    <a href="../../pages/messages.php">Messages</a>
+    <a href="../../client.php">Profile</a>
+    <a href="../../pages/logout.php">Log Out</a>
 <?php } ?>
 
 <?php function drawFreelancerNav(): void { ?>
     <a href="../../my-pages/my-orders-freelancers.php">My Orders</a>
     <a href="../../my-pages/my-services.php">My services</a>
-    <a href="../../kiko/pages/messages.php">Messages</a>
-    <a href="../../andre/profile/freelancerprofile.php">Profile</a>
-    <a href="../../kiko/pages/logout.php">Log Out</a>
+    <a href="../../pages/messages.php">Messages</a>
+    <a href="../../freelancerprofile.php">Profile</a>
+    <a href="../../pages/logout.php">Log Out</a>
 <?php } ?>
 
 <?php function drawAdminNav(): void { ?>
-    <a href="../../kiko/pages/requests.php">Freelancer Requests</a>
+    <a href="../../pages/requests.php">Freelancer Requests</a>
     <a href="../../my-pages/my-orders-clients.php">My Orders</a>
-    <a href="../../kiko/pages/messages.php">Messages</a>
-    <a href="../../andre/profile/client.php">Profile</a>
-    <a href="../../kiko/pages/logout.php">Log Out</a>
+    <a href="../../pages/messages.php">Messages</a>
+    <a href="../../profile/client.php">Profile</a>
+    <a href="../../pages/logout.php">Log Out</a>
 <?php } ?>
 
 <?php function drawFooter(): void { ?>
     </body>
-    <link rel="stylesheet" href="../../kiko/css/footer.css">
+    <link rel="stylesheet" href="../../css/footer.css">
     <footer class="site-footer">
         <div class="footer-logo-container">
             <img src="https://picsum.photos/100" alt="Logo" class="footer-logo">

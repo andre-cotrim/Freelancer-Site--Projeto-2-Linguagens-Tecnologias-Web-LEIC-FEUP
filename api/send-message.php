@@ -4,7 +4,7 @@ declare(strict_types=1);
 session_start();
 
 require_once(__DIR__ . '/../classes/messages-class.php');
-require_once(__DIR__ . '/../../database/db-connection.php');
+require_once(__DIR__ . '/../database/db-connection.php');
  
 if (!isset($_SESSION['user_id'], $_POST['receiver_id'], $_POST['message'])) {
     http_response_code(400);

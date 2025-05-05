@@ -5,7 +5,7 @@
 
   $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
-  require_once(__DIR__ . '/../../database/db-connection.php');
+  require_once(__DIR__ . '/../database/db-connection.php');
   require_once(__DIR__ . '/../templates/common-tpl.php');
   require_once(__DIR__ . '/../templates/requests-tpl.php');
 

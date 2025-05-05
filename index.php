@@ -1,3 +1,3 @@
 <?php
-  header('Location: kiko/pages');
+  header('Location: pages');
 ?>

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once(__DIR__ . '/../classes/messages-class.php');
-require_once(__DIR__ . '/../../database/db-connection.php');
+require_once(__DIR__ . '/../database/db-connection.php');
 
 session_start();
 if (!isset($_SESSION['user_id'], $_GET['contact_id'])) {

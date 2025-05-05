@@ -4,7 +4,7 @@ $message = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $pdo = new PDO('sqlite:' . __DIR__ . '/../../database/database.db');
+        $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $name = trim($_POST['name']);
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bindParam(':password_hash', $hashedPassword);
                 $stmt->execute();
 
-                header("Location:../login/login.php?success=1"); //fazer assim? -> usar http_referer
+                header("Location:../login.php?success=1"); //fazer assim? -> usar http_referer
                 exit();
             }
         }
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
-    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="/css/register.css">
 </head>
 <body>
     <h1>Welcome! Create your account to get started</h1>
@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?= htmlspecialchars($message) ?> <!-- nao serve -->
     </div>
 <?php endif; ?>
-<a href="../login/login.php"  class="login-link" >I have account already</a>
+<a href="../login.php"  class="login-link" >I have account already</a>
 
     </div>
 </fieldset>
