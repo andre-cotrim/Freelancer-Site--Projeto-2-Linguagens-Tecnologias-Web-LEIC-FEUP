@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 session_start();
 
 //confirmar se é freelancer
@@ -53,6 +54,10 @@ try {
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
 }
+
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader($filename);
+drawFooter();
 ?>
 
 <!DOCTYPE html>

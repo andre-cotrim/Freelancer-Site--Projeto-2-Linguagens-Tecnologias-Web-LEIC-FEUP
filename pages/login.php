@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 session_start();
 
 $message = "";
@@ -34,6 +35,9 @@ try {
 } catch (Exception $e) {
     $message = "✖ Ocorreu um erro: " . htmlspecialchars($e->getMessage());
 }
+
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader($filename);
 ?>
 
 <!DOCTYPE html>
@@ -51,18 +55,18 @@ try {
   <?php endif; ?>
   
 
-    <form action="login.php" method="POST">
+    <form action="login.php" method="POST" class="auth-form">
         <fieldset>
             <legend>Login</legend>
     <label for="email">Email</label>
     <input type="email" id="email" name="email" required>
     <label for="password">Password</label>
     <input type="password"  id="password" name="password" required>
-    <button type="submit">Login</button>
+    <button type="submit" class="submit-auth">Login</button>
     <div class="message">
     <?php if (!empty($message)): ?>
     <div class="message">
-        <?= htmlspecialchars($message) ?>
+        <?= $message ?>
     </div>
 <?php endif; ?>
     </div>
@@ -71,3 +75,7 @@ try {
     </form>
 </body>
 </html>
+
+<?php
+drawFooter();
+?>

@@ -1,5 +1,5 @@
 <?php
-
+require_once(__DIR__ . '/../templates/common-tpl.php');
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -54,6 +54,9 @@ try {
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
 }
+
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader($filename);
 ?>
 
 <!DOCTYPE html>
@@ -87,3 +90,7 @@ try {
     </div>
 </body>
 </html>
+
+<?php
+drawFooter();
+?>

@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 
 $message = "";
 
@@ -46,11 +47,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = "✖ Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage());
     }
 }
+
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader($filename);
 ?>
 
 <!-- falta exceçoes e melhores defs de segurança -->
- <!-- verificar se ja existe na base de dados o user name -->
-  <!-- meter retriçoes palavra passe -->
+<!-- verificar se ja existe na base de dados o user name -->
+<!-- meter retriçoes palavra passe -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -62,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <h1>Welcome! Create your account to get started</h1>
-    <form action="register.php" method="POST">
+    <form action="register.php" method="POST" class= "auth-form">
         <fieldset>
             <legend>Register</legend>
     <label for="name">Name</label>
@@ -75,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <input type="password"  id="password" name="password" required>
     <label for="password">Confirm Password</label>
     <input type="password"  id="confirmpassword" name="confirm_password" required>
-    <button type="submit">Register</button>
+    <button type="submit" class = "submit-auth">Register</button>
     <div class="message">
     <?php if (!empty($message)): ?>
     <div class="message">
@@ -89,3 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 </body>
 </html>
+
+<?php
+drawFooter();
+?>

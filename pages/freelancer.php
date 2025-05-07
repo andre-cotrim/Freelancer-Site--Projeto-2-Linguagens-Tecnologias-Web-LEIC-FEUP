@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 session_start();
 
 if (!isset($_SESSION['user_id'])) { 
@@ -26,6 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
     }
 }
+    $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+    drawHeader($filename);
+    drawFooter();
 ?>
 
 <!DOCTYPE html>
@@ -38,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <h1>Welcome to the world of freelancing — where your skills meet freedom, and every project is a new adventure</h1>  
-    <form action="freelancer.php" method="POST">
+    <form action="freelancer.php" method="POST" >
         <fieldset>
             <legend>Become a Freelancer!</legend>
     <label for="motivation">Motivation</label>

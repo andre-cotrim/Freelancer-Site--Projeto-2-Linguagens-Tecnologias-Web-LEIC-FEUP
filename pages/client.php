@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -23,6 +24,10 @@ try {
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
 }
+
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader($filename);
+
 ?>
 
 <!DOCTYPE html>
@@ -34,7 +39,7 @@ try {
     <link rel="stylesheet" href="../css/client.css">
 </head>
 <body>
-    <div>
+    <div class = "profile-card">
     <a href="editclientprofile.php" class="edit-icon">✏️</a>
         <img src="<?= $client['profile_pic'] ?? 'default-profile.png' ?>" alt="">
         <h2 id="name"><?= $client['name'] ?></h2>
@@ -57,3 +62,7 @@ try {
     </div>
 </body>
 </html>
+
+<?php
+drawFooter();
+?>

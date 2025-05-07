@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -23,6 +24,9 @@ try {
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . e->getMessage());
 }
+
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader($filename);
 ?>
 
 <!DOCTYPE html>
@@ -59,3 +63,7 @@ try {
 </body>
 </html>
 <!-- meter emojis -->
+
+<?php
+drawFooter();
+?>
