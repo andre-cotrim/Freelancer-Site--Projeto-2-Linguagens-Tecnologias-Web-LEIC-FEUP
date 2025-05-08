@@ -36,7 +36,6 @@ drawHeader($filename);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-    <link rel="stylesheet" href="../css/client.css">
 </head>
 <body>
     <div class = "profile-card">
@@ -47,7 +46,6 @@ drawHeader($filename);
         <h3>Location:</h3>
         <p id="location"><?= $client['location'] ?></p>
         <h3>Rating:</h3>
-        <h2 id="rating">Rating: 
             <?php
             $rating = $freelancer['rating'] ?? 0;
             for ($i = 1; $i <= 5; $i++) {

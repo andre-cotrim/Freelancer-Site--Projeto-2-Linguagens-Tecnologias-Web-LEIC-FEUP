@@ -1,12 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
 * {
   font-family: 'Segoe UI', sans-serif;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
+  height: 100vh;
   background-image: url('https://picsum.photos/1600/900');
   background-size: cover;
   background-position: center;

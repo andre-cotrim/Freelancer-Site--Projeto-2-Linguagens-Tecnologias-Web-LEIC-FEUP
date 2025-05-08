@@ -31,9 +31,9 @@ try {
         }
     }
 } catch (PDOException $e) {
-    $message = "✖ Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage());
+    $message = "✖ Erro ao conectar ao banco de dados: " .$e->getMessage();
 } catch (Exception $e) {
-    $message = "✖ Ocorreu um erro: " . htmlspecialchars($e->getMessage());
+    $message = "✖ Ocorreu um erro: " . $e->getMessage();
 }
 
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
@@ -46,15 +46,12 @@ drawHeader($filename);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="/../css/login.css">
 </head>
 <body>
     <h1>Welcome Back!</h1>
     <?php if ($success): ?>
     <div class="success">✅ Account created successfully! You can now log in.</div>
   <?php endif; ?>
-  
-
     <form action="login.php" method="POST" class="auth-form">
         <fieldset>
             <legend>Login</legend>
