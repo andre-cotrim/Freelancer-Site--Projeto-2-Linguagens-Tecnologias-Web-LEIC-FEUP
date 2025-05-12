@@ -25,8 +25,8 @@ try {
     die("Erro ao conectar ao banco de dados: " . e->getMessage());
 }
 
-$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader($filename);
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("profile");
 ?>
 
 <!DOCTYPE html>
@@ -35,10 +35,9 @@ drawHeader($filename);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-    <link rel="stylesheet" href="freelancerprofile.css">
 </head>
 <body>
-    <div>
+    <div class="profile-card">
         <a href="editfreelancerprofile.php" class="edit-icon">✏️</a>
         <img src="" alt="">
         <h2 id="name"><?= $freelancer['name'] ?></h2>

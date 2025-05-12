@@ -1,5 +1,6 @@
 <?php
 require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../database/db-connection.php');
 session_start();
 
 //confirmar se é freelancer
@@ -7,10 +8,11 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
+$userIsLoggedIn = true;
+$userIsFreelancer = true;
 
 try {
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo = getDatabase();
 
     $id = $_SESSION['user_id'];
 
@@ -55,9 +57,8 @@ try {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
 }
 
-$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader($filename);
-drawFooter();
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("editprofile");
 ?>
 
 <!DOCTYPE html>
@@ -92,3 +93,6 @@ drawFooter();
     </div>
 </body>
 </html>
+<?php
+drawFooter();
+?>

@@ -42,7 +42,7 @@ label {
     margin-bottom: 0.3rem; 
 }
 
-input[type="text"], select {
+input[type="text"], select, textarea {
     width: 100%;
     padding: 0.5rem;
     border: 0.05rem solid #ccc;
@@ -52,14 +52,14 @@ input[type="text"], select {
     box-shadow: inset 0 0.05rem 0.2rem black; 
 }
 
-input[type="text"]:focus, select:focus {
+input[type="text"]:focus, select:focus, textarea:focus {
     outline: none;
     border-color: blue;
     box-shadow: 0 0 0.5rem blue;
 }
 
 button.submit-button {
-    background-color: #f25c05;
+    background-color: #444;
     color: white;
     padding: 1rem 1rem; 
     border: none;
@@ -71,13 +71,13 @@ button.submit-button {
 }
 
 button.submit-button:hover {
-    background-color: #d64a00;
+    background-color: #444;
     transform: scale(1.05);
     box-shadow: 0 0.5rem 1rem black; 
 }
 
 button.submit-button:active {
-    background-color: #b33e00;
+    background-color: #444;
     transform: scale(0.95);
     box-shadow: 0 0.25rem 0.5rem black;
 }
@@ -95,4 +95,17 @@ input[type="file"] {
 input[type="file"]:hover {
     border-color: blue;
     background-color: white;
+}
+
+textarea#bio {
+    height: 7.5rem;
+    border: 0.125rem solid black;
+    border-radius: 1.5625rem;
+    padding: 0.9375rem;
+    font-size: 1rem;
+    resize: none;
+    box-sizing: border-box;
+    outline: none;
+    background-color: #fff;
+    box-shadow: inset 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
 }

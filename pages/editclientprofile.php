@@ -1,16 +1,17 @@
 <?php
 require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../database/db-connection.php');
+
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
+
+$userIsLoggedIn = true;
 try {
-
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
+    $pdo = getDatabase();
     $id = $_SESSION['user_id'];
 
     $stmt = $pdo->prepare("SELECT name, username, location, profile_pic FROM USER WHERE id = :id");
@@ -55,8 +56,8 @@ try {
     die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
 }
 
-$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader($filename);
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("editprofile");
 ?>
 
 <!DOCTYPE html>

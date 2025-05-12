@@ -26,8 +26,8 @@ try {
     die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 
-$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader($filename);
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("profile");
 
 ?>
 
