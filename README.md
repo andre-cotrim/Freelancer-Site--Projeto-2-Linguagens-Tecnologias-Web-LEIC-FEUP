@@ -22,5 +22,4 @@ André
 
 
 pagina principal->mudar entre freelancer e profile acccont
-chat
-NOVAS:
+nao pode haver become a freelancer sem login

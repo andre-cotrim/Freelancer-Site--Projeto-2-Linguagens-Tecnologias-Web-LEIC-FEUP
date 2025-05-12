@@ -1,15 +1,16 @@
 <?php
 require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../database/db-connection.php');
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
+$userIsLoggedIn = true;
 
 try {
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo = getDatabase();
     $userId = $_SESSION['user_id'];
 
     // Buscar os dados do cliente no banco de dados
@@ -22,7 +23,7 @@ try {
     }
 
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
+    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);

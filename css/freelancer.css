@@ -3,7 +3,7 @@
 }
 
 body {
-  height: 75vh;
+  height: 100vh;
   background-image: url('https://picsum.photos/1600/900?mountains');
   background-size: cover;
   background-position: center;
@@ -24,7 +24,7 @@ h1 {
   margin-bottom: 3rem;
 }
 
-form {
+.becomefreelancerform {
   background-color: white;
   padding: 3rem;
   border-radius: 1rem;
@@ -72,13 +72,14 @@ textarea {
   min-height: 9rem;
 }
 
-button[type="submit"] {
-  background-color: #f25c05;
+  
+button.submit-auth {
+  background-color: #444;
   color: white;
-  padding: 1 1rem;
+  padding: 0.8rem;
   border: none;
-  border-radius: 1rem;
-  margin-top: 2rem;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
   width: 100%;
   font-size: 1rem;
   font-weight: bold;
@@ -86,14 +87,14 @@ button[type="submit"] {
   transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
-button[type="submit"]:hover {
-  background-color: #d64a00;
+button.submit-auth:hover {
+  background-color: #666;
   transform: scale(1.05);
-  box-shadow: 0 1rem 1rem black;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
 }
 
-button[type="submit"]:active {
-  background-color: #b33e00;
+button.submit-auth:active {
+  background-color: #222;
   transform: scale(0.95);
-  box-shadow: 0 0.25rem 0.5rem black;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
 }

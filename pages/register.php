@@ -48,8 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader($filename);
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("register");
 ?>
 
 <!-- falta exceçoes e melhores defs de segurança -->

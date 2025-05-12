@@ -36,8 +36,8 @@ try {
     $message = "✖ Ocorreu um erro: " . $e->getMessage();
 }
 
-$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader($filename);
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("auth");
 ?>
 
 <!DOCTYPE html>
@@ -67,7 +67,7 @@ drawHeader($filename);
     </div>
 <?php endif; ?>
     </div>
-    <a href="../register/register.php"  class="register-link" >Dont have account yet</a>
+    <a href="../pages/register.php"  class="register-link" >Dont have account yet</a>
 </fieldset>
     </form>
 </body>
