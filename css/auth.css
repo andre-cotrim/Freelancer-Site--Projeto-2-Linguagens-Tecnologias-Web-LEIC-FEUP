@@ -1,8 +1,5 @@
 * {
     font-family: 'Segoe UI', sans-serif;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
   }
   
   body {
@@ -10,13 +7,6 @@
     background-image: url('https://picsum.photos/1600/900');
     background-size: cover;
     background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-   /*  padding: 3rem;
-    position: relative;
-    text-align: center; */
   }
   
   .auth-form {
@@ -24,21 +14,17 @@
     padding: 2rem;
     border-radius: 1rem;
     width: 30rem;
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
     text-align: center;
+    margin-left: 40rem;
   }
   
   h1 {
     color: white;
     font-size: 2rem;
-    margin-bottom: 2rem;
     text-align: center;
-    text-shadow: 0.1rem 0.1rem 0.5rem black;
-  }
+    }
   
   label {
-    display: block;
-    margin: 0.8rem 0 0.4rem;
     font-weight: bold;
     font-size: 1rem;
     color: #333;
@@ -62,7 +48,6 @@
   input[type="text"]:focus {
     outline: none;
     border-color: #444;
-    box-shadow: 0 0 0.5rem rgba(68, 68, 68, 0.5);
   }
   
   button.submit-auth {
@@ -71,11 +56,9 @@
     padding: 0.8rem;
     border: none;
     border-radius: 0.5rem;
-    margin-top: 1rem;
     width: 100%;
     font-size: 1rem;
     font-weight: bold;
-    cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
   }
   
@@ -88,7 +71,6 @@
   button.submit-auth:active {
     background-color: #222;
     transform: scale(0.95);
-    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
   }
   
   fieldset {
@@ -97,9 +79,6 @@
     border-radius: 0.75rem;
     background: white;
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
-/*     border: none;
-    padding: 0;
-    position: relative; */
   }
   
   legend {
@@ -108,8 +87,6 @@
     color: #333;
     background: white;
     padding: 0 0.4rem;
-/*     margin-bottom: 1rem;
-    display: block; */
   }
   
   .message {
@@ -136,7 +113,6 @@
     color: #444;
     text-decoration: none;
     text-align: center;
-    transition: color 0.3s ease, transform 0.3s ease;
   }
   
   .link:hover {
@@ -156,6 +132,7 @@
   max-width: 44rem;
   width: 100%;
   box-shadow: 0 1rem 2rem black;
+  margin-left: 35rem;
 }
 
 textarea {

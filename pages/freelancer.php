@@ -22,8 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
-        /* header */
-        exit();
+        header("Location: ../index.php"); // meter sucess e nao permitir enviar mais ate ser aceite
     } catch (PDOException $e) {
         die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
     }

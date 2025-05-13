@@ -67,7 +67,7 @@ drawHeader("auth");
     </div>
 <?php endif; ?>
     </div>
-    <a href="../pages/register.php"  class="register-link" >Dont have account yet</a>
+    <a href="../pages/register.php"  class="link" >Dont have account yet</a>
 </fieldset>
     </form>
 </body>

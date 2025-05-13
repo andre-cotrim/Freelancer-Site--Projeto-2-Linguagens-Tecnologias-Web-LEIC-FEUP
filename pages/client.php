@@ -40,8 +40,8 @@ drawHeader("profile");
     <div class = "profile-card">
     <a href="editclientprofile.php" class="edit-icon">✏️</a>
         <img src="<?= $client['profile_pic'] ?? 'default-profile.png' ?>" alt="">
-        <h2 id="name"><?= $client['name'] ?></h2>
-        <h2 id="username"><?=$client['username'] ?></h2>
+        <h2 id="name" class = "profile"><?= $client['name'] ?></h2>
+        <h2 id="username" class = "profile"><?=$client['username'] ?></h2>
         <h3>Location:</h3>
         <p id="location"><?= $client['location'] ?></p>
         <h3>Rating:</h3>
@@ -55,7 +55,6 @@ drawHeader("profile");
                 }
             }
             ?>
-        </h2>
     </div>
 </body>
 </html>

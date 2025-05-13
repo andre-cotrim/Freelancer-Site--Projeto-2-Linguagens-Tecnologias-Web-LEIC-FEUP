@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message = "✖ O username ou email já estão em uso.";
             } else {
                 $hashedPassword = password_hash($password, PASSWORD_DEFAULT); //nao fazer assim-> ppt
-                //nao estamos a defenir id nem a criar outras 
+                //restringir password
                 $stmt = $pdo->prepare("INSERT INTO USER (name, username, email, password_hash, type) VALUES (:name, :username, :email, :password_hash, 0)"); 
                 $stmt->bindParam(':name', $name);
                 $stmt->bindParam(':username', $username);
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader("register");
+drawHeader("auth");
 ?>
 
 <!-- falta exceçoes e melhores defs de segurança -->
@@ -62,7 +62,6 @@ drawHeader("register");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
-    <link rel="stylesheet" href="/css/register.css">
 </head>
 <body>
     <h1>Welcome! Create your account to get started</h1>
@@ -86,7 +85,7 @@ drawHeader("register");
         <?= $message ?> <!-- nao serve -->
     </div>
 <?php endif; ?>
-<a href="../pages/login.php"  class="login-link" >I have account already</a>
+<a href="../pages/login.php"  class="link" >I have account already</a>
 
     </div>
 </fieldset>
