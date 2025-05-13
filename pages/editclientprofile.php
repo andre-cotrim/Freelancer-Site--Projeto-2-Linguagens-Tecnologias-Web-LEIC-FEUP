@@ -72,16 +72,16 @@ drawHeader("editprofile");
     <div class="profile-container">
         <h1>Edit Client Profile</h1>
         <form action="editclientprofile.php" method="POST">
-            <label for="name">Name:</label>
+            <label for="name" class = "edit-profile">Name:</label>
             <input type="text" id="name" name="name" value="<?= htmlspecialchars($client['name']) ?>" required>
             
-            <label for="username">Username:</label>
+            <label for="username" class = "edit-profile">Username:</label>
             <input type="text" id="username" name="username" value="<?= htmlspecialchars($client['username']) ?>" required>
 
-                <label for="location">Location:</label>
+                <label for="location" class = "edit-profile">Location:</label>
                 <input type="text" id="location" name="location" value="<?= htmlspecialchars($client['location']) ?>">
 
-                <label for="profile_picture">Profile Picture:</label>
+                <label for="profile_picture" class = "edit-profile">Profile Picture:</label>
                 <img src="<?= $client['profile_pic']?>" alt="">
 
             <input type="file" id="profile_picture" name="profile_picture" accept="image/*">

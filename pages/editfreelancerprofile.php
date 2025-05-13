@@ -72,20 +72,20 @@ drawHeader("editprofile");
 <body>
     <div class="profile-container">
         <h1>Edit Freelancer Profile</h1>
-        <form action="editfreelancerprofile.php" method="POST">
-            <label for="name">Name:</label>
+        <form action="editfreelancerprofile.php" method="POST" class = "edit-freelancer-form">
+            <label for="name" class = "edit-profile">Name:</label>
             <input type="text" id="name" name="name" value="<?= $freelancer['name'] ?>" required>
             
-            <label for="username">Username:</label>
+            <label for="username" class = "edit-profile">Username:</label>
             <input type="text" id="username" name="username" value="<?= $freelancer['username'] ?>" required>
 
-            <label for="bio">Bio:</label>
+            <label for="bio" class = "edit-profile">Bio:</label>
             <textarea id="bio" name="bio" rows="5"><?= $freelancer['bio'] ?></textarea>
 
-            <label for="location">Location:</label>
+            <label for="location" class = "edit-profile">Location:</label>
             <input type="text" id="location" name="location" value="<?= $freelancer['location'] ?>">
 
-            <label for="profile_picture">Profile Picture:</label>
+            <label for="profile_picture" class = "edit-profile">Profile Picture:</label>
             <img src="<?= $freelancer['profile_pic']?>" alt="">
 
             <button type="submit" class="submit-button">Save Changes</button>
