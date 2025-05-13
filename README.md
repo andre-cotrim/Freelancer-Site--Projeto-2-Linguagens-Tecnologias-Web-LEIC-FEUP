@@ -23,3 +23,4 @@ André
 
 pagina principal->mudar entre freelancer e profile acccont
 nao pode haver become a freelancer sem login
+meter fotos

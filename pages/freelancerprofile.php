@@ -40,13 +40,13 @@ drawHeader("profile");
     <div class="profile-card">
         <a href="editfreelancerprofile.php" class="edit-icon">✏️</a>
         <img src="" alt="">
-        <h2 id="name"><?= $freelancer['name'] ?></h2>
-        <h2 id="username"><?= $freelancer['username'] ?></h2>
-        <label for="bio">Bio:</label>
+        <h2 id="name" class = "profile"><?= $freelancer['name'] ?></h2>
+        <h2 id="username" class = "profile"><?= $freelancer['username'] ?></h2>
+        <label for="bio" >Bio:</label>
         <div id="bio"><?= $freelancer['bio']  ?></div>
-        <h2 id="location">Location: <?= $freelancer['location'] ?></h2>
-        <h2 id="timezone">Online: <?=$freelancer['timezone'] ?></h2>
-        <h2 id="rating">Rating: 
+        <h2 id="location" class = "profile">Location: <?= $freelancer['location'] ?></h2>
+        <h2 id="timezone" class = "profile">Online: <?=$freelancer['timezone'] ?></h2>
+        <h2 id="rating" class = "profile">Rating: 
             <?php
             $rating = $freelancer['rating'] ?? 0;
             for ($i = 1; $i <= 5; $i++) {

@@ -13,7 +13,6 @@ try {
     $pdo = getDatabase();
     $userId = $_SESSION['user_id'];
 
-    // Buscar os dados do cliente no banco de dados
     $stmt = $pdo->prepare("SELECT name, username, location, rating, profile_pic FROM USER WHERE id = :id");
     $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
     $stmt->execute();
@@ -26,7 +25,6 @@ try {
     die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 
-//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 drawHeader("profile");
 
 ?>
