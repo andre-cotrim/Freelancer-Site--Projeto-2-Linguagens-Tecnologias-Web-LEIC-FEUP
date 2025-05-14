@@ -1,0 +1,62 @@
+<?php
+require_once(__DIR__ . '/../classes/service-class.php');
+
+/**
+ * Handles form submission and service creation
+ */
+function sendNewServiceForm(PDO $db): bool {
+    $description = $_POST['description'] ?? null;
+    $category = $_POST['category'] ?? null;
+    $price = $_POST['price'] ?? null;
+    $max_days = $_POST['max_delivery_time_days'] ?? null;
+    $min_days = $_POST['min_delivery_time_days'] ?? null;
+    $selected_language_ids = json_decode($_POST['selected_languages'] ?? '[]', true);
+    // Clean up selected languages
+    foreach ($selected_language_ids as $key => $value) {
+        if (empty($value)) {
+            unset($selected_language_ids[$key]);
+        }
+    }
+    $selected_language_ids = array_map('intval', $selected_language_ids);
+    $service = new Service(0, $description, $category, "", $price, $max_days, $min_days, "", $_SESSION['user_id'], "", $selected_language_ids, []);
+
+    if ($description && $category && $price && !empty($selected_language_ids)) {
+        try {
+            return $service->createService($db);
+        } catch (Exception $e) {
+            $db->rollBack();
+            echo "<p>Failed to create service: " . htmlspecialchars($e->getMessage()) . "</p>";
+            return false;
+        }
+    } else {
+        echo "<p>Please fill in all required fields.</p>";
+    }
+}
+
+session_start();
+header('Content-Type: application/json');
+
+if (!isset($_SESSION['user_id'])) {
+    echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+    exit();
+}
+
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/user-class.php');
+
+try {
+    $db = getDatabase();
+    if (!(User::isFreelancer($db, $_SESSION['user_id']) || User::isAdmin($db, $_SESSION['user_id']))) {
+        echo json_encode(['success' => false]);
+        exit();
+    }
+    if (sendNewServiceForm($db)) {
+        echo json_encode(['success' => true, 'redirect' => 'my-services.php']);
+    } else {
+        echo json_encode(['success' => false, 'message' => 'Failed to update service']);
+    }
+} catch (PDOException $e) {
+    echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+    exit;
+}
+?>

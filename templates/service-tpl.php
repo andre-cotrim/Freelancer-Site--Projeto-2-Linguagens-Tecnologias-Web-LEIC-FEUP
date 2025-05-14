@@ -3,6 +3,7 @@
 
     require_once(__DIR__ . '/../classes/user-class.php');
     require_once(__DIR__ . '/../classes/service-class.php');
+    require_once(__DIR__ . '/../classes/language-class.php');
 ?>
 
 <?php function drawServices(array $services): void { ?>
@@ -14,7 +15,7 @@
             <p>Try another keyword to optimize your search.</p>
         </div>
     <?php else: ?>
-    <section class="services-grid">
+    <section class="grid">
         <?php foreach ($services as $service): ?>
           <article class="service-card">
             <a href="../../pages/service.php?id=<?=$service->id?>">
@@ -70,3 +71,168 @@
 <?php } ?>
     
 
+<?php
+
+/**
+ * Draw a single editable service article.
+ *
+ * @param Service $service
+ * @return void
+ */
+function drawEditableService(Service $service): void {
+    ?>
+    <article id="available-service">
+        <figure>
+            <img src="https://picsum.photos/300/200?random=<?= (int)$service->id ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+            <figcaption><?= htmlspecialchars($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
+        </figure>
+        <p>Price: <?= htmlspecialchars((string)$service->price, ENT_QUOTES, 'UTF-8') ?></p>
+        <p>Languages:
+            <?php foreach ($service->languageNames as $language): ?>
+                <?= htmlspecialchars($language, ENT_QUOTES, 'UTF-8') ?>
+            <?php endforeach; ?>
+        </p>
+        <form action="edit-service.php" method="get" style="margin-bottom: 1em;">
+            <input type="hidden" name="id" value="<?= (int)$service->id ?>">
+            <button type="submit">Edit</button>
+        </form>
+    </article>
+<?php } ?>
+
+<?php
+/**
+ * Draw all editable services.
+ *
+ * @param Service[] $services
+ * @return void
+ */
+function drawEditableServices(array $services): void {
+    if (empty($services)) {
+        echo '<div class="no-results"> <h3>We did not find any requests.</h3></div>';
+        return;
+    }
+    echo '<section class="grid">';
+    foreach ($services as $service) {
+        drawEditableService($service);
+    }
+    echo '</section>';
+}
+?>
+
+<?php
+require_once(__DIR__ . '/../classes/category-class.php');
+/**
+ * Displays the service edit form
+ * 
+ * @param array $service Service data
+ * @param array $categories All available categories
+ * @param array $languages All available languages
+ * @param array $serviceLanguages Languages associated with this service
+ */
+function drawEditServiceForm(PDO $db, Service $service): void {
+    $serviceLanguages = $service->languageIds;
+    $languages = Language::getAllLanguages($db);
+    $categories = Category::getCategories($db);
+    ?>
+    <main>
+    <h1>Edit Service</h1>
+
+    <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description" required><?= htmlspecialchars($service->description ?? '') ?></textarea><br><br>
+
+        <label for="category">Category:</label><br>
+        <select id="category" name="category" required>
+        <?php foreach ($categories as $cat): ?>
+            <option value="<?= htmlspecialchars(strval($cat->id)) ?>" <?= ($service->category == $cat->id) ? 'selected' : '' ?>>
+                <?= htmlspecialchars($cat->name) ?>
+            </option>
+        <?php endforeach; ?>
+        </select><br><br>
+
+        <label for="price">Price (EUR):</label><br>
+        <input type="number" step="0.01" id="price" name="price" min="0.01" 
+               value="<?= htmlspecialchars(strval($service->price) ?? '') ?>" required><br><br>
+
+        <label for="min_delivery_time_days">Minimum Delivery Time (days):</label><br>
+        <input type="number" id="min_delivery_time_days" name="min_delivery_time_days" min="0" 
+               value="<?= htmlspecialchars(strval($service->minDeliveryTimeDays) ?? '') ?>"><br><br>
+
+        <label for="max_delivery_time_days">Maximum Delivery Time (days):</label><br>
+        <input type="number" id="max_delivery_time_days" name="max_delivery_time_days" min="0" 
+               value="<?= htmlspecialchars(strval($service->maxDeliveryTimeDays) ?? '') ?>"><br><br>
+
+        <label for="language_input">Languages:</label><br>
+        <input type="text" id="language_input" placeholder="Type a language..."><br><br>
+
+        <ul id="selected_languages_list"> 
+            <?php foreach ($service->languageIds as $i => $lang_id): ?>
+                <li data-id="<?= htmlspecialchars(strval($lang_id)) ?>">
+                    <?= htmlspecialchars($service->languageNames[$i]) ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+
+        <input type="hidden" name="selected_languages[]" id="selected_languages_ids">
+        <button type="submit">Save Service</button>
+    </form>
+    </main>
+
+    <script>
+        const availableLanguages = <?= json_encode($languages) ?>;
+        const initialLanguages = <?= json_encode($serviceLanguages) ?>;
+    </script>
+    <script src="../javascript/language_select.js" defer></script>
+    <script src="../javascript/edit-service.js" defer></script>
+    <?php
+}?>
+
+<?php
+/**
+ * Renders the service creation form
+ */
+function drawNewServiceForm(PDO $db): void {
+    $categories = Category::getCategories($db);
+    $languages = Language::getAllLanguages($db);
+    ?>
+    <main>
+    <h1>Create a New Service</h1>
+
+    <form method="POST" id="newServiceForm" class="service-form">
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description" required></textarea><br><br>
+
+        <label for="category">Category:</label><br>
+        <select id="category" name="category" required>
+            <?php foreach ($categories as $cat): ?>
+                <option value="<?= htmlspecialchars(strval($cat->id)) ?>"><?= htmlspecialchars($cat->name) ?></option>
+            <?php endforeach; ?>
+        </select><br><br>
+
+        <label for="price">Price (EUR):</label><br>
+        <input type="number" step="0.01" id="price" name="price" min="0.01" required><br><br>
+
+        <label for="min_delivery_time_days">Minimum Delivery Time (days):</label><br>
+        <input type="number" id="min_delivery_time_days" name="min_delivery_time_days" min="0"><br><br>
+
+        <label for="max_delivery_time_days">Maximum Delivery Time (days):</label><br>
+        <input type="number" id="max_delivery_time_days" name="max_delivery_time_days" min="0"><br><br>
+
+        <label for="language_input">Languages:</label><br>
+        <input type="text" id="language_input" placeholder="Type a language..."><br><br>
+
+        <ul id="selected_languages_list"></ul>
+
+        <input type="hidden" name="selected_languages[]" id="selected_languages_ids">
+
+        <button type="submit">Create Service</button>
+    </form>
+    </main>
+    <?php $serviceLanguages = []; ?>
+    <script>
+        const availableLanguages = <?= json_encode($languages) ?>;
+        const initialLanguages = <?= json_encode($serviceLanguages) ?>;
+    </script>
+    <script src="../javascript/language_select.js" defer></script>
+    <script src="../javascript/new-service.js" defer></script>
+<?php } ?>

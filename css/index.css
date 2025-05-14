@@ -1,80 +1,94 @@
 /* Services Grid */
-.services-grid {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(15.625rem, 1fr)); /* 250px */
+    gap: 1.25rem; /* 20px */
+    padding: 1.25rem;
 }
 
-.service-card {
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 1em 0;
+  color: #333;
+}
+
+
+article {
     background-color: #f4f4f4;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: 0.0625rem solid #ddd; /* 1px */
+    border-radius: 0.5rem; /* 8px */
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1); /* 2px 8px */
     transition: transform 0.3s ease;
-    padding: 20px; 
+    padding: 1.25rem;
 }
 
-.service-card a {
+article a {
     display: block;
-    text-decoration: none;  
-    color: inherit;  
-}       
+    text-decoration: none;
+    color: inherit;
+}
 
-.service-card:hover {
+article:hover {
     transform: scale(1.05);
 }
 
-.service-card figure {
+article figure {
     margin: 0;
     padding: 0;
 }
 
-.service-card img {
+article img {
     width: 100%;
     height: auto;
     object-fit: cover;
 }
 
-.service-card figcaption {
-    padding: 15px;
+article figcaption {
+    padding: 0.9375rem; /* 15px */
 }
 
-.service-card h2 {
-    font-size: 18px;
-    margin-bottom: 10px;
+article h2 {
+    font-size: 1.125rem; /* 18px */
+    margin-bottom: 0.625rem; /* 10px */
 }
 
-.service-card p {
-    font-size: 14px;
-    margin: 5px 0;
+article p {
+    font-size: 0.875rem; /* 14px */
+    margin: 0.3125rem 0; /* 5px */
 }
 
-.service-card strong {
+article strong {
     font-weight: bold;
 }
 
 .services-title {
     font-size: 2rem;
     text-align: center;
-    margin: 30px 0 20px;
+    margin: 1.875rem 0 1.25rem; /* 30px 0 20px */
     color: #333;
     font-weight: bold;
 }
 
 .no-results {
     background-color: #f8f8f8;
-    padding: 30px;
-    margin: 0 auto 40px;
-    max-width: 600px;
+    padding: 1.875rem; /* 30px */
+    margin: 0 auto 2.5rem; /* 0 auto 40px */
+    max-width: 37.5rem; /* 600px */
     text-align: center;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-radius: 0.5rem; /* 8px */
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05); /* 2px 8px */
 }
 
 .no-results h3 {
-    margin-bottom: 10px;
+    margin-bottom: 0.625rem; /* 10px */
     color: #ff6600;
     font-size: 1.5rem;
 }
@@ -84,23 +98,146 @@
     font-size: 1rem;
 }
 
+button,
+.button {
+    display: inline-block;
+    padding: 0.75em 2em;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #ff6600;
+    border: none;
+    border-radius: 0.5em;
+    box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.08); /* 2px 8px */
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin: 0.5em 0;
+    text-align: center;
+    text-decoration: none;
+}
+
+button:hover,
+.button:hover {
+    background-color: #e65c00;
+    transform: translateY(-0.125rem) scale(1.04); /* 2px */
+}
+
+button:active,
+.button:active {
+    background-color: #cc5200;
+    transform: scale(0.98);
+}
+
+.service-form {
+    width: 100%;
+    max-width: 82rem;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.06);
+    font-family: sans-serif;
+}
+
+.service-form label {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.service-form textarea,
+.service-form select,
+.service-form input[type="number"],
+.service-form input[type="text"] {
+    width: 100%;
+    padding: 0.875em 1em;
+    font-size: 1rem;
+    border: 0.0625rem solid #ccc;
+    border-radius: 0.5rem;
+    background-color: #fafafa;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-form textarea:focus,
+.service-form select:focus,
+.service-form input[type="number"]:focus,
+.service-form input[type="text"]:focus {
+    border-color: #ff6600;
+    box-shadow: 0 0 0 0.125rem rgba(255, 102, 0, 0.2);
+    background-color: #fff;
+    outline: none;
+}
+
+.service-form ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin-bottom: 1.5rem;
+    padding-left: 0;
+}
+
+.service-form ul li {
+    background-color: #ff6600;
+    color: #fff;
+    padding: 0.5em 1em;
+    border-radius: 1.5rem;
+    font-size: 0.875rem;
+    position: relative;
+}
+
+.service-form ul li::after {
+    content: "×";
+    font-weight: bold;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.service-form button {
+    width: 100%;
+    padding: 0.75em;
+    font-size: 1.125rem;
+    font-weight: bold;
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 0.5em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.service-form button:hover {
+    background-color: #e65c00;
+    transform: translateY(-0.125rem) scale(1.02);
+}
+
+.service-form button:active {
+    background-color: #cc5200;
+    transform: scale(0.98);
+}
+
+
 /* Responsive Layout */
-@media (max-width: 768px) {
+@media (max-width: 48rem) { /* 768px */
     header {
         flex-direction: column;
         text-align: center;
     }
 
     header .form {
-        margin-top: 10px;
+        margin-top: 0.625rem; /* 10px */
         width: 80%;
     }
 
     header .nav-buttons {
-        margin-top: 10px;
+        margin-top: 0.625rem;
     }
 
-    .services-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); /* 200px */
     }
 }

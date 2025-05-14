@@ -86,8 +86,8 @@
 <?php } ?>
 
 <?php function drawAdminNav(): void { ?>
-    <a href="../../pages/requests.php">Freelancer Requests</a>
-    <a href="../../my-orders-clients.php">My Orders</a>
+    <a href="../../pages/become-freelancer-request.php">Freelancer Requests</a>
+    <a href="../../pages/my-orders-clients.php">My Orders</a>
     <a href="../../pages/messages.php">Messages</a>
     <a href="../../profile/client.php">Profile</a>
     <a href="../../pages/logout.php">Log Out</a>

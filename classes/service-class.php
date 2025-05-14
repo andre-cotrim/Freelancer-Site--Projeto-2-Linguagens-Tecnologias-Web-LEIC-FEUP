@@ -3,6 +3,7 @@ declare(strict_types = 1);
 
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/category-class.php');
+require_once(__DIR__ . '/../classes/language-class.php');
 
 class Service {
     public int $id;
@@ -15,10 +16,12 @@ class Service {
     public ?string $imagePath;
     public int $providerId;
     public ?string $providerName;
+    public array $languageIds = [];
+    public array $languageNames = [];
 
     public function __construct(
         int $id, string $description, int $category, string $categoryName, float $price, int $maxDeliveryTimeDays, 
-        int $minDeliveryTimeDays, ?string $imagePath, int $providerId, ?string $providerName ) 
+        int $minDeliveryTimeDays, ?string $imagePath, int $providerId, ?string $providerName, array $languageIds = [], array $languageNames = []) 
     {
         $this->id = $id;
         $this->description = $description;
@@ -30,16 +33,30 @@ class Service {
         $this->imagePath = $imagePath;
         $this->providerId = $providerId;
         $this->providerName = $providerName; 
+        $this->languageIds = $languageIds;
+        $this->languageNames = $languageNames;
     }
-    
 
-    public static function getServices(PDO $db): array {
-        $stmt = $db->query('SELECT * FROM SERVICE');
+    public static function getDescription(PDO $db, int $id): ?string {
+        $stmt = $db->prepare('SELECT description FROM SERVICE WHERE id = ?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return $row ? $row['description'] : null;
+    }
+
+    public static function getServicesByProviderId(PDO $db, int $providerId): array {
+        $stmt = $db->query('SELECT * FROM SERVICE WHERE provider_id = ?');
+        $stmt->execute([$providerId]);
         $services = array();
         
         while ($row = $stmt->fetch()) {
             $providerName = User::name($db, (int) $row['provider_id']);
             $categoryName = Category::name($db, (int)$row['category']);
+            $languageIds = Language::getServiceLanguagesIds($db, (int) $row['id']);
+            $languageNames = [];
+            foreach ($languageIds as $languageId) {
+                $languageNames[] = Language::name($db, $languageId);
+            }
             
             $services[] = new Service(
                 (int) $row['id'],
@@ -51,7 +68,9 @@ class Service {
                 (int) $row['min_delivery_time_days'],
                 $row['image_path'],
                 (int) $row['provider_id'],
-                $providerName
+                $providerName,
+                $languageIds,
+                $languageNames
             );
         }
     
@@ -66,6 +85,11 @@ class Service {
         if ($row) {
             $providerName = User::name($db, (int) $row['provider_id']);
             $categoryName = Category::name($db, (int)$row['category']);
+            $languageIds = Language::getServiceLanguagesIds($db, $id);
+            $languageNames = [];
+            foreach ($languageIds as $languageId) {
+                $languageNames[] = Language::name($db, $languageId);
+            }
 
             return new Service(
                 (int) $row['id'],
@@ -77,7 +101,9 @@ class Service {
                 (int) $row['min_delivery_time_days'],
                 $row['image_path'],
                 (int) $row['provider_id'],
-                $providerName
+                $providerName,
+                $languageIds,
+                $languageNames
             );
         }
 
@@ -115,6 +141,11 @@ class Service {
         while ($row = $stmt->fetch()) {
             $providerName = User::name($db, (int) $row['provider_id']);
             $categoryName = Category::name($db, (int)$row['category']);
+            $languageIds = Language::getServiceLanguagesIds($db, (int) $row['id']);
+            $languageNames = [];
+            foreach ($languageIds as $languageId) {
+                $languageNames[] = Language::name($db, $languageId);
+            }
 
             $services[] = new Service(
                 $row['id'],
@@ -126,7 +157,9 @@ class Service {
                 $row['min_delivery_time_days'],
                 $row['image_path'],
                 $row['provider_id'],
-                $providerName
+                $providerName,
+                $languageIds,
+                $languageNames
             );
         }
     
@@ -135,43 +168,122 @@ class Service {
     
     
     public function createService(PDO $db): bool {
-        $stmt = $db->prepare('
-            INSERT INTO SERVICE (description, category, price, max_delivery_time_days, min_delivery_time_days, image_path, provider_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        ');
-        
-        return $stmt->execute([
-            $this->description,
-            $this->category,
-            $this->price,
-            $this->maxDeliveryTimeDays,
-            $this->minDeliveryTimeDays,
-            $this->imagePath,
-            $this->providerId
-        ]);
+        try {
+            $db->beginTransaction();
+
+            // Insert into SERVICE table
+            $stmt = $db->prepare('
+                INSERT INTO SERVICE (description, category, price, max_delivery_time_days, min_delivery_time_days, image_path, provider_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            ');
+            $success = $stmt->execute([
+                $this->description,
+                $this->category,
+                $this->price,
+                $this->maxDeliveryTimeDays,
+                $this->minDeliveryTimeDays,
+                $this->imagePath,
+                $this->providerId
+            ]);
+
+            if (!$success) {
+                $db->rollBack();
+                return false;
+            }
+
+            // Get the last inserted service ID
+            $serviceId = (int)$db->lastInsertId();
+
+            // Insert into SERVICE_LANGUAGE table
+            $stmtLang = $db->prepare('INSERT INTO SERVICE_LANGUAGE (service_id, language_id) VALUES (?, ?)');
+            foreach ($this->languageIds as $langId) {
+                if (!$stmtLang->execute([$serviceId, $langId])) {
+                    $db->rollBack();
+                    return false;
+                }
+            }
+
+            $db->commit();
+            return true;
+        } catch (PDOException $e) {
+            $db->rollBack();
+            return false;
+        }
     }
 
     public function updateService(PDO $db): bool {
-        $stmt = $db->prepare('
-            UPDATE SERVICE 
-            SET description = ?, category = ?, price = ?, max_delivery_time_days = ?, min_delivery_time_days = ?, image_path = ?, provider_id = ? 
-            WHERE id = ?
-        ');
-        
-        return $stmt->execute([
-            $this->description,
-            $this->category,
-            $this->price,
-            $this->maxDeliveryTimeDays,
-            $this->minDeliveryTimeDays,
-            $this->imagePath,
-            $this->providerId,
-            $this->id
-        ]);
+        try {
+            $db->beginTransaction();
+
+            // Update the SERVICE table
+            $stmt = $db->prepare('
+                UPDATE SERVICE 
+                SET description = ?, category = ?, price = ?, max_delivery_time_days = ?, min_delivery_time_days = ?, image_path = ?, provider_id = ? 
+                WHERE id = ?
+            ');
+            $success = $stmt->execute([
+                $this->description,
+                $this->category,
+                $this->price,
+                $this->maxDeliveryTimeDays,
+                $this->minDeliveryTimeDays,
+                $this->imagePath,
+                $this->providerId,
+                $this->id
+            ]);
+
+            if (!$success) {
+                $db->rollBack();
+                return false;
+            }
+
+            // Delete old SERVICE_LANGUAGE relations
+            $stmtDelete = $db->prepare('DELETE FROM SERVICE_LANGUAGE WHERE service_id = ?');
+            if (!$stmtDelete->execute([$this->id])) {
+                $db->rollBack();
+                return false;
+            }
+
+            // Insert new SERVICE_LANGUAGE relations
+            $stmtLang = $db->prepare('INSERT INTO SERVICE_LANGUAGE (service_id, language_id) VALUES (?, ?)');
+            foreach ($this->languageIds as $langId) {
+                if (!$stmtLang->execute([$this->id, $langId])) {
+                    $db->rollBack();
+                    return false;
+                }
+            }
+
+            $db->commit();
+            return true;
+        } catch (PDOException $e) {
+            $db->rollBack();
+            return false;
+        }
     }
 
     public static function deleteService(PDO $db, int $id): bool {
-        $stmt = $db->prepare('DELETE FROM SERVICE WHERE id = ?');
-        return $stmt->execute([$id]);
+        try {
+            $db->beginTransaction();
+
+            // Delete associated SERVICE_LANGUAGE tuples first
+            $stmtLang = $db->prepare('DELETE FROM SERVICE_LANGUAGE WHERE service_id = ?');
+            if (!$stmtLang->execute([$id])) {
+                $db->rollBack();
+                return false;
+            }
+
+            // Delete the service itself
+            $stmt = $db->prepare('DELETE FROM SERVICE WHERE id = ?');
+            if (!$stmt->execute([$id])) {
+                $db->rollBack();
+                return false;
+            }
+
+            $db->commit();
+            return true;
+        } catch (PDOException $e) {
+            $db->rollBack();
+            return false;
+        }
     }
 }

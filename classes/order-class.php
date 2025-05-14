@@ -1,0 +1,206 @@
+<?php
+declare(strict_types = 1);
+
+require_once(__DIR__ . '/../classes/user-class.php');
+require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../classes/language-class.php');
+
+class Order {
+    public int $id;
+    public int $buyerId;
+    public ?string $buyerName;
+    public int $serviceId;
+    public ?string $serviceDescription;
+    public int $serviceLanguage;
+    public ?string $languageName;
+    public ?string $placedDate;
+    public ?string $comment;
+    public int $status;
+
+    public function __construct(
+        int $id, int $buyerId, ?string $buyerName, int $serviceId, ?string $serviceDescription,
+        int $serviceLanguage, ?string $languageName, ?string $placedDate, ?string $comment, int $status
+    ) {
+        $this->id = $id;
+        $this->buyerId = $buyerId;
+        $this->buyerName = $buyerName;
+        $this->serviceId = $serviceId;
+        $this->serviceDescription = $serviceDescription;
+        $this->serviceLanguage = $serviceLanguage;
+        $this->languageName = $languageName;
+        $this->placedDate = $placedDate;
+        $this->comment = $comment;
+        $this->status = $status;
+    }
+
+    public static function getOrders(PDO $db): array {
+        $stmt = $db->query('SELECT * FROM ORDERS');
+        $orders = [];
+
+        while ($row = $stmt->fetch()) {
+            $buyerName = User::name($db, (int)$row['buyer_id']);
+            $service = Service::getService($db, (int)$row['service_id']);
+            $languageName = Language::name($db, (int)$row['service_language']);
+
+            $orders[] = new Order(
+                (int)$row['id'],
+                (int)$row['buyer_id'],
+                $buyerName,
+                (int)$row['service_id'],
+                $service ? $service->description : null,
+                (int)$row['service_language'],
+                $languageName,
+                $row['placed_date'],
+                $row['comment'],
+                (int)$row['status']
+            );
+        }
+
+        return $orders;
+    }
+
+    public static function getOrder(PDO $db, int $id): ?Order {
+        $stmt = $db->prepare('SELECT * FROM ORDERS WHERE id = ?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+
+        if ($row) {
+            $buyerName = User::name($db, (int)$row['buyer_id']);
+            $service = Service::getService($db, (int)$row['service_id']);
+            $languageName = Language::name($db, (int)$row['service_language']);
+
+            return new Order(
+                (int)$row['id'],
+                (int)$row['buyer_id'],
+                $buyerName,
+                (int)$row['service_id'],
+                $service ? $service->description : null,
+                (int)$row['service_language'],
+                $languageName,
+                $row['placed_date'],
+                $row['comment'],
+                (int)$row['status']
+            );
+        }
+
+        return null;
+    }
+
+    /**
+     * Retrieves all orders placed by the given buyer.
+     *
+     * @param PDO $db The database connection.
+     * @param int $user_id The ID of the buyer.
+     * @return array An array of orders.
+     */
+    public static function getOrdersByBuyer(PDO $db, int $user_id): array {
+        $stmt = $db->prepare("SELECT id FROM ORDERS WHERE buyer_id = :buyer_id");
+        $stmt->bindParam(':buyer_id', $user_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $ids = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $orders = [];
+        foreach ($ids as $id) {
+            $order = self::getOrder($db, (int)$id['id']);
+            if ($order) {
+                $orders[] = $order;
+            }
+        }
+        return $orders;
+    }
+
+    /**
+     * Retrieves all orders where the given user is the service provider.
+     *
+     * @param PDO $db The database connection.
+     * @param int $user_id The ID of the provider user.
+     * @return array An array of orders.
+     */
+    public static function getOrdersByProvider(PDO $db, int $user_id): array {
+        $stmt = $db->prepare("
+            SELECT ORDERS.id as id FROM ORDERS 
+            JOIN SERVICE ON ORDERS.service_id = SERVICE.id
+            WHERE SERVICE.provider_id = :provider_id
+        ");
+        $stmt->bindParam(':provider_id', $user_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $ids = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $orders = [];
+        foreach ($ids as $id) {
+            $order = self::getOrder($db, (int)$id['id']);
+            if ($order) {
+                $orders[] = $order;
+            }
+        }
+        return $orders;
+    }
+
+    public function createOrder(PDO $db): bool {
+        $stmt = $db->prepare('
+            INSERT INTO ORDERS (id, buyer_id, service_id, service_language, placed_date, comment, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        ');
+
+        return $stmt->execute([
+            $this->id,
+            $this->buyerId,
+            $this->serviceId,
+            $this->serviceLanguage,
+            $this->placedDate,
+            $this->comment,
+            $this->status
+        ]);
+    }
+
+    public function updateOrder(PDO $db): bool {
+        $stmt = $db->prepare('
+            UPDATE ORDERS
+            SET buyer_id = ?, service_id = ?, service_language = ?, placed_date = ?, comment = ?, status = ?
+            WHERE id = ?
+        ');
+
+        return $stmt->execute([
+            $this->buyerId,
+            $this->serviceId,
+            $this->serviceLanguage,
+            $this->placedDate,
+            $this->comment,
+            $this->status,
+            $this->id
+        ]);
+    }
+
+    public static function deleteOrder(PDO $db, int $id): bool {
+        $stmt = $db->prepare('DELETE FROM ORDERS WHERE id = ?');
+        return $stmt->execute([$id]);
+    }
+  
+    /**
+     * Categorizes an array of Order objects into status-based arrays.
+     *
+     * @param Order[] $orders Array of Order objects.
+     * @return array An associative array with keys: 'pending', 'open', 'completed', 'cancelled'
+     */
+    public static function categorizeOrdersByStatus(array $orders): array {
+        $pendingOrders = [];
+        $openOrders = [];
+        $completedOrders = [];
+        $cancelledOrders = [];
+
+        foreach ($orders as $order) {
+            match ($order->status) {
+                0 => $pendingOrders[] = $order,
+                1 => $openOrders[] = $order,
+                2 => $completedOrders[] = $order,
+                3 => $cancelledOrders[] = $order,
+                default => null
+            };
+        }
+
+        return [
+            'pending' => $pendingOrders,
+            'open' => $openOrders,
+            'completed' => $completedOrders,
+            'cancelled' => $cancelledOrders
+        ];
+    }
+}
