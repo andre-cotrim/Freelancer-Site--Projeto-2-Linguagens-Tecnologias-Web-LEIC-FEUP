@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 
 $message = "";
 
@@ -13,12 +14,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $password = $_POST['password'];
         $confirmPassword = $_POST['confirm_password'];
 
+        // Password restrictions
+        $passwordErrors = [];
+        if (strlen($password) < 8) {
+            $passwordErrors[] = "A password deve ter pelo menos 8 caracteres.";
+        }
+        if (!preg_match('/[A-Z]/', $password)) {
+            $passwordErrors[] = "A password deve conter pelo menos uma letra maiúscula.";
+        }
+        if (!preg_match('/[a-z]/', $password)) {
+            $passwordErrors[] = "A password deve conter pelo menos uma letra minúscula.";
+        }
+        if (!preg_match('/[0-9]/', $password)) {
+            $passwordErrors[] = "A password deve conter pelo menos um número.";
+        }
+        if (!preg_match('/[\W_]/', $password)) {
+            $passwordErrors[] = "A password deve conter pelo menos um símbolo.";
+        }
+
         if (empty($name) || empty($username) || empty($email) || empty($password) || empty($confirmPassword)) {
             $message = "✖ Todos os campos são obrigatórios.";
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $message = "✖ Email inválido.";
         } elseif ($password !== $confirmPassword) {
-            $message = "✖ As senhas não coincidem.";
+            $message = "✖ As passwords não coincidem.";
+        } elseif (!empty($passwordErrors)) {
+            $message = "✖<br>" . implode("<br>", $passwordErrors);
         } else {
             $stmt = $pdo->prepare("SELECT COUNT(*) FROM USER WHERE username = :username OR email = :email");
             $stmt->bindParam(':username', $username);
@@ -29,16 +50,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($exists > 0) {
                 $message = "✖ O username ou email já estão em uso.";
             } else {
-                $hashedPassword = password_hash($password, PASSWORD_DEFAULT); //nao fazer assim-> ppt
-                //nao estamos a defenir id nem a criar outras 
-                $stmt = $pdo->prepare("INSERT INTO USER (name, username, email, password_hash, type) VALUES (:name, :username, :email, :password_hash, 0)"); 
+                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+                $stmt = $pdo->prepare("INSERT INTO USER (name, username, email, password_hash, type) VALUES (:name, :username, :email, :password_hash, 0)");
                 $stmt->bindParam(':name', $name);
                 $stmt->bindParam(':username', $username);
                 $stmt->bindParam(':email', $email);
                 $stmt->bindParam(':password_hash', $hashedPassword);
                 $stmt->execute();
 
-                header("Location:../pages/login.php?success=1"); //fazer assim? -> usar http_referer
+                header("Location:../pages/login.php?success=1");
                 exit();
             }
         }
@@ -46,11 +66,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = "✖ Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage());
     }
 }
-?>
 
-<!-- falta exceçoes e melhores defs de segurança -->
- <!-- verificar se ja existe na base de dados o user name -->
-  <!-- meter retriçoes palavra passe -->
+drawHeader("auth");
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -58,34 +76,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
-    <link rel="stylesheet" href="/css/register.css">
 </head>
 <body>
     <h1>Welcome! Create your account to get started</h1>
-    <form action="register.php" method="POST">
+    <form action="register.php" method="POST" class="auth-form">
         <fieldset>
             <legend>Register</legend>
-    <label for="name">Name</label>
-    <input type="text" id="name" name="name" required>
-    <label for="username">Username</label>
-    <input type="text" id="username" name="username" required>
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" required>
-    <label for="password">Password</label>
-    <input type="password"  id="password" name="password" required>
-    <label for="password">Confirm Password</label>
-    <input type="password"  id="confirmpassword" name="confirm_password" required>
-    <button type="submit">Register</button>
-    <div class="message">
-    <?php if (!empty($message)): ?>
-    <div class="message">
-        <?= $message ?> <!-- nao serve -->
-    </div>
-<?php endif; ?>
-<a href="../pages/login.php"  class="login-link" >I have account already</a>
-
-    </div>
-</fieldset>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" required>
+            <button type="submit" class="submit-auth">Register</button>
+            <?php if (!empty($message)): ?>
+                <div class="message"><?= $message ?></div>
+            <?php endif; ?>
+            <a href="../pages/login.php" class="link">I have account already</a>
+        </fieldset>
     </form>
 </body>
 </html>
+
+<?php
+drawFooter();
+?>

@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../templates/common-tpl.php');
 session_start();
 
 $message = "";
@@ -30,10 +31,13 @@ try {
         }
     }
 } catch (PDOException $e) {
-    $message = "✖ Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage());
+    $message = "✖ Erro ao conectar ao banco de dados: " .$e->getMessage();
 } catch (Exception $e) {
-    $message = "✖ Ocorreu um erro: " . htmlspecialchars($e->getMessage());
+    $message = "✖ Ocorreu um erro: " . $e->getMessage();
 }
+
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("auth");
 ?>
 
 <!DOCTYPE html>
@@ -42,32 +46,33 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="/../css/login.css">
 </head>
 <body>
     <h1>Welcome Back!</h1>
     <?php if ($success): ?>
     <div class="success">✅ Account created successfully! You can now log in.</div>
   <?php endif; ?>
-  
-
-    <form action="login.php" method="POST">
+    <form action="login.php" method="POST" class="auth-form">
         <fieldset>
             <legend>Login</legend>
     <label for="email">Email</label>
     <input type="email" id="email" name="email" required>
     <label for="password">Password</label>
     <input type="password"  id="password" name="password" required>
-    <button type="submit">Login</button>
+    <button type="submit" class="submit-auth">Login</button>
     <div class="message">
     <?php if (!empty($message)): ?>
     <div class="message">
-        <?= htmlspecialchars($message) ?>
+        <?= $message ?>
     </div>
 <?php endif; ?>
     </div>
-    <a href="../register/register.php"  class="register-link" >Dont have account yet</a>
+    <a href="../pages/register.php"  class="link" >Dont have account yet</a>
 </fieldset>
     </form>
 </body>
 </html>
+
+<?php
+drawFooter();
+?>

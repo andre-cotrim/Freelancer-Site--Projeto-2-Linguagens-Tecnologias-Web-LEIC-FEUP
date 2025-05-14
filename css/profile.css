@@ -1,0 +1,56 @@
+body {
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.profile-card {
+  border: 0.125rem solid black;
+  border-radius: 3rem;
+  padding: 4rem 3rem;
+  margin-left: 40rem;
+  width: 30rem;
+  height: 30rem;
+  text-align: center;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.profile-card img {
+  width: 10rem;
+  height: 10rem;
+  border: 0.2rem solid black;
+  border-radius: 50%;
+}
+
+h2.profile {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+a.edit-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+a.edit-icon:hover {
+  transform: scale(1.2);
+}
+
+/* alterar depois a ver */
+#bio {
+  width: 100%;
+  height: 7rem;
+  border: 0.2rem solid black;
+  border-radius: 2rem;
+  padding: 1rem;
+  font-size: 1rem;
+  resize: none;
+  box-sizing: border-box;
+  outline: none;
+  background-color: #fff;
+}
