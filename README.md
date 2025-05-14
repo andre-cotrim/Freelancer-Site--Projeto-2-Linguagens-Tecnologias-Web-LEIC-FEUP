@@ -22,5 +22,16 @@ André
 
 
 pagina principal->mudar entre freelancer e profile acccont
-nao pode haver become a freelancer sem login
 meter fotos
+falta comentarios
+Leave ratings and reviews for completed services.
+ajax/json chinock - For asynchronous web page updates.
+change password
+List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.
+Track and manage their offered services.
+Browse services using filters like category, price, and rating.
+Admin:
+Elevate a user to admin status.
+Introduce new service categories and other pertinent entities.
+
+security
