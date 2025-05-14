@@ -16,7 +16,6 @@ try {
     $pdo = getDatabase();
     $id = $_SESSION['user_id'];
 
-    // Buscar dados do freelancer
     $stmt = $pdo->prepare("SELECT name, username, bio, location, profile_pic FROM USER WHERE id = :id");
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();

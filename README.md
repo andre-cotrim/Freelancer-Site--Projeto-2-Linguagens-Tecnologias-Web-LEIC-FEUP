@@ -23,7 +23,8 @@ André
 
 pagina principal->mudar entre freelancer e profile acccont
 
-meter fotos
+meter fotos fundo
+adiciomnar profile pics
 
 falta comentarios
 Leave ratings and reviews for completed services.

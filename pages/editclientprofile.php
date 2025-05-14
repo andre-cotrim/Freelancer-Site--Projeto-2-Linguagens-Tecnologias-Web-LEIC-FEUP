@@ -59,12 +59,10 @@ try {
             header("Location: editclientprofile.php?success=password");
             exit();
         } else {
-            // Força o modal a abrir se houver erros
             echo "<script>window.onload = function() { openPasswordModal(); }</script>";
         }
     }
 
-    // Atualizar dados do perfil (POST do formulário principal)
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {
         $name = trim($_POST['name']);
         $username = trim($_POST['username']);
