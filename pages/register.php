@@ -1,12 +1,13 @@
 <?php
 require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../templates/auth-tpl.php');
 
 $message = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo = getDatabase();
 
         $name = trim($_POST['name']);
         $username = trim($_POST['username']);
@@ -68,40 +69,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 drawHeader("auth");
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
-</head>
-<body>
-    <h1>Welcome! Create your account to get started</h1>
-    <form action="register.php" method="POST" class="auth-form">
-        <fieldset>
-            <legend>Register</legend>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" required>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
-            <label for="confirm_password">Confirm Password</label>
-            <input type="password" id="confirm_password" name="confirm_password" required>
-            <button type="submit" class="submit-auth">Register</button>
-            <?php if (!empty($message)): ?>
-                <div class="message"><?= $message ?></div>
-            <?php endif; ?>
-            <a href="../pages/login.php" class="link">I have account already</a>
-        </fieldset>
-    </form>
-</body>
-</html>
-
-<?php
+drawRegister($message);
 drawFooter();
 ?>

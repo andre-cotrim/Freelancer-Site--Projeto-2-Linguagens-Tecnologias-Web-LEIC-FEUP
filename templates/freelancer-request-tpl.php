@@ -1,6 +1,5 @@
 <?php 
 declare(strict_types = 1); 
-
 require_once(__DIR__ . '/../classes/freelancer-request-class.php');
 ?>
 
@@ -35,3 +34,20 @@ function drawFreelancerRequests(array $requests): void {
 <?php
 } ?>
 
+<?php
+function drawBecomeFreelancerForm(): void { ?>
+  <h1>Welcome to the world of freelancing — where your skills meet freedom, and every project is a new adventure</h1>
+  <form action="becomefreelancer.php" class="becomefreelancerform" method="POST">
+    <fieldset>
+      <legend>Become a Freelancer!</legend>
+      <label for="motivation">Motivation</label>
+      <p>Write a short motivation text explaining why you want to become a freelancer and what you plan to do as one</p>
+      <textarea id="motivation" name="motivation" rows="6" required></textarea>
+      <button type="submit" class="submit-auth">Apply!</button>
+      <?php if (!empty($message)): ?>
+        <div class="message"><?= $message ?></div> <!-- ver depois -->
+      <?php endif; ?>
+    </fieldset>
+  </form>
+<?php }
+?>

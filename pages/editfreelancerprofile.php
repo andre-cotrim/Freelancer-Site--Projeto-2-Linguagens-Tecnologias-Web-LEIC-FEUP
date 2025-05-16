@@ -1,7 +1,9 @@
 <?php
+session_start();
+
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
-session_start();
+require_once(__DIR__ . '/../templates/editprofile-tpl.php');
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
@@ -100,79 +102,8 @@ try {
 }
 
 drawHeader("editprofile");
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Freelancer Profile</title>
-    <link rel="stylesheet" href="editfreelancerprofile.css">
-</head>
-<body>
-    <div class="profile-container">
-        <h1>Edit Freelancer Profile</h1>
-        <form action="editfreelancerprofile.php" method="POST" class="edit-freelancer-form">
-            <label for="name" class="edit-profile">Name:</label>
-            <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer['name']) ?>" required>
-            
-            <label for="username" class="edit-profile">Username:</label>
-            <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer['username']) ?>" required>
-
-            <label for="bio" class="edit-profile">Bio:</label>
-            <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($freelancer['bio']) ?></textarea>
-
-            <label for="location" class="edit-profile">Location:</label>
-            <input type="text" id="location" name="location" value="<?= htmlspecialchars($freelancer['location']) ?>">
-
-            <label for="profile_picture" class="edit-profile">Profile Picture:</label>
-            <img src="<?= htmlspecialchars($freelancer['profile_pic']) ?>" alt="">
-
-            <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
-            <button type="submit" class="submit-button">Save Changes</button>
-        </form>
-
-        <!-- Modal para editar password -->
-        <div id="passwordModal" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closePasswordModal()">&times;</span>
-                <h2>Editar Password</h2>
-                <?php if (!empty($passwordErrors)): ?>
-                    <div class="password-errors" style="color: red; margin-bottom: 1rem;">
-                        <?php foreach ($passwordErrors as $error): ?>
-                            <div><?= htmlspecialchars($error) ?></div>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
-                <form action="editfreelancerprofile.php" method="POST">
-                    <label for="new_password">Nova Password:</label>
-                    <input type="password" id="new_password" name="new_password" minlength="8" required>
-                    <label for="confirm_new_password">Confirmar Nova Password:</label>
-                    <input type="password" id="confirm_new_password" name="confirm_new_password" minlength="8" required>
-                    <button type="submit" class="submit-button">Guardar Password</button>
-                    <button type="button" class="cancel-btn" onclick="closePasswordModal()">Cancelar</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
-<?php
+drawEditFreelancerProfile($freelancer,$passwordErrors);
 drawFooter();
 ?>
 
-<script>
-function openPasswordModal() {
-    document.getElementById('passwordModal').style.display = 'flex';
-}
-function closePasswordModal() {
-    document.getElementById('passwordModal').style.display = 'none';
-}
-window.onclick = function(event) {
-    const modal = document.getElementById('passwordModal');
-    if (event.target === modal) {
-        closePasswordModal();
-    }
-}
-</script>
+<script src="../javascript/edit-profile.js"></script>

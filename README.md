@@ -24,4 +24,3 @@ index to style
 
 security
 definir variaveis para css?
-
