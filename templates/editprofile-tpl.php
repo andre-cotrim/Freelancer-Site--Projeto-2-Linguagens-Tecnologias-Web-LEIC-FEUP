@@ -6,16 +6,16 @@ function drawEditClientProfile(array $client, array $passwordErrors = []): void 
     <h1>Edit Client Profile</h1>
     <form action="editclientprofile.php" method="POST" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= htmlspecialchars($client['name']) ?>" required>
+      <input type="text" id="name" name="name" value="<?= $client['name'] ?>" required>
       
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= htmlspecialchars($client['username']) ?>" required>
+      <input type="text" id="username" name="username" value="<?=$client['username'] ?>" required>
 
       <label for="location" class="edit-profile">Location:</label>
-      <input type="text" id="location" name="location" value="<?= htmlspecialchars($client['location']) ?>">
+      <input type="text" id="location" name="location" value="<?= $client['location'] ?>">
 
       <label for="profile_picture" class="edit-profile">Profile Picture:</label>
-      <img src="<?= htmlspecialchars($client['profile_pic']) ?>" alt="">
+     <img src="<?= $client['profile_pic'] ?>" alt="">
       <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
@@ -54,19 +54,19 @@ function drawEditFreelancerProfile(array $freelancer, array $passwordErrors = []
     <h1>Edit Freelancer Profile</h1>
     <form action="editfreelancerprofile.php" method="POST" class="edit-freelancer-form" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer['name']) ?>" required>
+      <input type="text" id="name" name="name" value="<?= $freelancer['name'] ?>" required>
       
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer['username']) ?>" required>
+      <input type="text" id="username" name="username" value="<?= $freelancer['username'] ?>" required>
 
       <label for="bio" class="edit-profile">Bio:</label>
-      <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($freelancer['bio']) ?></textarea>
+      <textarea id="bio" name="bio" rows="5"><?= $freelancer['bio'] ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
-      <input type="text" id="location" name="location" value="<?= htmlspecialchars($freelancer['location']) ?>">
+      <input type="text" id="location" name="location" value="<?= $freelancer['location'] ?>">
 
       <label for="profile_picture" class="edit-profile">Profile Picture:</label>
-      <img src="<?= htmlspecialchars($freelancer['profile_pic']) ?>" alt="">
+      <img src="<?= $freelancer['profile_pic'] ?>" alt="">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>

@@ -1,8 +1,12 @@
 <?php
-session_start();
+declare(strict_types = 1);
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
+
+session_start();
+$pdo = getDatabase();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
@@ -10,26 +14,21 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 try {
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $userId = $_SESSION['user_id'];
 
-    $id = $_SESSION['user_id'];
+    $freelancer = User::getUserById($pdo, $userId); 
 
-    $stmt = $pdo->prepare("SELECT name, username, bio, location, timezone, rating FROM USER WHERE id = :id");
-    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-    $stmt->execute();
-    $freelancer = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$freelancer) {
+    if (!$freelancer and !isFreelancer($pdo,$userId)) {
         die("Erro: Freelancer não encontrado.");
     }
+
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . e->getMessage());
 }
 
 //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 drawHeader("profile");
-drawFreelancerProfile($freelancer);
+drawFreelancerProfile((array)$freelancer);
 drawFooter();
 ?>
 <!-- meter emojis -->

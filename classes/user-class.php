@@ -106,4 +106,12 @@ class User {
       $this->timezone, $this->rating, $this->id
     ]);
   }
+
+  public static function updateMotivation(PDO $db, int $userId, string $motivation): void {
+    $stmt = $db->prepare("UPDATE USER SET motivation = :motivation WHERE id = :id");
+    $stmt->bindParam(':motivation', $motivation, PDO::PARAM_STR);
+    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+    $stmt->execute();
+  }
+
 }

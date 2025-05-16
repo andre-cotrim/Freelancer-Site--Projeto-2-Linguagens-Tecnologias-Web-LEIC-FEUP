@@ -2,22 +2,23 @@
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
+
 session_start();
+$pdo = getDatabase();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
+
 $userIsLoggedIn = true;
 
 try {
-    $pdo = getDatabase();
+
     $userId = $_SESSION['user_id'];
 
-    $stmt = $pdo->prepare("SELECT name, username, location, rating, profile_pic FROM USER WHERE id = :id");
-    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
-    $stmt->execute();
-    $client = $stmt->fetch(PDO::FETCH_ASSOC);
+    $client = User::getUserById($pdo, $userId); 
+
     if (!$client) {
         die("Erro: Cliente não encontrado.");
     }
@@ -27,6 +28,6 @@ try {
 }
 
 drawHeader("profile");
-drawClientProfile($client);
+drawClientProfile((array)$client);
 drawFooter();
 ?>
