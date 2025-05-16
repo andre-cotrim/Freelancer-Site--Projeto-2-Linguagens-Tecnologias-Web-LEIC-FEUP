@@ -26,13 +26,16 @@ pagina principal->mudar entre freelancer e profile acccont
 meter fotos fundo
 adiciomnar profile pics
 
-falta comentarios
+acabar a order 
 Leave ratings and reviews for completed services.
-Track and manage their offered services.
+aditiona: negociar preço
 
-ajax/json chinock - For asynchronous web page updates.
+falta comentarios
+
+pesquisa com ajax/json chinock - For asynchronous web page updates.
 List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.
-Browse services using filters like category, price, and rating.
+Browse services using filters like category, price, and rating - substituir botões debaixo do header
+Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
 
 Admin:
 Elevate a user to admin status.
