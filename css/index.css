@@ -1,8 +1,12 @@
-/* Services Grid */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
 }
 
 .grid {
@@ -18,7 +22,6 @@ h1 {
   margin: 1em 0;
   color: #333;
 }
-
 
 article {
     background-color: #f4f4f4;
@@ -240,4 +243,129 @@ button:active,
     .grid {
         grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); /* 200px */
     }
+}
+
+/* ajustar centralizaçao do forms */
+.auth-form {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    width: 30rem;
+    text-align: center;
+    margin-left: 40rem;
+  }
+
+  .auth-form input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 0.5rem;
+    border: 0.0625rem solid #ccc;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    background-color: #f9f9f9;
+    color: #444;
+  }
+  
+  .auth-form input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #444;
+  }
+
+  button.submit-auth {
+    background-color: #444;
+    color: white;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 0.5rem;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+  
+  button.submit-auth:hover {
+    background-color: #666;
+    transform: scale(1.05);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+  }
+  
+  button.submit-auth:active {
+    background-color: #222;
+    transform: scale(0.95);
+  }
+
+  fieldset {
+    border: none;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+  }
+  
+  legend {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    background: white;
+    padding: 0 0.4rem;
+  }
+  
+  .message {
+    margin-top: 1rem;
+    font-weight: bold;
+    text-align: center;
+    color: red;
+    font-size: 1rem;
+  }
+  
+  .message.success {
+    color: green;
+  }
+  
+  .message.error {
+    color: red;
+  }
+
+  form fieldset a {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #444;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  form fieldset a:hover {
+    color: #666;
+    transform: scale(1.05);
+  }
+
+  form fieldset a:active{
+     color: #222;
+  }
+
+.becomefreelancerform {
+  background-color: white;
+  padding: 3rem;
+  border-radius: 1rem;
+  max-width: 44rem;
+  width: 100%;
+  box-shadow: 0 1rem 2rem black;
+  margin-left: 35rem;
+}
+
+.becomefreelancerform textarea{
+     width: 100%;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 0.05rem solid #ccc;
+  resize: vertical;
+  font-size: 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 9rem;
 }

@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-drawHeader("auth");
+drawHeader("index"); // scroll errado
 drawRegister($message);
 drawFooter();
 ?>

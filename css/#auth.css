@@ -1,8 +1,3 @@
-* {
-    font-family: 'Segoe UI', sans-serif;
-  }
-  
-  /* corrigir overflow */
   body {
     height: 100vh;
     background-image: url('https://picsum.photos/1600/900');

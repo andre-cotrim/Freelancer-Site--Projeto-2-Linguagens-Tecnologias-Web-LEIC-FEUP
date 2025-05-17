@@ -31,7 +31,7 @@ try {
 }
 
 //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader("auth");
+drawHeader("index");
 drawLogin($message, $success);
 drawFooter();
 ?>

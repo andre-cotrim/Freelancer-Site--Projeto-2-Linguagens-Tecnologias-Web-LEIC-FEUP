@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
     $message = null;
     //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-    drawHeader("auth");
-    drawBecomeFreelancerForm();
+    drawHeader("index");
+    drawBecomeFreelancerForm(); //tirar fieldset ou form
     drawFooter();
 ?>
