@@ -26,3 +26,5 @@ security
 definir variaveis para css?
 
 delete user?
+confirmar todas as navbars
+uniformizar css
