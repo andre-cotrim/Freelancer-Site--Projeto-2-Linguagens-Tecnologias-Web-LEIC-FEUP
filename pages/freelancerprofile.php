@@ -6,10 +6,10 @@ require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
 
 session_start();
-$pdo = getDatabase();
+$db = getDatabase();
 $userIsLoggedIn = true;
 
-if (!isset($_SESSION['user_id'])) {
+if (!isset($_SESSION['user_id']) && User::isFreelancer($db, $_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
@@ -17,9 +17,9 @@ if (!isset($_SESSION['user_id'])) {
 try {
     $userId = $_SESSION['user_id'];
 
-    $freelancer = User::getUserById($pdo, $userId); 
+    $freelancer = User::getUserById($db, $userId); 
 
-    if (!$freelancer and !isFreelancer($pdo,$userId)) {
+    if (!$freelancer and !isFreelancer($db,$userId)) {
         die("Erro: Freelancer não encontrado.");
     }
 
