@@ -1,40 +1,115 @@
 <?php
     declare(strict_types = 1);
     require_once(__DIR__ . '/../database/db-connection.php');
+    require_once(__DIR__ . '/../classes/user-class.php')
 ?>
 
+<!--timezone? -->
 <?php
-function drawClientProfile(array $client): void { ?>
+function drawClientProfile(User $client): void { ?>
   <div class="profile-card">
-    <a href="editclientprofile.php" class="edit-icon">✏️</a>
-    <img src="<?= $client['profile_pic'] ?? 'default-profile.png' ?>" alt="">
-    <h2 id="name" class="profile"><?= $client['name'] ?></h2>
-    <h2 id="username" class="profile"><?= $client['username'] ?></h2>
-    <h3>Location:</h3>
-    <p id="location"><?= $client['location'] ?></p>
+    <a href="editclientprofile.php" title="Editar perfil">✏️</a>
+
+    <div class="profile-image">
+      <img src="<?= $client->profile_pic ?? 'default-profile.png' ?>">
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('profile')">Perfil</button>
+      <button class="tab-btn" onclick="showTab('details')">Detalhes</button>
+    </div>
+
+    <div id="profile" class="tab-content active">
+      <h2 class="profile-name"><?=$client->name ?></h2>
+      <h3 class="profile-username">@<?= $client->username ?></h3>
+      <h4>Bio:</h4>
+      <p class="bio"><?= $client->bio ?></p>
+    </div>
+
+    <div id="details" class="tab-content">
+      <h4>Localização:</h4>
+      <p id="location"><?= $client->location ?></p>
+      <h4>Tipo de Conta:</h4>
+      <p id="type">
+        <?php
+        switch ($client->type) {
+          case 0:
+            echo "User";
+            break;
+          case 1:
+            echo "Freelancer";
+            break;
+          case 2:
+            echo "Admin";
+            break;
+          default:
+            echo "Desconhecido";
+        }
+        ?>
+      </p>
+    </div>
   </div>
 <?php }
 ?>
 
+<!-- skills  -->
 <?php
-function drawFreelancerProfile(array $freelancer): void { ?>
+function drawFreelancerProfile(User $freelancer): void { ?>
   <div class="profile-card">
-    <a href="editfreelancerprofile.php" class="edit-icon">✏️</a>
-    <img src="<?= $freelancer['profile_pic'] ?? 'default-profile.png' ?>" alt="">
-    <h2 id="name" class="profile"><?= $freelancer['name'] ?></h2>
-    <h2 id="username" class="profile"><?= $freelancer['username'] ?></h2>
-    <label for="bio">Bio:</label>
-    <div id="bio"><?= $freelancer['bio']?></div>
-    <h2 id="location" class="profile">Location: <?= $freelancer['location'] ?></h2>
-    <h2 id="timezone" class="profile">Online: <?= $freelancer['timezone'] ?></h2>
-    <h2 id="rating" class="profile">Rating:
-      <?php
-      $rating = $freelancer['rating'] ?? 0;
-      for ($i = 1; $i <= 5; $i++) {
-        echo $i <= $rating ? '⭐' : '☆';
-      }
-      ?>
-    </h2>
+    <a href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
+
+    <div class="profile-image">
+      <img src="<?= $freelancer->profile_pic ?? 'default-profile.png' ?>">
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('profile')">Perfil</button>
+      <button class="tab-btn" onclick="showTab('details')">Detalhes</button>
+    </div>
+
+    <div id="profile" class="tab-content active">
+      <h2 class="profile-name"><?= $freelancer->name ?></h2>
+      <h3 class="profile-username">@<?= $freelancer->username ?></h3>
+      <h4>Bio:</h4>
+      <p id="bio"><?= $freelancer->bio ?></p>
+    </div>
+
+    <div id="details" class="tab-content">
+      <h4>Localização:</h4>
+      <p><?= $freelancer->location ?></p>
+
+      <h4>Fuso horário:</h4>
+      <p><?= $freelancer->timezone ?></p>
+
+      <h4>Rating:</h4>
+      <p>
+        <?php
+        $rating = $freelancer->rating ?? 0;
+        for ($i = 1; $i <= 5; $i++) {
+          echo $i <= $rating ? '⭐' : '☆';
+        }
+        ?>
+      </p>
+
+      <h4>Tipo de Conta:</h4>
+      <p>
+        <?php
+        switch ($freelancer->type) {
+          case 0:
+            echo "User";
+            break;
+          case 1:
+            echo "Freelancer";
+            break;
+          case 2:
+            echo "Admin";
+            break;
+          default:
+            echo "Desconhecido";
+        }
+        ?>
+      </p>
+    </div>
   </div>
 <?php }
 ?>

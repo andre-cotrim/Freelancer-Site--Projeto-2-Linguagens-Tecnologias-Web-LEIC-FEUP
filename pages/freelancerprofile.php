@@ -7,6 +7,7 @@ require_once(__DIR__ . '/../templates/profile-tpl.php');
 
 session_start();
 $pdo = getDatabase();
+$userIsLoggedIn = true;
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
@@ -28,7 +29,7 @@ try {
 
 //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 drawHeader("profile");
-drawFreelancerProfile((array)$freelancer);
+drawFreelancerProfile($freelancer);
 drawFooter();
 ?>
-<!-- meter emojis -->
+<script src="../javascript/profile-tab.js"></script>

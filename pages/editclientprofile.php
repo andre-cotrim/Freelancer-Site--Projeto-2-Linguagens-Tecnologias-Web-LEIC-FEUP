@@ -86,12 +86,12 @@ try {
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
-        header("Location: client.php");
+        header("Location: clientprofile.php");
         exit();
     }
 
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage()));
+    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 drawHeader("editprofile");
 drawEditClientProfile($client,$passwordErrors);

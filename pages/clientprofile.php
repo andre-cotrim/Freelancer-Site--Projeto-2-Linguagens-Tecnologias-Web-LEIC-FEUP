@@ -28,6 +28,7 @@ try {
 }
 
 drawHeader("profile");
-drawClientProfile((array)$client);
+drawClientProfile($client);
 drawFooter();
 ?>
+<script src="../javascript/profile-tab.js"></script>
