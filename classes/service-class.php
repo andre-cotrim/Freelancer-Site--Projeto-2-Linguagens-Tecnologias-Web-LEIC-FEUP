@@ -4,6 +4,7 @@ declare(strict_types = 1);
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/category-class.php');
 require_once(__DIR__ . '/../classes/language-class.php');
+require_once(__DIR__ . '/../functions/image-handler.php');
 
 class Service {
     public int $id;
@@ -263,6 +264,19 @@ class Service {
 
     public static function deleteService(PDO $db, int $id): bool {
         try {
+            $stmt = $db->prepare('SELECT image_path FROM SERVICE WHERE id = ?');
+            $stmt->execute([$id]);
+            $row = $stmt->fetch();
+            $imagePath = $row['image_path'];
+            if ($imagePath) {
+                if (!preg_match('/uploads\/default_service_pic.*/', $imagePath) && !empty($imagePath)) {
+                    $result = deleteImageFile($imagePath);
+                    if (!$result['success']) {
+                        return false;
+                    }
+                }
+            }
+
             $db->beginTransaction();
 
             // Delete associated SERVICE_LANGUAGE tuples first

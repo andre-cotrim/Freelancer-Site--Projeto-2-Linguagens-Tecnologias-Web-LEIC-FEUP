@@ -4,6 +4,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (form) {
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
+
+            const src = document.getElementById('servicePhotoPreview').src;
+            console.log(src);
+            const match = src.match(/\/uploads\/[^\/]+\.(png|jpg|jpeg|gif|webp|bmp|svg)/i);
+            let uploadPath = match ? match[0] : '';
+            uploadPath = '..' + uploadPath;
             
             // Get selected languages from the UI
             const selectedLanguages = Array.from(
@@ -13,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Create form data
             const formData = new FormData(form);
             formData.append('selected_languages', JSON.stringify(selectedLanguages));
+            formData.append('image', uploadPath);
             
             try {
                 const response = await fetch('../api/add-service.php', {
@@ -33,4 +40,64 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+});
+
+document.getElementById('servicePhotoInput').addEventListener('change', function () {
+    const fileInput = this;
+    const formData = new FormData();
+    
+    if (fileInput.files.length === 0) return;
+
+    formData.append('service_image', fileInput.files[0]);
+    const src = document.getElementById('servicePhotoPreview').src;
+    const match = src.match(/\/uploads\/[^\/]+\.(png|jpg|jpeg|gif|webp|bmp|svg)/i);
+    let uploadPath = match ? match[0] : '';
+    uploadPath = '..' + uploadPath;
+    formData.append('current_image', uploadPath);
+
+
+    fetch('../api/update-new-service-pic.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin' // send cookies/session
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('servicePhotoPreview').src = data.imagePath + '?t=' + new Date().getTime();
+        } else {
+            alert('Upload failed: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('Upload error: ' + error.message);
+    });
+});
+
+document.getElementById('deleteServicePhotoBtn').addEventListener('click', function () {
+    const formData = new FormData();
+    
+    const src = document.getElementById('servicePhotoPreview').src;
+    const match = src.match(/\/uploads\/[^\/]+\.(png|jpg|jpeg|gif|webp|bmp|svg)/i);
+    let uploadPath = match ? match[0] : '';
+    uploadPath = '..' + uploadPath;
+    formData.append('current_image', uploadPath);
+
+    fetch('../api/update-new-service-pic.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin' // send cookies/session
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('servicePhotoPreview').src = data.imagePath + '?t=' + new Date().getTime();
+        } else {
+            alert('Upload failed: ' + data.message);
+        }
+        document.getElementById('servicePhotoInput').value = '';
+    })
+    .catch(error => {
+        alert('Upload error: ' + error.message);
+    });
 });

@@ -10,6 +10,7 @@ function sendNewServiceForm(PDO $db): bool {
     $price = $_POST['price'] ?? null;
     $max_days = $_POST['max_delivery_time_days'] ?? null;
     $min_days = $_POST['min_delivery_time_days'] ?? null;
+    $image_path = $_POST['image'] ?? "../uploads/default_service_pic.jpg";
     $selected_language_ids = json_decode($_POST['selected_languages'] ?? '[]', true);
     // Clean up selected languages
     foreach ($selected_language_ids as $key => $value) {
@@ -18,7 +19,7 @@ function sendNewServiceForm(PDO $db): bool {
         }
     }
     $selected_language_ids = array_map('intval', $selected_language_ids);
-    $service = new Service(0, $description, $category, "", $price, $max_days, $min_days, "", $_SESSION['user_id'], "", $selected_language_ids, []);
+    $service = new Service(0, $description, $category, "", $price, $max_days, $min_days, $image_path, $_SESSION['user_id'], "", $selected_language_ids, []);
 
     if ($description && $category && $price && !empty($selected_language_ids)) {
         try {

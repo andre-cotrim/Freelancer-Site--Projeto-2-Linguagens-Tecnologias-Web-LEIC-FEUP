@@ -116,13 +116,17 @@ drawHeader("editprofile");
             <label for="location" class="edit-profile">Location:</label>
             <input type="text" id="location" name="location" value="<?= htmlspecialchars($client['location']) ?>">
 
-            <label for="profile_picture" class="edit-profile">Profile Picture:</label>
-            <img src="<?= $client['profile_pic']?>" alt="">
-            <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
-
             <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
             <button type="submit" class="submit-button">Save Changes</button>
         </form>
+
+        <div>
+          <label for="profile_picture">Profile Picture:</label><br>
+          <img id="profilePicturePreview" src="<?= htmlspecialchars($client['profile_pic']) ?>" alt="Profile Picture" style="max-width: 150px; display: block; margin-bottom: 0.5rem;">
+          <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
+          <div id="uploadMessage" style="color: red; margin-top: 0.5rem;"></div>
+          <button type="button" id="deleteProfilePicBtn" class="delete-button">Delete Profile Picture</button>
+        </div>
 
         <!-- Modal para editar password -->
         <div id="passwordModal" class="modal">
@@ -168,3 +172,5 @@ window.onclick = function(event) {
     }
 }
 </script>
+
+<script src="../javascript/update-profile-pic.js"></script>

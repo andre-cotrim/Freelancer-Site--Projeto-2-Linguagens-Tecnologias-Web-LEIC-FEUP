@@ -35,7 +35,7 @@
     <div class="main-header">
       <div class="logo-container">
       <a href="../../pages/index.php" class="logo-link">
-        <img src="https://picsum.photos/100" alt="Logo" class="logo">
+        <img src="../uploads/logo.jpg" alt="Logo" class="logo">
         <span class="logo-title">Writerr</span>
       </a>
       </div>
@@ -79,10 +79,10 @@
 
 <?php function drawFreelancerNav(): void { ?>
     <a href="../pages/my-orders-freelancers.php">My Orders</a>
-    <a href="../../my-services.php">My services</a>
-    <a href="../../pages/messages.php">Messages</a>
-    <a href="../../freelancerprofile.php">Profile</a>
-    <a href="../../pages/logout.php">Log Out</a>
+    <a href="../pages/my-services.php">My services</a>
+    <a href="../pages/messages.php">Messages</a>
+    <a href="../pages/freelancerprofile.php">Profile</a>
+    <a href="../pages/logout.php">Log Out</a>
 <?php } ?>
 
 <?php function drawAdminNav(): void { ?>
@@ -98,7 +98,7 @@
     <link rel="stylesheet" href="../../css/footer.css">
     <footer class="site-footer">
         <div class="footer-logo-container">
-            <img src="https://picsum.photos/100" alt="Logo" class="footer-logo">
+            <img src="../uploads/logo.jpg" alt="Logo" class="footer-logo">
         </div>
         <div class="footer-center">@Writerr</div>
         <div class="footer-right">Contact Information: writerr@is.easy</div>

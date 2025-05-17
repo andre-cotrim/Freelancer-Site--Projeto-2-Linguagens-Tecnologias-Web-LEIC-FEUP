@@ -1,0 +1,42 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+  echo json_encode(['success' => false, 'error' => 'Unauthorized']);
+  exit;
+}
+
+$data = json_decode(file_get_contents('php://input'), true);
+
+if (!isset($data['id'])) {
+  echo json_encode(['success' => false, 'error' => 'Invalid input']);
+  exit;
+}
+
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/user-class.php');
+require_once(__DIR__ . '/../classes/service-class.php');
+
+try {
+  $db = getDatabase();
+
+  if (!(User::isFreelancer($db, $_SESSION['user_id']) || User::isAdmin($db, $_SESSION['user_id']))) {
+    echo json_encode(['success' => false]);
+    exit();
+  }
+  $service = Service::getService($db, (int)$data['id']);
+
+  if (!$service || $service->providerId !== intval($_SESSION['user_id'])) {
+    echo json_encode(['success' => false, 'error' => 'Permission denied']);
+    exit;
+  }
+
+  if (Service::deleteService($db, $service->id)) {
+    echo json_encode(['success' => true]);
+  } else {
+    echo json_encode(['success' => false, 'error' => 'Failed to delete service']);
+  }
+} catch (PDOException $e) {
+  echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+  exit;
+}

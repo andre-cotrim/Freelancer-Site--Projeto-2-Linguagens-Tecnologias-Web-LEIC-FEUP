@@ -11,6 +11,7 @@ class Order {
     public ?string $buyerName;
     public int $serviceId;
     public ?string $serviceDescription;
+    public ?string $imagePath;
     public int $serviceLanguage;
     public ?string $languageName;
     public ?string $placedDate;
@@ -18,7 +19,7 @@ class Order {
     public int $status;
 
     public function __construct(
-        int $id, int $buyerId, ?string $buyerName, int $serviceId, ?string $serviceDescription,
+        int $id, int $buyerId, ?string $buyerName, int $serviceId, ?string $serviceDescription, ?string $imagePath,
         int $serviceLanguage, ?string $languageName, ?string $placedDate, ?string $comment, int $status
     ) {
         $this->id = $id;
@@ -26,6 +27,7 @@ class Order {
         $this->buyerName = $buyerName;
         $this->serviceId = $serviceId;
         $this->serviceDescription = $serviceDescription;
+        $this->imagePath = $imagePath;
         $this->serviceLanguage = $serviceLanguage;
         $this->languageName = $languageName;
         $this->placedDate = $placedDate;
@@ -48,6 +50,7 @@ class Order {
                 $buyerName,
                 (int)$row['service_id'],
                 $service ? $service->description : null,
+                $service ? $service->imagePath : null,
                 (int)$row['service_language'],
                 $languageName,
                 $row['placed_date'],
@@ -75,6 +78,7 @@ class Order {
                 $buyerName,
                 (int)$row['service_id'],
                 $service ? $service->description : null,
+                $service ? $service->imagePath : null,
                 (int)$row['service_language'],
                 $languageName,
                 $row['placed_date'],

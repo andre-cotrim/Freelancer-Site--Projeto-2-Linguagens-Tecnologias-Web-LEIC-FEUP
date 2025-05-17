@@ -35,3 +35,56 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+document.getElementById('servicePhotoInput').addEventListener('change', function () {
+    const fileInput = this;
+    const formData = new FormData();
+    const serviceId = document.getElementById('editServiceForm').dataset.serviceId;
+    
+    if (fileInput.files.length === 0) return;
+
+    formData.append('service_image', fileInput.files[0]);
+    formData.append('service_id', serviceId);  // make sure your PHP endpoint expects this
+
+    fetch('../api/update-service-picture.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin' // send cookies/session
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('servicePhotoPreview').src = data.imagePath + '?t=' + new Date().getTime();
+        } else {
+            alert('Upload failed: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('Upload error: ' + error.message);
+    });
+});
+
+document.getElementById('deleteServicePhotoBtn').addEventListener('click', function () {
+    const serviceId = document.getElementById('editServiceForm').dataset.serviceId;
+
+    const formData = new FormData();
+    formData.append('service_id', serviceId);
+    // Do not include the image file -> deletion is triggered
+
+    fetch('../api/update-service-picture.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin' // send cookies/session
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('servicePhotoPreview').src = data.imagePath + '?t=' + new Date().getTime();
+        } else {
+            alert('Delete failed: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('Delete error: ' + error.message);
+    });
+});

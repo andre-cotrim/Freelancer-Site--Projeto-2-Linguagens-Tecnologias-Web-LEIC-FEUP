@@ -4,7 +4,7 @@ require_once(__DIR__ . '/../database/db-connection.php');
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../login.php");
+    header("Location: login.php");
     exit();
 }
 $userIsLoggedIn = true;
@@ -39,7 +39,7 @@ drawHeader("profile");
 <body>
     <div class = "profile-card">
     <a href="editclientprofile.php" class="edit-icon">✏️</a>
-        <img src="<?= $client['profile_pic'] ?? 'default-profile.png' ?>" alt="">
+        <img src="<?= $client['profile_pic'] ?? '../uploads/default_profile_pic.jpg' ?>" alt="">
         <h2 id="name" class = "profile"><?= $client['name'] ?></h2>
         <h2 id="username" class = "profile"><?=$client['username'] ?></h2>
         <h3>Location:</h3>

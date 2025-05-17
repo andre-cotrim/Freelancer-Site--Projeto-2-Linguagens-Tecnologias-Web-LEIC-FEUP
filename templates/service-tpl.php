@@ -20,7 +20,7 @@
           <article class="service-card">
             <a href="../../pages/service.php?id=<?=$service->id?>">
             <figure>
-              <img src="https://picsum.photos/300/200?random=<?= $service->id ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+              <img src="<?= $service->imagePath ? htmlspecialchars($service->imagePath) : '../uploads/default_service_pic.jpg' ?>" alt="Image for <?= htmlspecialchars($service->description) ?> path: |<?php $service->imagePath?>|">
               <figcaption>
                 <h4><?= htmlspecialchars($service->description) ?></h4>
                 <p><strong>Price:</strong> €<?= number_format($service->price, 2) ?></p>
@@ -42,8 +42,8 @@
           <h3><?= htmlspecialchars($provider->name) ?></h3>
           <div class="provider-profile">
               <figure class="profile-pic-container">
-                  <a href="../../client.php?id=<?= $provider->id ?>" class="profile-link">
-                    <img src="https://picsum.photos/300/200?random=<?=$provider->id * 3?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
+                  <a href="../pages/client.php?id=<?= $provider->id ?>" class="profile-link">
+                    <img src="<?= $provider->providerPic ? htmlspecialchars($provider->providerPic) : '../uploads/default_profile_pic.jpg' ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
                   </a>
               </figure>
               <div class="profile-details">
@@ -81,9 +81,9 @@
  */
 function drawEditableService(Service $service): void {
     ?>
-    <article id="available-service">
+    <article id="available-service-<?= (int)$service->id ?>">
         <figure>
-            <img src="https://picsum.photos/300/200?random=<?= (int)$service->id ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+            <img src="<?= $service->imagePath ? htmlspecialchars($service->imagePath) : '../uploads/default_service_pic.jpg' ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
             <figcaption><?= htmlspecialchars($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
         </figure>
         <p>Price: <?= htmlspecialchars((string)$service->price, ENT_QUOTES, 'UTF-8') ?></p>
@@ -96,6 +96,7 @@ function drawEditableService(Service $service): void {
             <input type="hidden" name="id" value="<?= (int)$service->id ?>">
             <button type="submit">Edit</button>
         </form>
+        <button class="delete-service-btn" data-service-id="<?= (int)$service->id ?>" style="margin-left: 1em;">Delete</button>
     </article>
 <?php } ?>
 
@@ -115,7 +116,7 @@ function drawEditableServices(array $services): void {
     foreach ($services as $service) {
         drawEditableService($service);
     }
-    echo '</section>';
+    echo '</section> <script src="../javascript/my-services.js" defer></script>';
 }
 ?>
 
@@ -136,6 +137,12 @@ function drawEditServiceForm(PDO $db, Service $service): void {
     ?>
     <main>
     <h1>Edit Service</h1>
+    <form class="service-form">
+        <h2>Service Image</h2>
+        <img id="servicePhotoPreview" src="<?= $service->imagePath ? htmlspecialchars($service->imagePath) : '../uploads/default_service_pic.jpg'?>" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
+        <input type="file" id="servicePhotoInput" accept="image/*">
+        <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+    </form>
 
     <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
         <label for="description">Description:</label><br>
@@ -197,6 +204,13 @@ function drawNewServiceForm(PDO $db): void {
     ?>
     <main>
     <h1>Create a New Service</h1>
+
+    <form class="service-form">
+        <h2>Service Image</h2>
+        <img id="servicePhotoPreview" src="../uploads/default_service_pic.jpg" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
+        <input type="file" id="servicePhotoInput" accept="image/*">
+        <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+    </form>
 
     <form method="POST" id="newServiceForm" class="service-form">
         <label for="description">Description:</label><br>

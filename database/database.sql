@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS USER (
     password_hash TEXT NOT NULL,
     type INTEGER CHECK(type >= 0 AND type <= 2),
     motivation TEXT,
-    profile_pic TEXT DEFAULT 'default_profile_pic.png',
+    profile_pic TEXT DEFAULT '../uploads/default_profile_pic.png',
     bio TEXT DEFAULT 'No bio available',
     location TEXT DEFAULT 'Not specified',
     timezone TEXT DEFAULT  'Not specified',
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS SERVICE (
     price DECIMAL(10, 2) NOT NULL CHECK(price > 0),
     max_delivery_time_days INT CHECK(max_delivery_time_days >= 0),
     min_delivery_time_days INT CHECK(min_delivery_time_days >= 0),
-    image_path TEXT,
+    image_path TEXT DEFAULT '../uploads/default_service_pic.png',
     provider_id INT NOT NULL REFERENCES USER(id)
 );
 

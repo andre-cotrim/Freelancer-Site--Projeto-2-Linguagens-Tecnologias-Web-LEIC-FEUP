@@ -93,17 +93,32 @@ class User {
     return $user['type'] === 1;
   }
 
-  public function save(PDO $db): void {
-    $stmt = $db->prepare('
-      UPDATE USER
-      SET name = ?, username = ?, email = ?, password_hash = ?, type = ?, motivation = ?, 
-          profile_pic = ?, bio = ?, location = ?, timezone = ?, rating = ?
-      WHERE id = ?
-    ');
-    $stmt->execute([
-      $this->name, $this->username, $this->email, $this->passwordHash, $this->type,
-      $this->motivation, $this->profilePic, $this->bio, $this->location,
-      $this->timezone, $this->rating, $this->id
-    ]);
+  public function save(PDO $db): bool {
+      try {
+          $stmt = $db->prepare('
+            UPDATE USER
+            SET name = ?, username = ?, email = ?, password_hash = ?, type = ?, motivation = ?, 
+                profile_pic = ?, bio = ?, location = ?, timezone = ?, rating = ?
+            WHERE id = ?
+          ');
+      
+          $success = $stmt->execute([
+            $this->name, $this->username, $this->email, $this->passwordHash, $this->type,
+            $this->motivation, $this->profilePic, $this->bio, $this->location,
+            $this->timezone, $this->rating, $this->id
+          ]);
+        
+          return $success;
+      } catch (PDOException $e) {
+          // Optionally log $e->getMessage()
+          return false;
+      }
+  }
+
+  public function isAnAdmin(): bool {
+    return $this->type === 2;
+  }
+  public function isAFreelancer(): bool {
+    return $this->type === 1;
   }
 }

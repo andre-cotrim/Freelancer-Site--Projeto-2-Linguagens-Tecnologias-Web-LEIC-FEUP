@@ -20,7 +20,7 @@ function drawOrder(Order $order): void {
     <article id="<?php echo $articleId; ?>" data-order-id="<?= (int)$order->id ?>">
       <figure>
         <img 
-          src="https://picsum.photos/300/200?random=<?= (int)$order->serviceId * 3 ?>"
+          src="<?= $order->imagePath ? htmlspecialchars($order->imagePath) : '../uploads/default_service_pic.jpg' ?>"
           alt="Order Image"
         >
         <figcaption><?php echo htmlspecialchars($order->serviceDescription ?? '', ENT_QUOTES, 'UTF-8'); ?></figcaption>
