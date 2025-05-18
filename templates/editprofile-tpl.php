@@ -11,6 +11,9 @@ function drawEditClientProfile(User $client, array $passwordErrors = []): void {
       <label for="username" class="edit-profile">Username:</label>
       <input type="text" id="username" name="username" value="<?=$client->username ?>" required>
 
+       <label for="bio" class="edit-profile">Bio:</label>
+      <textarea id="bio" name="bio" rows="5"><?= $client->bio ?></textarea>
+
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= $client->location ?>">
 
@@ -49,7 +52,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = []): void {
 ?>
 
 <?php
-function drawEditFreelancerProfile(array $freelancer, array $passwordErrors = []): void { ?>
+function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = []): void { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
     <form action="editfreelancerprofile.php" method="POST" class="edit-freelancer-form" enctype="multipart/form-data">

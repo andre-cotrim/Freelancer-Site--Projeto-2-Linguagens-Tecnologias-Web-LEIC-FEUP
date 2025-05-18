@@ -22,10 +22,10 @@ $userIsLoggedIn = true;
 $passwordErrors = [];
 
 try {
-    $pdo = getDatabase();
+    $db = getDatabase();
     $userId = $_SESSION['user_id'];
 
-     $client = User::getUserById($pdo, $userId);
+     $client = User::getUserById($db, $userId);
 
 
     if (!$client) {
@@ -34,7 +34,7 @@ try {
 
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_password']) && isset($_POST['confirm_new_password'])) {
-        UpdatePassword($pdo,$userId,$_POST['new_password'],$_POST['new_password']);
+        UpdatePassword($db,$userId,$_POST['new_password'],$_POST['new_password']);
     }
 
      if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {
@@ -44,7 +44,7 @@ try {
         $location = trim($_POST['location']);
         // $profilePic = $freelancer['profile_pic']; 
 
-        updateClientProfile($pdo,$client);
+        updateClientProfile($db,$userId,$name,$username,$bio,$location);
 
         header("Location: clientprofile.php");
         exit();

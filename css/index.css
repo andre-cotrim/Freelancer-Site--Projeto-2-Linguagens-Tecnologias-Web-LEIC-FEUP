@@ -251,8 +251,8 @@ button:active,
     border-radius: 1rem;
     width: 30rem;
     text-align: center;
-    margin-left: 40rem;
-  }
+    margin: 0 auto 0 auto;
+}
 
   .auth-form input[type="email"],
   input[type="password"],
