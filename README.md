@@ -15,12 +15,9 @@ nova navbar
 andre:
 Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
 Admin:
-Elevate a user to admin status.
-Introduce new service categories and other pertinent entities.
-aditional: remover serviços
-remover users
+Introduce new service categories and ->other pertinent entities.<-
 aditional : paginas perfil
-index to style
+
 
 security
 definir variaveis para css?
@@ -28,3 +25,4 @@ definir variaveis para css?
 delete user?
 confirmar todas as navbars
 uniformizar css
+index to style (f2)

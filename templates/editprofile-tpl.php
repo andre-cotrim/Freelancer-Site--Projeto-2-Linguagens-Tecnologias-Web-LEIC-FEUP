@@ -18,7 +18,6 @@ function drawEditClientProfile(User $client, array $passwordErrors = []): void {
       <input type="text" id="location" name="location" value="<?= $client->location ?>">
 
       <label for="profile_picture" class="edit-profile">Profile Picture:</label>
-     <img src="<?= $client->profile_pic ?>" alt="">
       <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
@@ -68,10 +67,10 @@ function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [])
 
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= $freelancer->location ?>">
-      <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
 
       <label for="profile_picture" class="edit-profile">Profile Picture:</label>
-      <img src="<?= $freelancer->profile_pic ?>" alt="">
+      <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
+
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>

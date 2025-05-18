@@ -124,5 +124,17 @@ public static function createUser(PDO $db, string $name, string $username, strin
     ]);
 }
 
+public static function deleteUser(PDO $db, int $userId){
+  $stmt = $db->prepare("DELETE FROM USER WHERE id = ?");
+  $stmt->execute([$userId]);
+
+}
+
+public static function makeAdmin(PDO $db, int $userId){
+  $stmt = $db->prepare("UPDATE USER SET type = 2 WHERE id = ?");
+  $stmt->execute([$userId]);
+
+}
+
 
 }
