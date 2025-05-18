@@ -29,7 +29,7 @@ try {
     }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_password']) && isset($_POST['confirm_new_password'])) {
-        UpdatePassword($db,$userId,$_POST['new_password'],$_POST['new_password']);
+        $passwordErrors = UpdatePassword($db,$userId,$_POST['new_password'],$_POST['new_password']);
     }
     // Atualizar dados do perfil (POST do formulário principal)
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {
@@ -56,3 +56,10 @@ drawFooter();
 
 <script src="../javascript/edit-profile.js"></script>
 <!-- falta editar fuso horario -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  <?php if (!empty($passwordErrors)): ?>
+    openPasswordModal();
+  <?php endif; ?>
+});
+</script>

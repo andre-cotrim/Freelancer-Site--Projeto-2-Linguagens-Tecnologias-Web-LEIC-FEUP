@@ -1,9 +1,4 @@
 <?php
-
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
 session_start();
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
@@ -34,7 +29,7 @@ try {
 
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_password']) && isset($_POST['confirm_new_password'])) {
-        UpdatePassword($db,$userId,$_POST['new_password'],$_POST['new_password']);
+        $passwordErrors = UpdatePassword($db,$userId,$_POST['new_password'],$_POST['new_password']);
     }
 
      if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {
@@ -59,3 +54,10 @@ drawFooter();
 ?>
 
 <script src="../javascript/edit-profile.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  <?php if (!empty($passwordErrors)): ?>
+    openPasswordModal();
+  <?php endif; ?>
+});
+</script>

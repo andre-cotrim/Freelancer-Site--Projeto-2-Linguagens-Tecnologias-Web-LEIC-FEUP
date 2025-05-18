@@ -44,7 +44,7 @@ class Register{
         return $errors;
     }
 
-    public static function validateRegisterFields(string $name, string $username, string $email, string $password, string $confirmPassword): ?string {
+    public static function validateRegisterFields(string $name, string $username, string $email, string $password, string $confirmPassword, array $passwordErrors): ?string {
     if (empty($name) || empty($username) || empty($email) || empty($password) || empty($confirmPassword)) {
         return "✖ Todos os campos são obrigatórios.";
     }
@@ -54,6 +54,9 @@ class Register{
     if ($password !== $confirmPassword) {
         return "✖ As passwords não coincidem.";
     }
+    if (Register::checkUserExists($db,$register)) {
+                $message = "✖ O username ou email já estão em uso.";
+    } 
     if (!empty($passwordErrors)) {
         return "✖<br>" . implode("<br>", $passwordErrors);
     }

@@ -22,11 +22,11 @@ function UpdatePassword(PDO $db, int $userId, string $newPassword, string $confi
     }
 
     if (empty($passwordErrors)) {
-        $user = User::getUserById($db, $userId);
-        if ($user) {
-            $user->passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
-            $user->save($db);
-        }
+        $stmt = $db->prepare("UPDATE USER SET password_hash = :password_hash WHERE id = :id");
+        $stmt->bindParam(':password_hash', password_hash($newPassword, PASSWORD_DEFAULT), PDO::PARAM_STR);
+        $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+        $stmt->execute();
     }
+
     return $passwordErrors;
 }

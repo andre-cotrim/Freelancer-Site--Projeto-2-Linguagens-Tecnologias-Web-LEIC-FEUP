@@ -4,6 +4,7 @@ function openPasswordModal() {
 function closePasswordModal() {
     document.getElementById('passwordModal').style.display = 'none';
 }
+
 window.onclick = function(event) {
     const modal = document.getElementById('passwordModal');
     if (event.target === modal) {

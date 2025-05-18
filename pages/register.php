@@ -25,17 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Password restrictions -> not working
         $passwordErrors = Register::validatePassword($register);
         
-        $message = Register::validateRegisterFields($name, $username, $email, $password, $confirmPassword);
+        $message = Register::validateRegisterFields($name, $username, $email, $password, $confirmPassword, $passwordErrors);
 
         if($message === null){
-            if (Register::checkUserExists($db,$register)) {
-                $message = "✖ O username ou email já estão em uso.";
-            } else {
-                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-                User::createUser($db,$name,$username,$email,$hashedPassword);
-                header("Location:../pages/login.php?success=1");
-                exit();
-            }
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            User::createUser($db,$name,$username,$email,$hashedPassword);
+            header("Location:../pages/login.php?success=1");
+            exit();
         }
     } catch (PDOException $e) {
         $message = "✖ Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage());
