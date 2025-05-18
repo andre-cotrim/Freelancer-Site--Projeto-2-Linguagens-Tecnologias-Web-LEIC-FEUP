@@ -48,7 +48,7 @@ try {
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
-drawHeader("editprofile");
+drawHeader("index");
 drawEditClientProfile($client,$passwordErrors);
 drawFooter();
 ?>

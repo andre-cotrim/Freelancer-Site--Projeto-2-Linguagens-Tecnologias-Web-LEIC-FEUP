@@ -11,6 +11,7 @@ $db = getDatabase();
 
 $userId = $_SESSION['user_id'];
 
+//confirmar isto
 if (!isset($_SESSION['user_id']) && User::isFreelancer($db,$userId)) {
     header("Location: ../login.php");
     exit();
@@ -49,7 +50,7 @@ try {
     die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 
-drawHeader("editprofile");
+drawHeader("index");
 drawEditFreelancerProfile($freelancer,$passwordErrors);
 drawFooter();
 ?>

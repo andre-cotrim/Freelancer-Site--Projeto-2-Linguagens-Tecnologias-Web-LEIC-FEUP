@@ -55,7 +55,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = []): void {
 function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = []): void { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
-    <form action="editfreelancerprofile.php" method="POST" class="edit-freelancer-form" enctype="multipart/form-data">
+    <form action="editfreelancerprofile.php" method="POST"  enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $freelancer->name ?>" required>
       
@@ -64,9 +64,11 @@ function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [])
 
       <label for="bio" class="edit-profile">Bio:</label>
       <textarea id="bio" name="bio" rows="5"><?= $freelancer->bio ?></textarea>
+      
 
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= $freelancer->location ?>">
+      <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
 
       <label for="profile_picture" class="edit-profile">Profile Picture:</label>
       <img src="<?= $freelancer->profile_pic ?>" alt="">

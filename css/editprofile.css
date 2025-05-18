@@ -22,7 +22,7 @@ h1 {
     font-weight: bold;
 }
 
-form {
+.edit-profile {
     display: flex;
     flex-direction: column;
     gap: 1rem; 
