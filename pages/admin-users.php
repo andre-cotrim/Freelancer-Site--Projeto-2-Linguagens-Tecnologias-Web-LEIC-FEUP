@@ -42,9 +42,10 @@ if ($search !== '') {
 } else {
     $stmt = $db->query("SELECT * FROM USER ORDER BY id ASC");
 }
-$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$usersArray = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+$users = User::arrayToUsers($usersArray);
 $currentUser = User::getUserById($db,$userId);
-drawAdminUsersTable((array)$users, $currentUser); //converter
+drawAdminUsersTable($users, $currentUser); //converter
 //draw css-> ta mal
 ?>

@@ -286,4 +286,34 @@ class Service {
             return false;
         }
     }
+
+
+public static function arrayToServices(PDO $db, array $servicesArray): array {
+    $services = [];
+    foreach ($servicesArray as $serviceData) {
+        $providerName = User::name($db, (int) $serviceData['provider_id']);
+        $categoryName = Category::name($db, (int) $serviceData['category']);
+        $languageIds = Language::getServiceLanguagesIds($db, (int) $serviceData['id']);
+        $languageNames = [];
+        foreach ($languageIds as $languageId) {
+            $languageNames[] = Language::name($db, $languageId);
+        }
+
+        $services[] = new Service(
+            (int)$serviceData['id'],
+            (string)$serviceData['description'],
+            (int)$serviceData['category'],
+            (string)($categoryName ?? ''),
+            (float)$serviceData['price'],
+            isset($serviceData['max_delivery_time_days']) ? (int)$serviceData['max_delivery_time_days'] : 0,
+            isset($serviceData['min_delivery_time_days']) ? (int)$serviceData['min_delivery_time_days'] : 0,
+            $serviceData['image_path'] ?? null,
+            (int)$serviceData['provider_id'],
+            (string)($providerName ?? ''),
+            $languageIds,
+            $languageNames
+        );
+    }
+    return $services;
+}
 }

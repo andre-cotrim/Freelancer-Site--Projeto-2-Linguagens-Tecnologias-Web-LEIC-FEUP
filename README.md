@@ -16,7 +16,8 @@ andre:
 Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
 Admin:
 Introduce new service categories and ->other pertinent entities.<-
-aditional : paginas perfil
+aditional : paginas perfil -> adicionar aba serviços e tornar publico
+corrigir todos os overflows, css
 
 
 security
