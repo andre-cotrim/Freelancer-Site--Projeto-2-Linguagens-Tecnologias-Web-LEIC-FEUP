@@ -10,7 +10,7 @@ Leave ratings and reviews for completed services.
 falta comentarios
 pesquisa com ajax/json chinock - For asynchronous web page updates.
 Browse services using filters like category, price, and rating - substituir botões debaixo do header
-novas navbar - sem categorias e pesquisa; sem categorias; admin 
+novas navbar - sem categorias e pesquisa; sem categorias
 
 andre:
 Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
