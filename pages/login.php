@@ -1,78 +1,37 @@
 <?php
 require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../templates/auth-tpl.php');
+require_once(__DIR__ . '/../classes/login-class.php');
+
+$pdo = getDatabase();
 session_start();
 
 $message = "";
 $success = isset($_GET['success']) && $_GET['success'] == 1;
 
 try {
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $email = trim($_POST['email']);
-        $password = $_POST['password'];
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $login = Login::getLogin($pdo, $email, $password);
 
-        if (empty($email) || empty($password)) {
-            $message = "✖ Todos os campos são obrigatórios.";
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $message = "✖ Email inválido.";
+        if ($login !== null) {
+            $_SESSION['user_id'] = $login->id;
+            header('Location: ../../index.php');
+            exit();
         } else {
-            $stmt = $pdo->prepare("SELECT * FROM USER WHERE email = :email");
-            $stmt->bindParam(':email', $email);
-            $stmt->execute();
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
-            if ($user && password_verify($password, $user['password_hash'])){
-                $_SESSION['user_id'] = $user['id'];
-                header('Location: ../../index.php');
-            } else {
-                $message = "✖ Email ou senha incorretos.";
-            }
+            $message = "✖ Email ou senha incorretos.";
         }
     }
 } catch (PDOException $e) {
-    $message = "✖ Erro ao conectar ao banco de dados: " .$e->getMessage();
+    $message = "✖ Erro ao conectar ao banco de dados: " . $e->getMessage();
 } catch (Exception $e) {
     $message = "✖ Ocorreu um erro: " . $e->getMessage();
 }
 
 //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader("auth");
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-</head>
-<body>
-    <h1>Welcome Back!</h1>
-    <?php if ($success): ?>
-    <div class="success">✅ Account created successfully! You can now log in.</div>
-  <?php endif; ?>
-    <form action="login.php" method="POST" class="auth-form">
-        <fieldset>
-            <legend>Login</legend>
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" required>
-    <label for="password">Password</label>
-    <input type="password"  id="password" name="password" required>
-    <button type="submit" class="submit-auth">Login</button>
-    <div class="message">
-    <?php if (!empty($message)): ?>
-    <div class="message">
-        <?= $message ?>
-    </div>
-<?php endif; ?>
-    </div>
-    <a href="../pages/register.php"  class="link" >Dont have account yet</a>
-</fieldset>
-    </form>
-</body>
-</html>
-
-<?php
+drawHeader("index");
+drawLogin($message, $success);
 drawFooter();
 ?>

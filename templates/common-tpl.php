@@ -64,17 +64,18 @@
 <?php } ?>
 
 <?php function drawGuestNav(): void { ?>
-    <a href="/../pages/freelancer.php">Become a Freelancer</a>
+    <a href="../pages/becomefreelancer.php">Become a Freelancer</a>
     <a href="../pages/login.php">Log in</a>
-    <a href="/../pages/register.php">Register</a>
+    <a href="../pages/register.php">Register</a>
 <?php } ?>
 
 <?php function drawUserNav(): void { ?>
-    <a href="/../pages/freelancer.php">Become a Freelancer</a>
+  <style></style>
+    <a href="../pages/becomefreelancer.php">Become a Freelancer</a>
     <a href="../pages/my-orders-clients.php">My Orders</a>
-    <a href="../../pages/messages.php">Messages</a>
-    <a href="../pages/client.php">Profile</a>
-    <a href="../../pages/logout.php">Log Out</a>
+    <a href="../pages/messages.php">Messages</a>
+    <a href="../pages/clientprofile.php">Profile</a>
+    <a href="../pages/logout.php">Log Out</a>
 <?php } ?>
 
 <?php function drawFreelancerNav(): void { ?>
@@ -86,11 +87,13 @@
 <?php } ?>
 
 <?php function drawAdminNav(): void { ?>
-    <a href="../../pages/become-freelancer-request.php">Freelancer Requests</a>
-    <a href="../../pages/my-orders-clients.php">My Orders</a>
-    <a href="../../pages/messages.php">Messages</a>
-    <a href="../../profile/client.php">Profile</a>
-    <a href="../../pages/logout.php">Log Out</a>
+    <a href="../pages/admin-users.php">Admin Users</a>
+    <a href="../pages/admin-services.php">Admin Services</a>
+    <a href="../pages/become-freelancer-request.php">Freelancer Requests</a>
+    <a href="../pages/my-orders-clients.php">My Orders</a>
+    <a href="../pages/messages.php">Messages</a>
+    <a href="../pages/clientprofile.php">Profile</a>
+    <a href="../pages/logout.php">Log Out</a>
 <?php } ?>
 
 <?php function drawFooter(): void { ?>

@@ -121,4 +121,55 @@ class User {
   public function isAFreelancer(): bool {
     return $this->type === 1;
   }
+
+  public static function updateMotivation(PDO $db, int $userId, string $motivation): void {
+    $stmt = $db->prepare("UPDATE USER SET motivation = :motivation WHERE id = :id");
+    $stmt->bindParam(':motivation', $motivation, PDO::PARAM_STR);
+    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+    $stmt->execute();
+  }
+
+  public static function createUser(PDO $db, string $name, string $username, string $email, string $passwordHash, int $type = 0, ?string $motivation = null, string $profilePic = '', string $bio = '', string $location = '', string $timezone = '', int $rating = 0): void {
+      $stmt = $db->prepare('
+          INSERT INTO USER (name, username, email, password_hash, type, motivation, profile_pic, bio, location, timezone, rating)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ');
+      $stmt->execute([
+          $name, $username, $email, $passwordHash, $type, $motivation, $profilePic, $bio, $location, $timezone, $rating
+      ]);
+  }
+
+  public static function deleteUser(PDO $db, int $userId){
+    $stmt = $db->prepare("DELETE FROM USER WHERE id = ?");
+    $stmt->execute([$userId]);
+
+  }
+
+  public static function makeAdmin(PDO $db, int $userId){
+    $stmt = $db->prepare("UPDATE USER SET type = 2 WHERE id = ?");
+    $stmt->execute([$userId]);
+
+  }
+
+  public static function arrayToUsers(array $usersArray): array {
+      $users = [];
+      foreach ($usersArray as $userData) {
+          $users[] = new User(
+              $userData['id'],
+              $userData['name'],
+              $userData['username'],
+              $userData['email'],
+              $userData['password_hash'],
+              isset($userData['type']) ? (int)$userData['type'] : 0, 
+              $userData['motivation'],
+              $userData['profile_pic'],
+              $userData['bio'],
+              $userData['location'],
+              $userData['timezone'],
+              $userData['rating']
+          );
+      }
+      return $users;
+  }
+
 }

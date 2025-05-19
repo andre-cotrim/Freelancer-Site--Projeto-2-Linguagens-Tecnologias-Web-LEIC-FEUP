@@ -1,68 +1,37 @@
 <?php
-require_once(__DIR__ . '/../templates/common-tpl.php');
-session_start();
+declare(strict_types = 1);
 
-if (!isset($_SESSION['user_id'])) {
+require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../templates/profile-tpl.php');
+require_once(__DIR__ .'/../classes/service-class.php');
+
+session_start();
+$db = getDatabase();
+$userIsLoggedIn = true;
+
+if (!isset($_SESSION['user_id']) && User::isFreelancer($db, $_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
 
 try {
-    $pdo = new PDO('sqlite:' . __DIR__ . '/../database/database.db');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $userId = $_SESSION['user_id'];
 
-    $id = $_SESSION['user_id'];
+    $freelancer = User::getUserById($db, $userId); 
 
-    $stmt = $pdo->prepare("SELECT name, username, bio, location, timezone, rating FROM USER WHERE id = :id");
-    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-    $stmt->execute();
-    $freelancer = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$freelancer) {
+    if (!$freelancer and !isFreelancer($db,$userId)) {
         die("Erro: Freelancer não encontrado.");
     }
+
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . e->getMessage());
 }
 
 //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 drawHeader("profile");
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
-</head>
-<body>
-    <div class="profile-card">
-        <a href="editfreelancerprofile.php" class="edit-icon">✏️</a>
-        <img src="" alt="">
-        <h2 id="name" class = "profile"><?= $freelancer['name'] ?></h2>
-        <h2 id="username" class = "profile"><?= $freelancer['username'] ?></h2>
-        <label for="bio" >Bio:</label>
-        <div id="bio"><?= $freelancer['bio']  ?></div>
-        <h2 id="location" class = "profile">Location: <?= $freelancer['location'] ?></h2>
-        <h2 id="timezone" class = "profile">Online: <?=$freelancer['timezone'] ?></h2>
-        <h2 id="rating" class = "profile">Rating: 
-            <?php
-            $rating = $freelancer['rating'] ?? 0;
-            for ($i = 1; $i <= 5; $i++) {
-                if ($i <= $rating) {
-                    echo '⭐'; // Estrela preenchida
-                } else {
-                    echo '☆'; // Estrela vazia
-                }
-            }
-            ?>
-        </h2>
-    </div>
-</body>
-</html>
-<!-- meter emojis -->
-
-<?php
+$services = Service::getServicesByProviderId($db,$userId);
+drawFreelancerProfile($freelancer, $services, $freelancer);
 drawFooter();
 ?>
+<script src="../javascript/profile-tab.js"></script>
