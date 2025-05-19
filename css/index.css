@@ -373,13 +373,13 @@ button:active,
     border: 0.2rem solid black;
     border-radius: 3rem;
     padding: 4rem 3rem; 
-    width: 35rem; 
+    width: 50rem; 
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
     position: relative;
-    margin-left: 35rem;
+    margin: 0 auto 0  auto;
 }
 
 .edit-profile {

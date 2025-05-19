@@ -6,7 +6,7 @@
 
 <!--timezone? -->
 <?php
-function drawClientProfile(User $client): void { ?>
+function drawClientProfile(User $client, ?User $currentUser = null): void { ?>
   <div class="profile-card">
     <a href="editclientprofile.php" title="Editar perfil">✏️</a>
 
@@ -15,8 +15,8 @@ function drawClientProfile(User $client): void { ?>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('profile')">Perfil</button>
-      <button class="tab-btn" onclick="showTab('details')">Detalhes</button>
+      <button class="tab-btn active" onclick="showTab('profile')">Profile</button>
+      <button class="tab-btn" onclick="showTab('details')">Details</button>
     </div>
 
     <div id="profile" class="tab-content active">
@@ -27,9 +27,9 @@ function drawClientProfile(User $client): void { ?>
     </div>
 
     <div id="details" class="tab-content">
-      <h4>Localização:</h4>
+      <h4>Location:</h4>
       <p id="location"><?= $client->location ?></p>
-      <h4>Tipo de Conta:</h4>
+      <h4>Type of account:</h4>
       <p id="type">
         <?php
         switch ($client->type) {
@@ -54,17 +54,20 @@ function drawClientProfile(User $client): void { ?>
 
 <!-- skills  -->
 <?php
-function drawFreelancerProfile(User $freelancer): void { ?>
+function drawFreelancerProfile(User $freelancer, array $services = [], ?User $currentUser = null): void { ?>
   <div class="profile-card">
-    <a href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
+    <?php if ($currentUser && $currentUser->id === $freelancer->id): ?>
+      <a href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
+    <?php endif; ?>
 
     <div class="profile-image">
       <img src="<?= $freelancer->profile_pic ?? 'default-profile.png' ?>">
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('profile')">Perfil</button>
-      <button class="tab-btn" onclick="showTab('details')">Detalhes</button>
+      <button class="tab-btn active" onclick="showTab('profile')">Profile</button>
+      <button class="tab-btn" onclick="showTab('details')">Details</button>
+      <button class="tab-btn" onclick="showTab('services')">Services</button>
     </div>
 
     <div id="profile" class="tab-content active">
@@ -75,10 +78,10 @@ function drawFreelancerProfile(User $freelancer): void { ?>
     </div>
 
     <div id="details" class="tab-content">
-      <h4>Localização:</h4>
+      <h4>Location:</h4>
       <p><?= $freelancer->location ?></p>
 
-      <h4>Fuso horário:</h4>
+      <h4>Timezone:</h4>
       <p><?= $freelancer->timezone ?></p>
 
       <h4>Rating:</h4>
@@ -91,7 +94,7 @@ function drawFreelancerProfile(User $freelancer): void { ?>
         ?>
       </p>
 
-      <h4>Tipo de Conta:</h4>
+      <h4>Type of account:</h4>
       <p>
         <?php
         switch ($freelancer->type) {
@@ -109,6 +112,24 @@ function drawFreelancerProfile(User $freelancer): void { ?>
         }
         ?>
       </p>
+    </div>
+
+  <!-- confirmar -->  
+    <div id="services" class="tab-content">
+      <?php if (empty($services)): ?>
+        <p>No Services</p>
+      <?php else: ?>
+        <ul>
+          <?php foreach ($services as $service): ?>
+            <li>
+              <a href="/pages/service.php?id=<?= $service->id ?>">
+                <?= $service->description ?>
+              </a>
+              — <?= $service->price ?>€
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
     </div>
   </div>
 <?php }

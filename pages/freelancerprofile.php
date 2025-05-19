@@ -4,6 +4,7 @@ declare(strict_types = 1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
+require_once(__DIR__ .'/../classes/service-class.php');
 
 session_start();
 $db = getDatabase();
@@ -29,7 +30,8 @@ try {
 
 //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 drawHeader("profile");
-drawFreelancerProfile($freelancer);
+$services = Service::getServicesByProviderId($db,$userId);
+drawFreelancerProfile($freelancer, $services, $freelancer);
 drawFooter();
 ?>
 <script src="../javascript/profile-tab.js"></script>

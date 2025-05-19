@@ -3,6 +3,7 @@ botao para trocar my orders
 adicionar profile pics
 fotos
 acabar a order 
+nao da para criar serviço
 
 kiko:
 botao para comprar e negociar
@@ -17,8 +18,7 @@ andre:
 Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
 Admin:
 Introduce new service categories and ->other pertinent entities.<-
-aditional : paginas perfil -> adicionar aba serviços e tornar publico
-corrigir todos os overflows, css
+admin, aprecer serviçoscorrigir todos os overflows, css
 
 
 security
@@ -31,3 +31,4 @@ index to style (f2)
 
 despromover admins?
 nao poder apagar admins?
+admin esta a desenhar perfil user...
