@@ -27,3 +27,6 @@ delete user?
 confirmar todas as navbars
 uniformizar css
 index to style (f2)
+
+despromover admins?
+nao poder apagar admins?
