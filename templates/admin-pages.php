@@ -94,20 +94,27 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
     </table>
 
     <div class="add-category">
-        <h2>Adicionar Categoria</h2>
-        <?php if ($addCategoryMsg): ?>
-            <div style="color: green;"><?= $addCategoryMsg ?></div>
-        <?php endif; ?>
-        <form method="post">
-            <input type="text" name="category" placeholder="Nova categoria" required>
-            <button type="submit" name="add_category">Adicionar</button>
-        </form>
-        <h3>Categorias existentes:</h3>
-        <ul>
-            <?php foreach ($categories as $cat): ?>
-                <li><?= $cat->name ?></li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
+    <h2>Adicionar Categoria</h2>
+    <?php if ($addCategoryMsg): ?>
+        <div style="color: green;"><?= $addCategoryMsg ?></div>
+    <?php endif; ?>
+    <form method="post">
+        <input type="text" name="category" placeholder="Nova categoria" required>
+        <button type="submit" name="add_category">Adicionar</button>
+    </form>
+    <h3>Categorias:</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+        </tr>
+        <?php foreach ($categories as $cat): ?>
+            <tr>
+                <td><?= $cat->id ?></td>
+                <td><?= $cat->name ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+</div>
 <?php }
 ?>

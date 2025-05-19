@@ -3,14 +3,11 @@ require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../templates/admin-pages.php');
 require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../templates/common-tpl.php');
 
 
 session_start();
 $db = getDatabase();
-
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 
 // Só permite acesso a admins
 if (!isset($_SESSION['user_id']) && User::isAdmin()) {
@@ -65,5 +62,6 @@ $services = Service::arrayToServices($db,$servicesArray);
 // Todas as categorias para mostrar/adicionar
 $categoriesArray = $db->query("SELECT * FROM CATEGORY ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
 $categories = Category::arrayToCategories($categoriesArray);
+drawHeader("index");
 drawAdminServicesTable($services,$categories,$addCategoryMsg,$search);
 ?>
