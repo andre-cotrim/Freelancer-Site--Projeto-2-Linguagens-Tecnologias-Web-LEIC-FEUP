@@ -27,7 +27,7 @@ try {
     die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 
-drawHeader("profile");
+drawHeader("index");
 drawClientProfile($client);
 drawFooter();
 ?>

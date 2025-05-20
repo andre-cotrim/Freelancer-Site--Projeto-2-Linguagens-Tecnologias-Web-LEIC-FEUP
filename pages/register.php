@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Password restrictions -> not working
         $passwordErrors = Register::validatePassword($register);
         
-        $message = Register::validateRegisterFields($name, $username, $email, $password, $confirmPassword, $passwordErrors);
+        $message = Register::validateRegisterFields($db,$name, $username, $email, $password, $confirmPassword, $passwordErrors);
 
         if($message === null){
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
