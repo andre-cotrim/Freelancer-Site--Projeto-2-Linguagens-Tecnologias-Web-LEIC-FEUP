@@ -213,12 +213,12 @@ button:active,
 }
 
 .service-form button:hover {
-    background-color: #e65c00;
+    background-color: #333;
     transform: translateY(-0.125rem) scale(1.02);
 }
 
 .service-form button:active {
-    background-color: #cc5200;
+    background-color: #333;
     transform: scale(0.98);
 }
 
@@ -371,9 +371,9 @@ button:active,
 
 /* profile and edit profile pages */
 .profile-container {
-    border: 0.2rem solid black;
+    border: 0.125rem solid black;
     border-radius: 3rem;
-    padding: 4rem 3rem; 
+    padding: 0rem 2rem; 
     width: 50rem; 
     text-align: center;
     display: flex;
