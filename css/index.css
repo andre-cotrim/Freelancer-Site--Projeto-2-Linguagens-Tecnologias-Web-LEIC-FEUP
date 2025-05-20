@@ -18,7 +18,7 @@ body {
 h1 {
   text-align: center;
   font-size: 2.5rem;
-  margin: 1em 0;
+  margin: 0.8em 0;
   color: #333;
 }
 
@@ -244,10 +244,9 @@ button:active,
     }
 }
 
-/* ajustar centralizaçao do forms */
+/* login e register */
 .auth-form {
     background-color: white;
-    padding: 2rem;
     border-radius: 1rem;
     width: 30rem;
     text-align: center;
@@ -348,6 +347,7 @@ button:active,
      color: #222;
   }
 
+  /* become a freelancer page */
 .becomefreelancerform {
   background-color: white;
   padding: 3rem;
@@ -369,6 +369,7 @@ button:active,
   min-height: 9rem;
 }
 
+/* profile and edit profile pages */
 .profile-container {
     border: 0.2rem solid black;
     border-radius: 3rem;
