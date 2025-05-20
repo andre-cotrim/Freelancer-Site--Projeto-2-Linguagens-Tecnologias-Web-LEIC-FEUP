@@ -13,12 +13,13 @@ pesquisa com ajax/json chinock - For asynchronous web page updates.
 Browse services using filters like category, price, and rating - substituir botões debaixo do header
 novas navbar - sem categorias e pesquisa; sem categorias
 corrigir pixeis oara rem e ems
+corrigir navbars certas nas paginas
 
 andre:
 Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
 Admin:
 Introduce new service categories and ->other pertinent entities.<-
-admin, aprecer serviçoscorrigir todos os overflows, css
+admin profile, aparecer serviços, css
 
 
 security
@@ -32,3 +33,4 @@ index to style (f2)
 despromover admins?
 nao poder apagar admins?
 admin esta a desenhar perfil user...
+definir imagens de fundo e imagens overall site

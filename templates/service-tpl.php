@@ -42,7 +42,7 @@
           <h3><?= htmlspecialchars($provider->name) ?></h3>
           <div class="provider-profile">
               <figure class="profile-pic-container">
-                  <a href="../../client.php?id=<?= $provider->id ?>" class="profile-link">
+                  <a href="../pages/freelancerprofile.php?id=<?= $provider->id ?>" class="profile-link">
                     <img src="https://picsum.photos/300/200?random=<?=$provider->id * 3?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
                   </a>
               </figure>

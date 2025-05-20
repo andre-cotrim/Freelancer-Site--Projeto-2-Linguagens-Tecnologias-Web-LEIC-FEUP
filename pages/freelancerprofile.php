@@ -5,33 +5,35 @@ require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
 require_once(__DIR__ .'/../classes/service-class.php');
+require_once(__DIR__ .'/../classes/user-class.php');
 
 session_start();
 $db = getDatabase();
-$userIsLoggedIn = true;
 
-if (!isset($_SESSION['user_id']) && User::isFreelancer($db, $_SESSION['user_id'])) {
-    header("Location: ../login.php");
-    exit();
+// Obter o id do freelancer por GET
+if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+    die("ID de freelancer inválido.");
+}
+$freelancerId = (int)$_GET['id'];
+
+// Utilizador autenticado (pode ser null)
+$currentUser = null;
+if (isset($_SESSION['user_id'])) {
+    $currentUser = User::getUserById($db, (int)$_SESSION['user_id']);
 }
 
 try {
-    $userId = $_SESSION['user_id'];
-
-    $freelancer = User::getUserById($db, $userId); 
-
-    if (!$freelancer and !isFreelancer($db,$userId)) {
-        die("Erro: Freelancer não encontrado.");
+    $freelancer = User::getUserById($db, $freelancerId);
+    if (!$freelancer || $freelancer->type != 1) {
+        die("Freelancer não encontrado.");
     }
-
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . e->getMessage());
+    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 
-//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-drawHeader("profile");
-$services = Service::getServicesByProviderId($db,$userId);
-drawFreelancerProfile($freelancer, $services, $freelancer);
+drawHeader("index");
+$services = Service::getServicesByProviderId($db, $freelancerId);
+drawFreelancerProfile($freelancer, $services, $currentUser);
 drawFooter();
 ?>
 <script src="../javascript/profile-tab.js"></script>
