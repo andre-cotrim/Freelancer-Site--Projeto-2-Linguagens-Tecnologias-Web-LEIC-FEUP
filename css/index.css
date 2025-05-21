@@ -18,7 +18,7 @@ body {
 h1 {
   text-align: center;
   font-size: 2.5rem;
-  margin: 1em 0;
+  margin: 0.8em 0;
   color: #333;
 }
 
@@ -213,12 +213,12 @@ button:active,
 }
 
 .service-form button:hover {
-    background-color: #e65c00;
+    background-color: #333;
     transform: translateY(-0.125rem) scale(1.02);
 }
 
 .service-form button:active {
-    background-color: #cc5200;
+    background-color: #333;
     transform: scale(0.98);
 }
 
@@ -244,10 +244,9 @@ button:active,
     }
 }
 
-/* ajustar centralizaçao do forms */
+/* login e register */
 .auth-form {
     background-color: white;
-    padding: 2rem;
     border-radius: 1rem;
     width: 30rem;
     text-align: center;
@@ -348,6 +347,7 @@ button:active,
      color: #222;
   }
 
+  /* become a freelancer page */
 .becomefreelancerform {
   background-color: white;
   padding: 3rem;
@@ -369,10 +369,11 @@ button:active,
   min-height: 9rem;
 }
 
+/* edit profile pages */
 .profile-container {
-    border: 0.2rem solid black;
+    border: 0.125rem solid black;
     border-radius: 3rem;
-    padding: 4rem 3rem; 
+    padding: 0rem 2rem; 
     width: 50rem; 
     text-align: center;
     display: flex;
@@ -468,3 +469,80 @@ table { border-collapse: collapse; width: 100%; margin-top: 2rem; }
 th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
 th { background: #eee; }
 form.inline { display: inline; }
+
+/* profile page */
+.profile-card {
+  border: 0.125rem solid #000;
+  border-radius: 3rem;
+  padding: 2rem 3rem;
+  margin: 2rem auto;
+  width: 50rem;
+  text-align: center;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+  position: relative;
+  background-color: #fff;
+}
+.profile-card h2,
+.profile-card h3,
+.profile-card h4,
+.profile-card p,
+.profile-card ul {
+  margin-top: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.profile-image img {
+  width: 10rem;
+  height: 10rem;
+  border: 0.125px solid black;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.profile-card a {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+profile-card a:hover {
+  transform: scale(1.2);
+}
+
+.tab-btn {
+  border: none;
+  padding: 0.75rem 2rem;
+  margin: 0 0.5rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+  background-color: #ffcc00;
+}
+
+.tab-content {
+  display: none;
+  margin-top: 2rem;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.bio {
+  border: 2px solid black;
+  border-radius: 1rem;
+  padding: 1rem;
+  font-size: 1rem;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+

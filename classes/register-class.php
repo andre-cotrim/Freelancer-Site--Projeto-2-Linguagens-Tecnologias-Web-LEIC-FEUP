@@ -44,7 +44,7 @@ class Register{
         return $errors;
     }
 
-    public static function validateRegisterFields(string $name, string $username, string $email, string $password, string $confirmPassword, array $passwordErrors): ?string {
+    public static function validateRegisterFields(PDO $db, string $name, string $username, string $email, string $password, string $confirmPassword, array $passwordErrors): ?string {
     if (empty($name) || empty($username) || empty($email) || empty($password) || empty($confirmPassword)) {
         return "✖ Todos os campos são obrigatórios.";
     }
@@ -54,7 +54,7 @@ class Register{
     if ($password !== $confirmPassword) {
         return "✖ As passwords não coincidem.";
     }
-    if (Register::checkUserExists($db,$register)) {
+    if (Register::checkUserExists($db,$username,$email)) {
                 $message = "✖ O username ou email já estão em uso.";
     } 
     if (!empty($passwordErrors)) {
@@ -63,10 +63,10 @@ class Register{
     return null;
 }
 
-    public static function checkUserExists(PDO $db, Register $register): bool {
+    public static function checkUserExists(PDO $db, string $username, string $email): bool {
     $stmt = $db->prepare("SELECT COUNT(*) FROM USER WHERE email = :email OR username = :username");
-    $stmt->bindParam(':email', $register->email);
-    $stmt->bindParam(':username', $register->username); 
+    $stmt->bindParam(':email', $email);
+    $stmt->bindParam(':username', $username); 
     $stmt->execute();
     return $stmt->fetchColumn() > 0;
     }
