@@ -2,7 +2,6 @@
 declare(strict_types = 1); 
 
 function drawAdminUsersTable(array $users, User $currentUser) { ?>
-    <h1>Admin Panel - Users</h1>
     <form class="search-bar" method="get">
         <input type="text" name="search" placeholder="Search for user..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
         <button type="submit">Search</button>
@@ -62,9 +61,7 @@ function drawAdminUsersTable(array $users, User $currentUser) { ?>
 <?php } ?>
 
 <?php
-function drawAdminServicesTable(array $services, array $categories, string $addCategoryMsg = '', string $search = '') { ?>
-    <h1>Admin Panel - Services and Categories</h1>
-
+function drawAdminServicesTable(array $services, string $search = '') { ?>
     <form class="search-bar" method="get">
         <input type="text" name="search" placeholder="Search for user or category..." value="<?= $search ?>">
         <button type="submit">Search</button>
@@ -103,8 +100,11 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
         </tr>
         <?php endforeach; ?>
     </table>
+<?php }
+?>
 
-    <div class="add-category">
+<?php
+function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = '') { ?>
     <h2>Add category</h2>
     <?php if ($addCategoryMsg): ?>
         <div style="color: green;"><?= $addCategoryMsg ?></div>
@@ -126,6 +126,5 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
             </tr>
         <?php endforeach; ?>
     </table>
-</div>
 <?php }
 ?>
