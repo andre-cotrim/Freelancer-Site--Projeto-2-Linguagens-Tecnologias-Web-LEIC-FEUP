@@ -27,10 +27,10 @@
 
   $services = Service::getFilteredServices($db, $categoryId, $searchText,$limit, $offset);
 
-  drawHeader($filename);
-  drawServices($services);
-
   $totalPages = (int)ceil($totalServices / $limit);
-  drawPagination($page, $limit, $totalPages);
+
+  drawHeader($filename);
+  drawServices($services, $page, $limit, $totalPages);
+
   drawFooter();
 ?>
