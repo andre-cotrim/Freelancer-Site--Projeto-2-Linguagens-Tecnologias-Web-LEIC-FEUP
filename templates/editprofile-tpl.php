@@ -1,10 +1,6 @@
 <?php 
 declare(strict_types = 1); 
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
 function drawEditClientProfile(User $client, array $passwordErrors = [], string $error): void { ?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
@@ -57,12 +53,15 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
     </div>
   </div>
 <?php }
-?>
 
-<?php
-function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = []): void { ?>
+function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [], string $error = ""): void { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
+    <?php if (!empty($error)): ?>
+      <div class="message">
+          <div><?= $error ?></div>
+      </div>
+    <?php endif; ?>
     <form action="editfreelancerprofile.php" method="POST"  enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $freelancer->name ?>" required>
