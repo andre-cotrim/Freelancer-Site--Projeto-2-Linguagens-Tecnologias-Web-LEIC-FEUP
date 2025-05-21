@@ -89,7 +89,11 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
             </td>
             <td><?= $service->categoryName ?? 'Sem categoria' ?></td>
             <td><?= $service->price ?> €</td>
-            <td><?= $service->providerName ?></td>
+            <td>
+                <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
+                    <?= $service->providerName ?>
+                </a>
+            </td>
             <td>
                 <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este serviço?');">
                     <input type="hidden" name="service_id" value="<?= $service->id?>">
