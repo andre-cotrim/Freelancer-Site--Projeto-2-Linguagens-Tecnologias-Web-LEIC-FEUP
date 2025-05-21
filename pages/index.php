@@ -18,9 +18,19 @@
   $categoryId = isset($_POST['category_id']) ? (int)$_POST['category_id'] : 0;
 
   $searchText = isset($_GET['search']) ? $_GET['search'] : null;
-  $services = Service::getFilteredServices($db, $categoryId, $searchText);
+
+  $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+  $limit = 14;
+  $offset = ($page - 1) * $limit;
+
+  $totalServices = Service::countFilteredServices($db, $categoryId, $searchText);
+
+  $services = Service::getFilteredServices($db, $categoryId, $searchText,$limit, $offset);
 
   drawHeader($filename);
   drawServices($services);
+
+  $totalPages = (int)ceil($totalServices / $limit);
+  drawPagination($page, $limit, $totalPages);
   drawFooter();
 ?>

@@ -298,3 +298,24 @@ function drawNewServiceForm(PDO $db): void {
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/new-service.js" defer></script>
 <?php } ?>
+
+<?php
+ function drawPagination(int $page, int $limit, int $totalPages): void {
+    if ($totalPages > 1): ?>
+    <nav class="pagination">
+      <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+        <?php
+          $params = $_GET;
+          $params['page'] = $i;
+          $url = '?' . http_build_query($params);
+        ?>
+        <?php if ($i == $page): ?>
+          <strong style="margin:0 4px;"><?= $i ?></strong>
+        <?php else: ?>
+          <a href="<?= $url ?>" style="margin:0 4px;"><?= $i ?></a>
+        <?php endif; ?>
+      <?php endfor; ?>
+    </nav>
+  <?php endif;
+ }
+?>
