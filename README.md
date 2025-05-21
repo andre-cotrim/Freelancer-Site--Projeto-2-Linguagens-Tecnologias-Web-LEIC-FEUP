@@ -18,7 +18,7 @@ andre:
 Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
 Admin:
 Introduce new service categories and ->other pertinent entities.<-
-admin profile, aparecer serviços, css
+admin profile
 
 
 security

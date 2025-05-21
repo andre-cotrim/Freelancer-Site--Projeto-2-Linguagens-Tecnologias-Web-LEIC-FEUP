@@ -66,7 +66,7 @@
           <h3><?= htmlspecialchars($provider->name) ?></h3>
           <div class="provider-profile">
               <figure class="profile-pic-container">
-                  <a href="../pages/client.php?id=<?= $provider->id ?>" class="profile-link">
+                  <a href="../pages/freelancerprofile.php?id=<?= $provider->id ?>" class="profile-link">
                     <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
                   </a>
               </figure>

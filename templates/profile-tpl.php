@@ -119,18 +119,18 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
       <?php if (empty($services)): ?>
         <p>No Services</p>
       <?php else: ?>
-        <ul>
-          <?php foreach ($services as $service): ?>
-            <li>
-              <a href="/pages/service.php?id=<?= $service->id ?>">
-                <?= $service->description ?>
-              </a>
-              — <?= $service->price ?>€
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      <?php endif; ?>
-    </div>
+    <ul class="services-grid">
+      <?php foreach ($services as $service): ?>
+        <li class="service-card-profile">
+          <a href="/pages/service.php?id=<?= $service->id ?>">
+            <?= $service->description ?>
+          </a>
+          <p class="price"><?= $service->price ?>€</p>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  <?php endif; ?>
+</div>
   </div>
 <?php }
 ?>

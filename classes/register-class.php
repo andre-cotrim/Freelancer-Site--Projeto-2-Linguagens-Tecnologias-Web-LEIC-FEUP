@@ -55,7 +55,7 @@ class Register{
         return "✖ As passwords não coincidem.";
     }
     if (Register::checkUserExists($db,$username,$email)) {
-                $message = "✖ O username ou email já estão em uso.";
+        return "✖ O username ou email já estão em uso.";
     } 
     if (!empty($passwordErrors)) {
         return "✖<br>" . implode("<br>", $passwordErrors);

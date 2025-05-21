@@ -7,7 +7,6 @@ require_once(__DIR__ . '/../templates/editprofile-tpl.php');
 require_once(__DIR__ . '/../api/update-password.php');
 require_once(__DIR__ . '/../api/edit-profile.php');
 
-
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
@@ -15,6 +14,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $userIsLoggedIn = true;
 $passwordErrors = [];
+$error = "";
 
 try {
     $db = getDatabase();
@@ -37,19 +37,21 @@ try {
         $username = trim($_POST['username']);
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
-        // $profilePic = $freelancer['profile_pic']; 
+        //$profilePic = $freelancer['profile_pic']; 
 
-        updateClientProfile($db,$userId,$name,$username,$bio,$location);
+        $error = updateClientProfile($db,$userId,$name,$username,$bio,$location);
 
-        header("Location: clientprofile.php");
-        exit();
+        if($error === ""){
+            header("Location: clientprofile.php");
+            exit();
+        }
     }
 
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 drawHeader("index");
-drawEditClientProfile($client,$passwordErrors);
+drawEditClientProfile($client,$passwordErrors, $error);
 drawFooter();
 ?>
 

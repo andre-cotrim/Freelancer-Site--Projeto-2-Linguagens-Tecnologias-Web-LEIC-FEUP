@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS USER (
     type INTEGER CHECK(type >= 0 AND type <= 2),
     motivation TEXT,
     profile_pic TEXT DEFAULT '../uploads/default_profile_pic.png',
-    bio TEXT DEFAULT 'No bio available',
+    bio TEXT DEFAULT '',
     location TEXT DEFAULT 'Not specified',
     timezone TEXT DEFAULT  'Not specified',
     rating INTEGER DEFAULT 0 CHECK(rating >= 0 AND rating <= 5)

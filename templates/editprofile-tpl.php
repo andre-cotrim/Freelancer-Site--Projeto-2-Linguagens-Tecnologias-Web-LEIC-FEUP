@@ -1,9 +1,18 @@
 <?php 
 declare(strict_types = 1); 
 
-function drawEditClientProfile(User $client, array $passwordErrors = []): void { ?>
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+function drawEditClientProfile(User $client, array $passwordErrors = [], string $error): void { ?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
+    <?php if (!empty($error)): ?>
+      <div class="message">
+          <div><?= $error ?></div>
+      </div>
+    <?php endif; ?>
     <form action="editclientprofile.php" method="POST" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $client->name ?>" required>
@@ -11,7 +20,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = []): void {
       <label for="username" class="edit-profile">Username:</label>
       <input type="text" id="username" name="username" value="<?=$client->username ?>" required>
 
-       <label for="bio" class="edit-profile">Bio:</label>
+      <label for="bio" class="edit-profile">Bio:</label>
       <textarea id="bio" name="bio" rows="5"><?= $client->bio ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
