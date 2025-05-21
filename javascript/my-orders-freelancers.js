@@ -1,0 +1,504 @@
+function attachAcceptRejectButtons() {
+    const pendingOrdersSection = document.querySelector('#pending-orders');
+    if (!pendingOrdersSection) return;
+  
+    const orders = pendingOrdersSection.querySelectorAll('article');
+    orders.forEach(order => {
+      const acceptButton = document.createElement('button');
+      acceptButton.textContent = 'Accept';
+      acceptButton.type = 'button';
+      acceptButton.dataset.action = 'acceptOrder';
+      acceptButton.dataset.orderId = order.dataset.orderId || '';
+  
+      const rejectButton = document.createElement('button');
+      rejectButton.textContent = 'Reject';
+      rejectButton.type = 'button';
+      rejectButton.dataset.action = 'rejectOrder';
+      rejectButton.dataset.orderId = order.dataset.orderId || '';
+  
+      order.appendChild(acceptButton);
+      order.appendChild(rejectButton);
+    });
+}
+
+function attachCancelButtons() {
+    const pendingOrdersSection = document.querySelector('#pending-orders');
+    if (!pendingOrdersSection) return;
+  
+    const orders = pendingOrdersSection.querySelectorAll('article');
+    orders.forEach(order => {
+      const button = document.createElement('button');
+      button.textContent = 'Cancel Order';
+      button.type = 'button';
+      button.dataset.action = 'cancelOrder';
+      button.dataset.orderId = order.dataset.orderId || '';
+      order.appendChild(button);
+    });
+}
+
+function attachCompleteButtons() {
+    const openOrdersSection = document.querySelector('#open-orders');
+    if (!openOrdersSection) return;
+  
+    const orders = openOrdersSection.querySelectorAll('article');
+    orders.forEach(order => {
+      const button = document.createElement('button');
+      button.textContent = 'Complete Order';
+      button.type = 'button';
+      button.dataset.action = 'completeOrder';
+      button.dataset.orderId = order.dataset.orderId || '';
+      button.dataset.clientId = order.dataset.clientId || '';
+      order.appendChild(button);
+    });
+}
+
+function handleCancel(button) {
+    const orderId = button.dataset.orderId;
+    const article = document.querySelector(`#pending-orders article[data-order-id="${orderId}"]`);
+  
+    fetch('/../api/cancel-order.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order_id: orderId })
+    })
+    .then(response => response.json())
+    .then(json => {
+      if (json.success) {
+        if (article) {
+          // Remove cancel button and other buttons if any
+          article.remove();
+  
+          // Check if pending-orders is empty now
+          const pendingSection = document.getElementById('pending-orders');
+          if (pendingSection && pendingSection.children.length === 0) {
+            const pendingHeader = pendingSection.previousElementSibling;
+            if (pendingHeader && pendingHeader.tagName.toLowerCase() === 'h2') {
+              pendingHeader.remove();
+            }
+            pendingSection.remove();
+          }
+  
+          // Check if no orders remain in any section
+          const hasOrders = document.querySelector('main section');
+          if (!hasOrders) {
+            let noOrdersSection = document.createElement('section');
+            noOrdersSection.id = 'no-orders';
+            let textParagraph = document.createElement('p');
+            textParagraph.textContent = 'No orders yet.';
+            noOrdersSection.appendChild(textParagraph);
+            document.querySelector('main').appendChild(noOrdersSection);
+          }
+        }
+      } else {
+        alert(json.error || 'Failed to cancel order');
+      }
+    })
+    .catch(() => {
+      alert('Network error. Please try again.');
+    });
+}
+
+async function handleComplete(event) {
+  const orderId = event.currentTarget.dataset.orderId;
+  const clientId = event.currentTarget.dataset.clientId;
+
+  // Create the modal background
+  const modalOverlay = document.createElement('div');
+  modalOverlay.style.position = 'fixed';
+  modalOverlay.style.top = '0';
+  modalOverlay.style.left = '0';
+  modalOverlay.style.width = '100vw';
+  modalOverlay.style.height = '100vh';
+  modalOverlay.style.backgroundColor = 'rgba(0, 0, 0, 0.6)';
+  modalOverlay.style.display = 'flex';
+  modalOverlay.style.alignItems = 'center';
+  modalOverlay.style.justifyContent = 'center';
+  modalOverlay.style.zIndex = '1000';
+
+  // Create the modal box
+  const modalBox = document.createElement('div');
+  modalBox.style.background = '#fff';
+  modalBox.style.padding = '20px';
+  modalBox.style.borderRadius = '8px';
+  modalBox.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+  modalBox.style.width = '300px';
+  modalBox.style.textAlign = 'center';
+
+  // Modal content
+  const heading = document.createElement('h3');
+  heading.textContent = 'Complete Order';
+
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = '.txt, .pdf, .doc, .docx';
+
+  // NEW: Text message field
+  const messageInput = document.createElement('textarea');
+  messageInput.placeholder = 'Optional message...';
+  messageInput.maxLength = 300; // Limit the size
+  messageInput.style.width = '100%';
+  messageInput.style.marginTop = '10px';
+  messageInput.style.height = '80px';
+  messageInput.style.resize = 'vertical';
+
+
+  const warningMessage = document.createElement('div');
+  warningMessage.style.color = 'red';
+  warningMessage.style.marginTop = '10px';
+  warningMessage.style.display = 'none';
+  warningMessage.textContent = 'Please attach a file before submitting.';
+
+
+
+  const submitButton = document.createElement('button');
+  submitButton.textContent = 'Submit';
+  submitButton.style.marginTop = '10px';
+
+  const cancelButton = document.createElement('button');
+  cancelButton.textContent = 'Cancel';
+  cancelButton.style.marginLeft = '10px';
+
+  // Event: cancel closes the modal
+  cancelButton.addEventListener('click', () => {
+    document.body.removeChild(modalOverlay);
+  });
+
+  submitButton.addEventListener('click', async () => {
+    const file = fileInput.files[0];
+    
+    if (!file) {
+      alert('Please attach a file before submitting.');
+      return;
+    }
+
+
+    // Allowed MIME types
+    const allowedTypes = [
+      'text/plain',
+      'application/pdf',
+      'application/msword', // .doc
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document' // .docx
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert('Invalid file type. Please upload a .txt, .pdf, .doc, or .docx file.');
+      return;
+    }
+
+    warningMessage.style.display = 'none';
+  
+    // Prepare form data
+    const formData = new FormData();
+    formData.append('orderId', orderId);
+
+    const messageFormData = new FormData();
+    messageFormData.append('message', messageInput.value);
+    messageFormData.append('receiver_id', clientId);
+    messageFormData.append('file', file);
+
+    const messageRes = await fetch('../api/send-message.php', {
+      method: 'POST',
+      body: messageFormData,
+    });
+
+    const messageData = await messageRes.json();
+
+    if (!messageData.success) {
+      warningMessage.textContent = messageData.message || 'Something went wrong.';
+      warningMessage.style.display = 'block';
+      return;
+    }
+
+    formData.append('filePath', messageData.filePath);
+    const completeRes = await fetch('../api/complete-order.php', {
+      method: 'POST',
+      body: formData
+    });
+
+    const completeData = await completeRes.json();
+
+    if (completeData.success) {
+        document.body.removeChild(modalOverlay);
+        const article = document.querySelector(`#open-orders article[data-order-id="${orderId}"]`);
+        article.querySelectorAll('button').forEach(btn => btn.remove());
+        let openSection = document.getElementById('open-orders');
+        let completedSection = document.getElementById('completed-orders');
+        if (!completedSection) {
+          const header = document.createElement('h2');
+          header.textContent = 'My Completed Orders';
+          document.querySelector('main').appendChild(header);
+
+          completedSection = document.createElement('section');
+          completedSection.id = 'completed-orders';
+          document.querySelector('main').appendChild(completedSection);
+        }
+        completedSection.appendChild(article);
+        if (openSection && openSection.children.length === 0) {
+          const openHeader = openSection.previousElementSibling;
+          if (openHeader && openHeader.tagName.toLowerCase() === 'h2') {
+            openHeader.remove();
+          }
+          openSection.remove();
+        }
+      } else {
+        warningMessage.textContent = data.message || 'Something went wrong.';
+        warningMessage.style.display = 'block';
+      }
+  });
+
+
+  // Assemble modal
+  modalBox.appendChild(heading);
+  modalBox.appendChild(fileInput);
+  modalBox.appendChild(messageInput); 
+  modalBox.appendChild(submitButton);
+  modalBox.appendChild(cancelButton);
+  modalOverlay.appendChild(modalBox);
+  document.body.appendChild(modalOverlay);
+}
+
+
+attachAcceptRejectButtons();
+attachCompleteButtons();
+
+let acceptButtons = document.querySelectorAll('button[data-action="acceptOrder"]');
+let rejectButtons = document.querySelectorAll('button[data-action="rejectOrder"]');
+let completeButtons = document.querySelectorAll('button[data-action="completeOrder"]');
+
+acceptButtons.forEach(button => {
+  button.addEventListener('click', () => handleAccept(button));
+});
+
+rejectButtons.forEach(button => {
+  button.addEventListener('click', () => handleReject(button));
+});
+
+completeButtons.forEach(button => {
+  button.addEventListener('click', (event) => { handleComplete(event); });
+});
+  
+
+
+function handleAccept(button) {
+    const orderId = button.dataset.orderId; // Get the order ID from button attribute
+    const article = document.querySelector(`#pending-orders article[data-order-id="${orderId}"]`);
+  
+    fetch('/../api/accept-order.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order_id: orderId })
+    })
+    .then(response => response.json())
+    .then(json => {
+      if (json.success) {
+        if (article) {
+        // Remove buttons
+        article.querySelectorAll('button').forEach(btn => btn.remove());
+
+        // Handle open-orders section (create if needed)
+        let openOrdersSection = document.getElementById('open-orders');
+        let pendingSection = document.getElementById('pending-orders');
+        if (!openOrdersSection) {
+          // Create header
+          const header = document.createElement('h2');
+          header.textContent = 'My Open Orders';
+          document.querySelector('main').appendChild(header);
+
+          // Create section
+          openOrdersSection = document.createElement('section');
+          openOrdersSection.id = 'open-orders';
+          openOrdersSection.className = 'grid';
+          document.querySelector('main').appendChild(openOrdersSection);
+        }
+
+        // Move article
+        openOrdersSection.appendChild(article);
+
+        // Check if pending-orders is empty now
+        if (pendingSection && pendingSection.children.length === 0) {
+          const pendingHeader = pendingSection.previousElementSibling;
+          if (pendingHeader && pendingHeader.tagName.toLowerCase() === 'h2') {
+            pendingHeader.remove();
+          }
+          pendingSection.remove();
+        }
+        }
+        attachCompleteButtons();
+        completeButtons = document.querySelectorAll('button[data-action="completeOrder"]');
+        completeButtons.forEach(button => {
+          button.addEventListener('click', (event) => { handleComplete(event); });
+        });
+      } else {
+        alert(json.error || 'Failed to accept order');
+      }
+    })
+    .catch(() => {
+      alert('Network error. Please try again.');
+    });
+  }
+
+function handleReject(button) {
+    const orderId = button.dataset.orderId; // Get the order ID from button attribute
+    const article = document.querySelector(`#pending-orders article[data-order-id="${orderId}"]`);
+  
+    fetch('/../api/reject-order.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order_id: orderId })
+    })
+    .then(response => response.json())
+    .then(json => {
+      if (json.success) {
+        if (article) {
+          article.remove(); // Remove the article completely from the page
+          const pendingSection = document.getElementById('pending-orders');
+          if (pendingSection && pendingSection.children.length === 0) {
+              const pendingHeader = pendingSection.previousElementSibling;
+              if (pendingHeader && pendingHeader.tagName.toLowerCase() === 'h2') {
+                pendingHeader.remove();
+              }
+              pendingSection.remove();
+            }
+          const sections = document.querySelectorAll('main > section');
+          if (sections.length === 0) {
+            let noOrdersSection = document.createElement('section');
+            noOrdersSection.id = 'no-orders';
+            let textParagraph = document.createElement('p');
+            textParagraph.textContent = 'No orders yet.';
+            noOrdersSection.appendChild(textParagraph);
+            document.querySelector('main').appendChild(noOrdersSection);
+        }
+    }
+      } else {
+        alert(json.error || 'Failed to reject order');
+      }
+    })
+    .catch(() => {
+      alert('Network error. Please try again.');
+    });
+  }
+
+const sentBtn = document.getElementById('view-sent');
+const receivedBtn = document.getElementById('view-received');
+const ordersContainer = document.getElementById('orders-container');
+
+const statusMap = {
+    0: { title: 'My Pending Orders', sectionId: 'pending-orders' },
+    1: { title: 'My Open Orders', sectionId: 'open-orders' },
+    2: { title: 'My Completed Orders', sectionId: 'completed-orders' }
+};
+
+function createOrderArticle(order) {
+    const article = document.createElement('article');
+    article.className = 'order';
+    
+    const articleId = statusMap[order.status]?.sectionId || 'order';
+    article.id = articleId;
+    article.dataset.orderId = order.id;
+
+    const figure = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = order.imagePath || '../uploads/default_service_pic.jpg';
+    img.alt = 'Order Image';
+
+    const caption = document.createElement('figcaption');
+    caption.textContent = order.serviceDescription || '';
+
+    figure.appendChild(img);
+    figure.appendChild(caption);
+    article.appendChild(figure);
+
+    const lang = document.createElement('p');
+    lang.innerHTML = `Language: ${order.languageName || ''}`;
+    article.appendChild(lang);
+
+    return article;
+}
+
+function renderOrders(orders) {
+    ordersContainer.innerHTML = '';
+
+    const grouped = {
+        0: [],
+        1: [],
+        2: [],
+    };
+
+    for (const order of orders) {
+        if (grouped.hasOwnProperty(order.status)) {
+            grouped[order.status].push(order);
+        }
+    }
+
+    let anyOrders = false;
+
+    for (const [status, { title, sectionId }] of Object.entries(statusMap)) {
+        const orderList = grouped[status];
+        if (orderList.length === 0) continue;
+
+        anyOrders = true;
+
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        ordersContainer.appendChild(heading);
+
+        const section = document.createElement('section');
+        section.className = 'grid';
+        section.id = sectionId;
+
+        for (const order of orderList) {
+            section.appendChild(createOrderArticle(order));
+        }
+
+        ordersContainer.appendChild(section);
+    }
+
+    if (!anyOrders) {
+        const noOrders = document.createElement('section');
+        noOrders.id = 'no-orders';
+
+        const p = document.createElement('p');
+        p.textContent = 'No orders yet.';
+        noOrders.appendChild(p);
+
+        ordersContainer.appendChild(noOrders);
+    }
+}
+
+function fetchOrders(type) {
+    fetch(`../api/get-orders.php?type=${encodeURIComponent(type)}`)
+        .then(res => res.json())
+        .then(data => {
+            if (!data.success || !Array.isArray(data.orders)) {
+                throw new Error(data.error || 'Failed to fetch orders.');
+            }
+            renderOrders(data.orders);
+            if (type === 'sent') {
+                attachCancelButtons();
+                const cancelButtons = document.querySelectorAll('button[data-action="cancelOrder"]');
+                cancelButtons.forEach(button => {
+                  button.addEventListener('click', () => handleCancel(button));
+                });
+            } else {
+              attachAcceptRejectButtons();
+              acceptButtons = document.querySelectorAll('button[data-action="acceptOrder"]');
+              rejectButtons = document.querySelectorAll('button[data-action="rejectOrder"]');
+              acceptButtons.forEach(button => {
+                button.addEventListener('click', () => handleAccept(button));
+              });
+              rejectButtons.forEach(button => {
+                button.addEventListener('click', () => handleReject(button));
+              });              
+            }
+        })
+        .catch(err => {
+            ordersContainer.innerHTML = `<p>Error loading orders: ${err.message}</p>`;
+        });
+}
+
+sentBtn.addEventListener('click', () => fetchOrders('sent'));
+receivedBtn.addEventListener('click', () => fetchOrders('received'));
+

@@ -49,7 +49,6 @@ function updateService(PDO $db): bool {
         return $service->updateService($db);
     } catch (Exception $e) {
         $db->rollBack();
-        error_log("Service update failed: " . $e->getMessage());
         return false;
     }
 }

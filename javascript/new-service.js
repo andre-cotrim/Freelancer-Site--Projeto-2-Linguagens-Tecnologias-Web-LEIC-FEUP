@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
 
             const src = document.getElementById('servicePhotoPreview').src;
-            console.log(src);
             const match = src.match(/\/uploads\/[^\/]+\.(png|jpg|jpeg|gif|webp|bmp|svg)/i);
             let uploadPath = match ? match[0] : '';
             uploadPath = '..' + uploadPath;

@@ -26,7 +26,6 @@ try {
     $pendingOrders = $categorizedOrders['pending'];
     $openOrders = $categorizedOrders['open'];
     $completedOrders = $categorizedOrders['completed'];
-    $cancelledOrders = $categorizedOrders['cancelled'];
 
 } catch (PDOException $e) {
     echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
@@ -36,8 +35,7 @@ try {
 drawHeader('index');
 ?>
 
-<script src="/../javascript/client-orders-buttons.js" defer></script>
-<script src="/../javascript/orders.js" defer></script>
+<script src="/../javascript/my-orders-clients.js" defer></script>
 
 <form action="index.php" method="get">
     <button type="submit">Make a new Order</button>
@@ -47,8 +45,7 @@ drawHeader('index');
 <?php renderOrderSections(
     $pendingOrders,
     $openOrders,
-    $completedOrders,
-    $cancelledOrders
+    $completedOrders
 ); ?>
 </main>
 

@@ -17,10 +17,11 @@ class Order {
     public ?string $placedDate;
     public ?string $comment;
     public int $status;
+    public ?string $filePath;
 
     public function __construct(
         int $id, int $buyerId, ?string $buyerName, int $serviceId, ?string $serviceDescription, ?string $imagePath,
-        int $serviceLanguage, ?string $languageName, ?string $placedDate, ?string $comment, int $status
+        int $serviceLanguage, ?string $languageName, ?string $placedDate, ?string $comment, int $status, ?string $filePath = null
     ) {
         $this->id = $id;
         $this->buyerId = $buyerId;
@@ -33,6 +34,7 @@ class Order {
         $this->placedDate = $placedDate;
         $this->comment = $comment;
         $this->status = $status;
+        $this->filePath = $filePath;
     }
 
     public static function getOrders(PDO $db): array {
@@ -55,7 +57,8 @@ class Order {
                 $languageName,
                 $row['placed_date'],
                 $row['comment'],
-                (int)$row['status']
+                (int)$row['status'],
+                $row['file_path'] ?? null
             );
         }
 
@@ -83,7 +86,8 @@ class Order {
                 $languageName,
                 $row['placed_date'],
                 $row['comment'],
-                (int)$row['status']
+                (int)$row['status'],
+                $row['file_path'] ?? null
             );
         }
 
@@ -140,8 +144,8 @@ class Order {
 
     public function createOrder(PDO $db): bool {
         $stmt = $db->prepare('
-            INSERT INTO ORDERS (id, buyer_id, service_id, service_language, placed_date, comment, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO ORDERS (id, buyer_id, service_id, service_language, placed_date, comment, status, file_path)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ');
 
         return $stmt->execute([
@@ -151,14 +155,15 @@ class Order {
             $this->serviceLanguage,
             $this->placedDate,
             $this->comment,
-            $this->status
+            $this->status,
+            $this->filePath
         ]);
     }
 
     public function updateOrder(PDO $db): bool {
         $stmt = $db->prepare('
             UPDATE ORDERS
-            SET buyer_id = ?, service_id = ?, service_language = ?, placed_date = ?, comment = ?, status = ?
+            SET buyer_id = ?, service_id = ?, service_language = ?, placed_date = ?, comment = ?, status = ?, file_path = ?
             WHERE id = ?
         ');
 
@@ -169,7 +174,8 @@ class Order {
             $this->placedDate,
             $this->comment,
             $this->status,
-            $this->id
+            $this->filePath,
+            $this->id,
         ]);
     }
 
@@ -182,20 +188,18 @@ class Order {
      * Categorizes an array of Order objects into status-based arrays.
      *
      * @param Order[] $orders Array of Order objects.
-     * @return array An associative array with keys: 'pending', 'open', 'completed', 'cancelled'
+     * @return array An associative array with keys: 'pending', 'open', 'completed'
      */
     public static function categorizeOrdersByStatus(array $orders): array {
         $pendingOrders = [];
         $openOrders = [];
         $completedOrders = [];
-        $cancelledOrders = [];
 
         foreach ($orders as $order) {
             match ($order->status) {
                 0 => $pendingOrders[] = $order,
                 1 => $openOrders[] = $order,
                 2 => $completedOrders[] = $order,
-                3 => $cancelledOrders[] = $order,
                 default => null
             };
         }
@@ -203,8 +207,7 @@ class Order {
         return [
             'pending' => $pendingOrders,
             'open' => $openOrders,
-            'completed' => $completedOrders,
-            'cancelled' => $cancelledOrders
+            'completed' => $completedOrders
         ];
     }
 }

@@ -10,7 +10,6 @@ rejectButtons.forEach(button => {
 });
 
 function handleAcceptRequest(button) {
-    console.log('Accepting request...');
     const requestId = button.dataset.requestId;
     const article = document.querySelector(`article[data-request-id="${requestId}"]`);
   
@@ -37,7 +36,6 @@ function handleAcceptRequest(button) {
   }
   
 function handleRejectRequest(button) {
-    console.log('Rejecting request...');
     const requestId = button.dataset.requestId;
     const article = document.querySelector(`article[data-request-id="${requestId}"]`);
   

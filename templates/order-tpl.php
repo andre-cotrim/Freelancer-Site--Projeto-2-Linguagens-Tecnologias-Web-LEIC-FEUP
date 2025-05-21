@@ -12,12 +12,10 @@ function drawOrder(Order $order): void {
         0 => 'pending-order',
         1 => 'open-order',
         2 => 'completed-order',
-        3 => 'cancelled-order',
         default => 'order'
     };
-
     ?>
-    <article id="<?php echo $articleId; ?>" data-order-id="<?= (int)$order->id ?>">
+    <article class="order" id="<?php echo $articleId; ?>" data-order-id="<?= (int)$order->id ?>" data-client-id="<?= (int)$order->buyerId ?>">
       <figure>
         <img 
           src="<?= $order->imagePath ? htmlspecialchars($order->imagePath) : '../uploads/default_service_pic.jpg' ?>"
@@ -32,7 +30,7 @@ function drawOrder(Order $order): void {
 ?>
 
 <?php
-function renderOrderSections(array $pendingOrders, array $openOrders, array $completedOrders, array $cancelledOrders): void {
+function renderOrderSections(array $pendingOrders, array $openOrders, array $completedOrders): void {
     if (!empty($pendingOrders)) : ?>
         <h2>My Pending Orders</h2>
         <section class="grid" id="pending-orders">
@@ -60,20 +58,10 @@ function renderOrderSections(array $pendingOrders, array $openOrders, array $com
         </section>
     <?php endif;
 
-    if (!empty($cancelledOrders)) : ?>
-        <h2>My Cancelled Orders</h2>
-        <section class="grid" id="cancelled-orders">
-            <?php foreach ($cancelledOrders as $order) :
-                drawOrder($order);
-            endforeach; ?>
-        </section>
-    <?php endif;
-
     if (
         empty($pendingOrders) &&
         empty($openOrders) &&
-        empty($completedOrders) &&
-        empty($cancelledOrders)
+        empty($completedOrders)
     ) : ?>
         <section id="no-orders">
             <p>No orders yet.</p>

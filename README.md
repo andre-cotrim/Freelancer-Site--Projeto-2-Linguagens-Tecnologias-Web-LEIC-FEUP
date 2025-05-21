@@ -1,9 +1,8 @@
 lourenço:
-botao para trocar my orders
-adicionar profile pics
-fotos
-acabar a order 
-nao da para criar serviço
+botao para trocar my orders - DONE
+adicionar profile pics      - DONE
+fotos                       - DONE
+acabar a order              - DONE
 
 kiko:
 botao para comprar e negociar

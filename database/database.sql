@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS ORDERS (
     service_language INT NOT NULL REFERENCES LANGUAGE(id),
     placed_date DATETIME,
     comment TEXT,
-    status INT CHECK(status >= 0 AND status <= 3) -- 0: pending, 1: in progress, 2: completed, 3: cancelled
+    status INT CHECK(status >= 0 AND status <= 2), -- 0: pending, 1: in progress, 2: completed
+    file_path TEXT
 );
 
 CREATE TABLE IF NOT EXISTS MESSAGE (
@@ -39,6 +40,8 @@ CREATE TABLE IF NOT EXISTS MESSAGE (
     sender_id INTEGER NOT NULL REFERENCES USER(id),
     receiver_id INTEGER NOT NULL REFERENCES USER(id),
     content TEXT,
+    file_path TEXT,
+    file_name TEXT,
     date DATETIME
 );
 

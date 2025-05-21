@@ -16,11 +16,22 @@
         </div>
     <?php else: ?>
     <section class="grid">
-        <?php foreach ($services as $service): ?>
+        <?php foreach ($services as $service): 
+            // Resolve image path
+            $defaultImage = '../uploads/default_service_pic.jpg';
+            $imagePath = $defaultImage;
+            if (!empty($service->imagePath)) {
+                // Convert URL path to actual server path
+                $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
+                if (file_exists($serverPath)) {
+                    $imagePath = htmlspecialchars($service->imagePath);
+                }
+            }
+            ?>
           <article class="service-card">
             <a href="../../pages/service.php?id=<?=$service->id?>">
             <figure>
-              <img src="<?= $service->imagePath ? htmlspecialchars($service->imagePath) : '../uploads/default_service_pic.jpg' ?>" alt="Image for <?= htmlspecialchars($service->description) ?> path: |<?php $service->imagePath?>|">
+              <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?> path: |<?php $service->imagePath?>|">
               <figcaption>
                 <h4><?= htmlspecialchars($service->description) ?></h4>
                 <p><strong>Price:</strong> €<?= number_format($service->price, 2) ?></p>
@@ -35,7 +46,20 @@
   </main>
 <?php } ?>
 
-<?php function drawService(Service $service, User $provider): void { ?>
+<?php function drawService(Service $service, User $provider): void { 
+        // Resolve image path
+    $defaultImage = '../uploads/default_profile_pic.jpg';
+    $imagePath = $defaultImage;
+
+    if (!empty($provider->providerPic)) {
+        // Convert URL path to actual server path
+        $serverPath = __DIR__ . '/' . ltrim($provider->providerPic, '/');
+
+        if (file_exists($serverPath)) {
+            $imagePath = htmlspecialchars($provider->providerPic);
+        }
+    }
+    ?>
   <link rel="stylesheet" href="../css/service.css">
   <main class="service-page">
       <section class="provider-info">
@@ -43,7 +67,7 @@
           <div class="provider-profile">
               <figure class="profile-pic-container">
                   <a href="../pages/client.php?id=<?= $provider->id ?>" class="profile-link">
-                    <img src="<?= $provider->providerPic ? htmlspecialchars($provider->providerPic) : '../uploads/default_profile_pic.jpg' ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
+                    <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
                   </a>
               </figure>
               <div class="profile-details">
@@ -80,10 +104,22 @@
  * @return void
  */
 function drawEditableService(Service $service): void {
+    // Resolve image path
+    $defaultImage = '../uploads/default_service_pic.jpg';
+    $imagePath = $defaultImage;
+
+    if (!empty($service->imagePath)) {
+        // Convert URL path to actual server path
+        $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
+
+        if (file_exists($serverPath)) {
+            $imagePath = htmlspecialchars($service->imagePath);
+        }
+    }
     ?>
     <article id="available-service-<?= (int)$service->id ?>">
         <figure>
-            <img src="<?= $service->imagePath ? htmlspecialchars($service->imagePath) : '../uploads/default_service_pic.jpg' ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+            <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
             <figcaption><?= htmlspecialchars($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
         </figure>
         <p>Price: <?= htmlspecialchars((string)$service->price, ENT_QUOTES, 'UTF-8') ?></p>
@@ -131,6 +167,18 @@ require_once(__DIR__ . '/../classes/category-class.php');
  * @param array $serviceLanguages Languages associated with this service
  */
 function drawEditServiceForm(PDO $db, Service $service): void {
+    // Resolve image path
+    $defaultImage = '../uploads/default_service_pic.jpg';
+    $imagePath = $defaultImage;
+
+    if (!empty($service->imagePath)) {
+        // Convert URL path to actual server path
+        $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
+
+        if (file_exists($serverPath)) {
+            $imagePath = htmlspecialchars($service->imagePath);
+        }
+    }
     $serviceLanguages = $service->languageIds;
     $languages = Language::getAllLanguages($db);
     $categories = Category::getCategories($db);
@@ -139,7 +187,7 @@ function drawEditServiceForm(PDO $db, Service $service): void {
     <h1>Edit Service</h1>
     <form class="service-form">
         <h2>Service Image</h2>
-        <img id="servicePhotoPreview" src="<?= $service->imagePath ? htmlspecialchars($service->imagePath) : '../uploads/default_service_pic.jpg'?>" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
+        <img id="servicePhotoPreview" src="<?= $imagePath ?>" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
         <input type="file" id="servicePhotoInput" accept="image/*">
         <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
     </form>

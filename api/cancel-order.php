@@ -26,9 +26,8 @@ try {
     exit;
   }
 
-  $order->status = 3; // Assuming 3 is the status for canceled orders
-  $order->updateOrder($db);
-
+  Order::deleteOrder($db, (int)$data['order_id']);
+  
   echo json_encode(['success' => true]);
 } catch (PDOException $e) {
   echo json_encode(['success' => false, 'error' => $e->getMessage()]);

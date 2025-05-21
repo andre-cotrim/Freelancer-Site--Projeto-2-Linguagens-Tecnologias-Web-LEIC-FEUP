@@ -29,7 +29,6 @@ try {
   $pendingOrders = $categorizedOrders['pending'];
   $openOrders = $categorizedOrders['open'];
   $completedOrders = $categorizedOrders['completed'];
-  $cancelledOrders = $categorizedOrders['cancelled'];
 } catch (PDOException $e) {
   echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
   exit();
@@ -38,15 +37,16 @@ try {
 drawHeader('index');
 ?>
 
-<script src="/../javascript/freelancer-orders-buttons.js" defer></script>
-<script src="/../javascript/orders.js" defer></script>
+<script src="/../javascript/my-orders-freelancers.js" defer></script>
 
-<main>
+<button id="view-sent">Sent Orders</button>
+<button id="view-received">Received Orders</button>
+
+<main id="orders-container">
 <?php renderOrderSections(
     $pendingOrders,
     $openOrders,
-    $completedOrders,
-    $cancelledOrders
+    $completedOrders
 ); ?>
 </main>
 

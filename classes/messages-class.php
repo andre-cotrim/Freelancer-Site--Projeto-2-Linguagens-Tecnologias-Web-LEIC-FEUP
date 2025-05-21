@@ -6,13 +6,17 @@ class Message {
     public int $sender_id;
     public int $receiver_id;
     public string $content;
+    public ?string $file_path;
+    public ?string $file_name;
     public string $date;
 
-    public function __construct(int $id, int $sender_id, int $receiver_id, string $content, string $date) {
+    public function __construct(int $id, int $sender_id, int $receiver_id, string $content, ?string $file_path, ?string $file_name,  string $date) {
         $this->id = $id;
         $this->sender_id = $sender_id;
         $this->receiver_id = $receiver_id;
         $this->content = $content;
+        $this->file_path = $file_path;
+        $this->file_name = $file_name;
         $this->date = $date;
     }
 
@@ -52,6 +56,8 @@ class Message {
                 (int)$row['sender_id'],
                 (int)$row['receiver_id'],
                 $row['content'],
+                $row['file_path'],
+                $row['file_name'],
                 $row['date']        
             ),      
             $rawResults     
