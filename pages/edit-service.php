@@ -45,3 +45,5 @@ try {
 drawHeader('index');
 drawEditServiceForm($db, $service);
 drawFooter(); ?>
+
+<link rel="stylesheet" href="../css/service-form.css">

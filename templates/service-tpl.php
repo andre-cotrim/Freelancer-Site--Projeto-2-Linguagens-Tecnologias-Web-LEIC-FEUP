@@ -128,11 +128,13 @@ function drawEditableService(Service $service): void {
                 <?= htmlspecialchars($language, ENT_QUOTES, 'UTF-8') ?>
             <?php endforeach; ?>
         </p>
-        <form action="edit-service.php" method="get" style="margin-bottom: 1em;">
-            <input type="hidden" name="id" value="<?= (int)$service->id ?>">
-            <button type="submit">Edit</button>
-        </form>
-        <button class="delete-service-btn" data-service-id="<?= (int)$service->id ?>" style="margin-left: 1em;">Delete</button>
+        <div class="service-buttons">
+            <form action="edit-service.php" method="get">
+                <input type="hidden" name="id" value="<?= (int)$service->id ?>">
+                <button type="submit">Edit</button>
+            </form>
+            <button class="delete-service-btn" data-service-id="<?= (int)$service->id ?>">Delete</button>
+        </div>
     </article>
 <?php } ?>
 
@@ -186,10 +188,24 @@ function drawEditServiceForm(PDO $db, Service $service): void {
     <main>
     <h1>Edit Service</h1>
     <form class="service-form">
-        <h2>Service Image</h2>
-        <img id="servicePhotoPreview" src="<?= $imagePath ?>" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
+      <div class="image-upload-group">
+        <!-- preview -->
+        <img id="servicePhotoPreview"
+             src="<?= $imagePath ?>"
+             alt="Service Photo">
+
+        <!-- controls -->
+        <div class="image-controls">
+          <!-- custom file-picker button -->
+          <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
+
+          <!-- delete button (original id kept) -->
+          <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+        </div>
+
+        <!-- real file input (visually hidden, still fully accessible) -->
         <input type="file" id="servicePhotoInput" accept="image/*">
-        <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+      </div>
     </form>
 
     <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
@@ -254,10 +270,24 @@ function drawNewServiceForm(PDO $db): void {
     <h1>Create a New Service</h1>
 
     <form class="service-form">
-        <h2>Service Image</h2>
-        <img id="servicePhotoPreview" src="../uploads/default_service_pic.jpg" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
+      <div class="image-upload-group">
+        <!-- preview -->
+        <img id="servicePhotoPreview"
+             src="../uploads/default_service_pic.jpg"
+             alt="Service Photo">
+
+        <!-- controls -->
+        <div class="image-controls">
+          <!-- custom file-picker button -->
+          <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
+
+          <!-- delete button (original id kept) -->
+          <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+        </div>
+
+        <!-- real file input (visually hidden, still fully accessible) -->
         <input type="file" id="servicePhotoInput" accept="image/*">
-        <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+      </div>
     </form>
 
     <form method="POST" id="newServiceForm" class="service-form">

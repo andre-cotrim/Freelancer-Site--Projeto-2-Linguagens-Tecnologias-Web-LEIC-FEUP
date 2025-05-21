@@ -1,0 +1,61 @@
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  background: #f2f2f2;
+  color: black;
+  padding: 15px;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.accordion-header::after {
+  content: '+';
+  float: right;
+  font-size: 20px;
+}
+
+.accordion-header.active::after {
+  content: '-';
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: #fff;
+  padding: 0 15px;
+}
+
+.accordion-content.open {
+  padding: 15px;
+}
+
+.new-order-container {
+  display: flex;
+  justify-content: center;
+  margin: 0.5em 0 0.5em 0;
+}
+
+.new-order-btn {
+  background: #444;
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: 600;
+  padding: 0.75em 2em;
+  border: none;
+  border-radius: 2em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.new-order-btn:hover,
+.new-order-btn:focus {
+  background: #444;
+  transform: translateY(-2px) scale(1.03);
+  outline: none;
+}
