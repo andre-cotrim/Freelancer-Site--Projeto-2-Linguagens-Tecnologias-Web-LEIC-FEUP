@@ -33,3 +33,6 @@ despromover admins?
 nao poder apagar admins?
 admin esta a desenhar perfil user...
 definir imagens de fundo e imagens overall site
+apagar categorias-> usar on cascade delete
+on delete cascade a apagar users?
+client public?
