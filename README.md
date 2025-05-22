@@ -1,18 +1,18 @@
-lourenço:
-botao para trocar my orders - DONE
-adicionar profile pics      - DONE
-fotos                       - DONE
-acabar a order              - DONE
+lourenço:<br>
+botao para trocar my orders&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - DONE<br>
+adicionar profile pics&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DONE<br>
+fotos&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - DONE<br>
+acabar a order&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - DONE<br>
 
-kiko:
-botao para comprar e negociar
-Leave ratings and reviews for completed services.
-falta comentarios
-pesquisa com ajax/json chinock - For asynchronous web page updates.
-Browse services using filters like category, price, and rating - substituir botões debaixo do header
-novas navbar - sem categorias e pesquisa; sem categorias
-corrigir pixeis oara rem e ems
-corrigir navbars certas nas paginas
+kiko:<br>
+botao para comprar e negociar<br>
+Leave ratings and reviews for completed services.<br>
+falta comentarios **-> Comentários não é o mesmo que reviews?**<br>
+~~pesquisa e filtros com ajax/json chinock - For asynchronous web page updates.~~&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **- DONE**<br>
+~~Browse services using filters like category, price, and rating - substituir botões debaixo do header~~ **- DONE**<br>
+~~novas navbar - sem categorias e pesquisa; sem categorias~~&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **- DONE**<br>
+corrigir pixeis para rem e ems **-> É suposto eu mudar todos os css?**<br>
+corrigir navbars certas nas paginas **-> ????? todas as navbars estam corretas menos nas páginas "Admin Services, Admin Users e Profile" presumo que o problem n seja da navbar :/**
 
 andre:
 Admin:

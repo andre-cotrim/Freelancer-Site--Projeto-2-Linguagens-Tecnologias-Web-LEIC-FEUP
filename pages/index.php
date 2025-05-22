@@ -13,6 +13,9 @@ require_once(__DIR__ . '/../templates/service-tpl.php');
 
 $db = getDatabase();
 
+$orderBy = $_GET['orderBy'] ?? null;
+$orderDir = $_GET['orderDir'] ?? 'asc';
+
 $categoryIds = isset($_GET['category']) ? array_map('intval', $_GET['category']) : [];
 $languageIds = isset($_GET['language']) ? array_map('intval', $_GET['language']) : [];
 
@@ -23,7 +26,7 @@ $limit = 15;
 $offset = ($page - 1) * $limit;
 
 $totalServices = Service::countFilteredServices($db, $categoryIds, $languageIds, $searchText);
-$services = Service::getFilteredServices($db, $categoryIds, $languageIds, $searchText, $limit, $offset);
+$services = Service::getFilteredServices($db, $categoryIds, $languageIds, $searchText, $limit, $offset, $orderBy, $orderDir);
 $totalPages = (int)ceil($totalServices / $limit);
 
 drawHeader($filename);

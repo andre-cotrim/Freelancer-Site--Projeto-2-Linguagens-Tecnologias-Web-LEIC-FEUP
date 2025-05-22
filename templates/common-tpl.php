@@ -110,7 +110,7 @@
           <label><input type="radio" name="orderBy" value="price"> Price</label>
         </div>
       </div>
-
+                
       <div class="filter-wrapper">
         <button type="button" class="filter-dropdown-btn" data-target="direction-options">Direction</button>
         <div class="filter-options" id="direction-options">

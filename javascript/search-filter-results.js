@@ -7,6 +7,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (!searchInput || !servicesSection || !filterForm) return;
 
+  // 🔁 Attach listeners directly to order radio buttons
+  const orderInputs = document.querySelectorAll('input[name="orderBy"], input[name="orderDir"]');
+  orderInputs.forEach(input => {
+    input.addEventListener('change', fetchAndRenderServices);
+  });
+
   function renderPagination(currentPage, totalPages) {
     if (!paginationContainer) return;
 
@@ -93,25 +99,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // Trigger on search input
+  // Input search typing
   searchInput.addEventListener('input', fetchAndRenderServices);
 
-  // Trigger on any change in filters
+  // Any filter change
   filterForm.addEventListener('change', fetchAndRenderServices);
 
-  // Trigger on clicking "Reset Filters"
+  // Reset
   if (resetButton) {
     resetButton.addEventListener('click', function () {
-      // Check if URL contains filter query params
       const urlParams = new URLSearchParams(window.location.search);
       const hasFilters =
         urlParams.has('category[]') || urlParams.has('language[]') || urlParams.has('orderBy') || urlParams.has('orderDir') || urlParams.has('search');
 
       if (hasFilters) {
-        // Full reload to clear filters from URL and state
         window.location.href = '../../pages/index.php';
       } else {
-        // Just reset the form and fetch results dynamically
         filterForm.reset();
         searchInput.value = '';
         fetchAndRenderServices();

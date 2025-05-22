@@ -111,10 +111,12 @@ class Service {
         return null;
     }
 
-    public static function getFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text, ?int $limit = null, ?int $offset = null): array {
+    public static function getFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text, ?int $limit = null, ?int $offset = null, ?string $orderBy = null, string $orderDir = 'asc'): array {
         $query = 'SELECT DISTINCT s.* FROM SERVICE s
-                  LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
-                  WHERE 1=1';
+              LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
+              LEFT JOIN USER u ON s.provider_id = u.id
+              /*LEFT JOIN REVIEW r ON s.id = r.service_id Add later*/
+              WHERE 1=1';
 
         $params = [];
 
@@ -135,9 +137,32 @@ class Service {
             $params[] = "%$text%";
         }
 
-        $query .= ' LIMIT ? OFFSET ?';
-        $params[] = $limit;
-        $params[] = $offset;
+        // Sorting
+        $orderClause = '';
+        $validOrderBys = ['price', 'rating', 'relevancy'];
+        $validOrderDirs = ['asc', 'desc'];
+
+        $orderBy = in_array($orderBy, $validOrderBys) ? $orderBy : null;
+        $orderDir = in_array(strtolower($orderDir), $validOrderDirs) ? strtoupper($orderDir) : 'ASC';
+
+        if ($orderBy === 'price') {
+            $orderClause = " ORDER BY s.price $orderDir";
+        } elseif ($orderBy === 'rating') {
+            $orderClause = " ORDER BY u.rating $orderDir";
+        } /*elseif ($orderBy === 'relevancy') {
+            // Order by number of reviews
+            $query = str_replace('SELECT DISTINCT s.*', 'SELECT s.*, COUNT(r.id) AS review_count', $query);
+            $query .= ' GROUP BY s.id';
+            $orderClause = " ORDER BY review_count $orderDir";
+        } Add later */
+
+        $query .= $orderClause;
+
+        if ($limit !== null && $offset !== null) {
+            $query .= ' LIMIT ? OFFSET ?';
+            $params[] = $limit;
+            $params[] = $offset;
+        }
 
         $stmt = $db->prepare($query);
         $stmt->execute($params);
