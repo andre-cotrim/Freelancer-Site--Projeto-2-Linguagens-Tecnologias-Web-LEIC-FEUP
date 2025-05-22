@@ -18,7 +18,7 @@ try {
     $client = User::getUserById($pdo, $userId); 
 
     if (!$client) {
-        die("Erro: Cliente não encontrado.");
+        die("Error: Cliente not found.");
     }
 
 } catch (PDOException $e) {

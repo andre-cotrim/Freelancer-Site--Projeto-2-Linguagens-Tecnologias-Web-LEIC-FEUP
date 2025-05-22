@@ -3,22 +3,22 @@ function UpdatePassword(PDO $db, int $userId, string $newPassword, string $confi
     $passwordErrors = [];
 
     if (strlen($newPassword) < 8) {
-        $passwordErrors[] = "A password deve ter pelo menos 8 caracteres.";
+        $passwordErrors[] = "Password must be at least 8 characters long.";
     }
     if (!preg_match('/[A-Z]/', $newPassword)) {
-        $passwordErrors[] = "A password deve conter pelo menos uma letra maiúscula.";
+        $passwordErrors[] = "Password must contain at least one uppercase letter.";
     }
     if (!preg_match('/[a-z]/', $newPassword)) {
-        $passwordErrors[] = "A password deve conter pelo menos uma letra minúscula.";
+        $passwordErrors[] = "Password must contain at least one lowercase letter.";
     }
     if (!preg_match('/[0-9]/', $newPassword)) {
-        $passwordErrors[] = "A password deve conter pelo menos um número.";
+        $passwordErrors[] = "Password must contain at least one number.";
     }
     if (!preg_match('/[\W_]/', $newPassword)) {
-        $passwordErrors[] = "A password deve conter pelo menos um símbolo.";
+        $passwordErrors[] = "Password must contain at least one symbol.";
     }
     if ($newPassword !== $confirmPassword) {
-        $passwordErrors[] = "As passwords não coincidem.";
+        $passwordErrors[] = "Passwords do not match.";
     }
 
     if (empty($passwordErrors)) {

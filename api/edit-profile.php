@@ -52,7 +52,7 @@ function updateClientProfile(PDO $db, int $userId, string $name, string $usernam
     deleteImageFile($existingUser['profile_pic'], '');
 
     if ($existingUser['id']) {
-        $error[] = "Erro: O nome de usuário já está em uso. Escolha outro.";
+        $error[] = "Error: The username is already taken. Please choose another one.";
     }
 
     if (empty($error)) {
