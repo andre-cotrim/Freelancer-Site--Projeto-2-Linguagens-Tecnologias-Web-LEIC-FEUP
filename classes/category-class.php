@@ -29,7 +29,7 @@ class Category {
     return $row ? $row['name'] : null;
   }
   
-  public static function addCategory(string $category): string {
+  public static function addCategory(PDO $db, string $category): string {
     $category = trim($category);
     if ($category === "") return "O nome da categoria não pode ser vazio.";
     $stmt = $db->prepare("INSERT INTO CATEGORY (name) VALUES (?)");

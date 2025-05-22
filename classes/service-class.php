@@ -108,69 +108,41 @@ class Service {
             );
         }
 
-        return array();
+        return null;
     }
 
-    public static function getFilteredServices(PDO $db, int $categoryId, ?string $text, int $limit = 14, int $offset = 0): array  {
-        $query = 'SELECT * FROM SERVICE';
-    
+    public static function getFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text, ?int $limit = null, ?int $offset = null): array {
+        $query = 'SELECT DISTINCT s.* FROM SERVICE s
+                  LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
+                  WHERE 1=1';
+
         $params = [];
-        if ($categoryId > 0) {
-            $query .= ' WHERE category = :categoryId';
-            $params[':categoryId'] = $categoryId;
-        }
-    
-        if ($text !== null && $text !== '') {
-            if ($categoryId > 0) {
-                $query .= ' AND description LIKE :text';
-            } else {
-                $query .= ' WHERE description LIKE :text';
-            }
-            $params[':text'] = "%$text%";
+
+        if (!empty($categoryIds)) {
+            $inClause = implode(',', array_fill(0, count($categoryIds), '?'));
+            $query .= " AND s.category IN ($inClause)";
+            $params = array_merge($params, $categoryIds);
         }
 
-        $query .= ' LIMIT :limit OFFSET :offset';
-    
+        if (!empty($languageIds)) {
+            $inClause = implode(',', array_fill(0, count($languageIds), '?'));
+            $query .= " AND sl.language_id IN ($inClause)";
+            $params = array_merge($params, $languageIds);
+        }
+
+        if (!empty($text)) {
+            $query .= ' AND s.description LIKE ?';
+            $params[] = "%$text%";
+        }
+
+        $query .= ' LIMIT ? OFFSET ?';
+        $params[] = $limit;
+        $params[] = $offset;
+
         $stmt = $db->prepare($query);
+        $stmt->execute($params);
 
-
-        foreach ($params as $key => $value) {
-            if ($key === ':categoryId') $stmt->bindValue($key, $value, PDO::PARAM_INT);
-            else $stmt->bindValue($key, $value, PDO::PARAM_STR);
-        }
-        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
-
-        $stmt->execute();
-
-        $services = [];
-
-        while ($row = $stmt->fetch()) {
-            $providerName = User::name($db, (int) $row['provider_id']);
-            $categoryName = Category::name($db, (int)$row['category']);
-            $languageIds = Language::getServiceLanguagesIds($db, (int) $row['id']);
-            $languageNames = [];
-            foreach ($languageIds as $languageId) {
-                $languageNames[] = Language::name($db, $languageId);
-            }
-
-            $services[] = new Service(
-                $row['id'],
-                $row['description'],
-                $row['category'],
-                $categoryName,
-                $row['price'],
-                $row['max_delivery_time_days'],
-                $row['min_delivery_time_days'],
-                $row['image_path'],
-                $row['provider_id'],
-                $providerName,
-                $languageIds,
-                $languageNames
-            );
-        }
-    
-        return !empty($services) ? $services : array();
+        return self::arrayToServices($db, $stmt->fetchAll());
     }
     
     
@@ -308,59 +280,62 @@ class Service {
     }
 
 
-public static function arrayToServices(PDO $db, array $servicesArray): array {
-    $services = [];
-    foreach ($servicesArray as $serviceData) {
-        $providerName = User::name($db, (int) $serviceData['provider_id']);
-        $categoryName = Category::name($db, (int) $serviceData['category']);
-        $languageIds = Language::getServiceLanguagesIds($db, (int) $serviceData['id']);
-        $languageNames = [];
-        foreach ($languageIds as $languageId) {
-            $languageNames[] = Language::name($db, $languageId);
+    public static function arrayToServices(PDO $db, array $servicesArray): array {
+        $services = [];
+        foreach ($servicesArray as $serviceData) {
+            $providerName = User::name($db, (int) $serviceData['provider_id']);
+            $categoryName = Category::name($db, (int) $serviceData['category']);
+            $languageIds = Language::getServiceLanguagesIds($db, (int) $serviceData['id']);
+            $languageNames = [];
+            foreach ($languageIds as $languageId) {
+                $languageNames[] = Language::name($db, $languageId);
+            }
+        
+            $services[] = new Service(
+                (int)$serviceData['id'],
+                (string)$serviceData['description'],
+                (int)$serviceData['category'],
+                (string)($categoryName ?? ''),
+                (float)$serviceData['price'],
+                isset($serviceData['max_delivery_time_days']) ? (int)$serviceData['max_delivery_time_days'] : 0,
+                isset($serviceData['min_delivery_time_days']) ? (int)$serviceData['min_delivery_time_days'] : 0,
+                $serviceData['image_path'] ?? null,
+                (int)$serviceData['provider_id'],
+                (string)($providerName ?? ''),
+                $languageIds,
+                $languageNames
+            );
         }
-
-        $services[] = new Service(
-            (int)$serviceData['id'],
-            (string)$serviceData['description'],
-            (int)$serviceData['category'],
-            (string)($categoryName ?? ''),
-            (float)$serviceData['price'],
-            isset($serviceData['max_delivery_time_days']) ? (int)$serviceData['max_delivery_time_days'] : 0,
-            isset($serviceData['min_delivery_time_days']) ? (int)$serviceData['min_delivery_time_days'] : 0,
-            $serviceData['image_path'] ?? null,
-            (int)$serviceData['provider_id'],
-            (string)($providerName ?? ''),
-            $languageIds,
-            $languageNames
-        );
+        return $services;
     }
-    return $services;
-}
 
-    public static function countFilteredServices(PDO $db, int $categoryId, ?string $text): int {
-        $query = 'SELECT COUNT(*) FROM SERVICE';
+    public static function countFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text): int {
+        $query = 'SELECT COUNT(DISTINCT s.id) FROM SERVICE s
+                  LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
+                  WHERE 1=1';
+
         $params = [];
 
-        if ($categoryId > 0) {
-            $query .= ' WHERE category = :categoryId';
-            $params[':categoryId'] = $categoryId;
+        if (!empty($categoryIds)) {
+            $inClause = implode(',', array_fill(0, count($categoryIds), '?'));
+            $query .= " AND s.category IN ($inClause)";
+            $params = array_merge($params, $categoryIds);
         }
 
-        if ($text !== null && $text !== '') {
-            if ($categoryId > 0) {
-                $query .= ' AND description LIKE :text';
-            } else {
-                $query .= ' WHERE description LIKE :text';
-            }
-            $params[':text'] = "%$text%";
+        if (!empty($languageIds)) {
+            $inClause = implode(',', array_fill(0, count($languageIds), '?'));
+            $query .= " AND sl.language_id IN ($inClause)";
+            $params = array_merge($params, $languageIds);
+        }
+
+        if (!empty($text)) {
+            $query .= ' AND s.description LIKE ?';
+            $params[] = "%$text%";
         }
 
         $stmt = $db->prepare($query);
-        foreach ($params as $key => $value) {
-            $stmt->bindValue($key, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
-        }
-        $stmt->execute();
+        $stmt->execute($params);
+
         return (int)$stmt->fetchColumn();
     }
-
 }

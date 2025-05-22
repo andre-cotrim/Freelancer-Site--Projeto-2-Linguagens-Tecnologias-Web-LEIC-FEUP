@@ -1,36 +1,32 @@
 <?php
-  declare(strict_types = 1);
+declare(strict_types = 1);
+session_start();
 
-  session_start();
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
-  $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/category-class.php');
+require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../templates/category-tpl.php');
+require_once(__DIR__ . '/../templates/service-tpl.php');
 
-  require_once(__DIR__ . '/../database/db-connection.php');
-  require_once(__DIR__ . '/../classes/category-class.php');
-  require_once(__DIR__ . '/../classes/service-class.php');
-  require_once(__DIR__ . '/../templates/common-tpl.php');
-  require_once(__DIR__ . '/../templates/category-tpl.php');
-  require_once(__DIR__ . '/../templates/service-tpl.php');
+$db = getDatabase();
 
+$categoryIds = isset($_GET['category']) ? array_map('intval', $_GET['category']) : [];
+$languageIds = isset($_GET['language']) ? array_map('intval', $_GET['language']) : [];
 
-  $db = getDatabase();
+$searchText = $_GET['search'] ?? null;
 
-  $categoryId = isset($_POST['category_id']) ? (int)$_POST['category_id'] : 0;
+$page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+$limit = 15;
+$offset = ($page - 1) * $limit;
 
-  $searchText = isset($_GET['search']) ? $_GET['search'] : null;
+$totalServices = Service::countFilteredServices($db, $categoryIds, $languageIds, $searchText);
+$services = Service::getFilteredServices($db, $categoryIds, $languageIds, $searchText, $limit, $offset);
+$totalPages = (int)ceil($totalServices / $limit);
 
-  $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
-  $limit = 14;
-  $offset = ($page - 1) * $limit;
-
-  $totalServices = Service::countFilteredServices($db, $categoryId, $searchText);
-
-  $services = Service::getFilteredServices($db, $categoryId, $searchText,$limit, $offset);
-
-  $totalPages = (int)ceil($totalServices / $limit);
-
-  drawHeader($filename);
-  drawServices($services, $page, $limit, $totalPages);
-
-  drawFooter();
+drawHeader($filename);
+drawServices($services, $page, $limit, $totalPages);
+drawFooter();
 ?>
