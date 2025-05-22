@@ -36,8 +36,8 @@ function updateFreelancerProfile(PDO $db, int $userId, string $name, string $use
     return $error;
 }
 
-function updateClientProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location, $profilePicture): array {
-    $error = [];
+function updateClientProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location, $profilePicture): string {
+    $error ="";
     // Verificar se o novo username já existe na base de dados (exceto o próprio user)
     $stmt = $db->prepare("SELECT id, profile_pic FROM USER WHERE username = :username AND id != :id");
     $stmt->bindParam(':username', $username, PDO::PARAM_STR);
@@ -45,15 +45,16 @@ function updateClientProfile(PDO $db, int $userId, string $name, string $usernam
     $stmt->execute();
     $existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    if ($existingUser) {
+        $error = "Error: The username is already taken. Please choose another one.";
+    }
+
+    //testar
     $stmt = $db->prepare("SELECT profile_pic FROM USER WHERE id = :id");
     $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
     $stmt->execute();
-    $existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
-    deleteImageFile($existingUser['profile_pic'], '');
-
-    if ($existingUser['id']) {
-        $error[] = "Error: The username is already taken. Please choose another one.";
-    }
+    $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
+    deleteImageFile($currentUser['profile_pic'], '');
 
     if (empty($error)) {
         $stmt = $db->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location, profile_pic = :profile_pic WHERE id = :id");

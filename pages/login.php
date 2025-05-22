@@ -11,7 +11,7 @@ session_start();
 $message = "";
 $type = "error";
 
-if (isset($_SESSION['register_success']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+if (isset($_SESSION['register_success'])) {
     $message = "✅ Account created successfully! You can now log in.";
     $type = "success";
     unset($_SESSION['register_success']);
