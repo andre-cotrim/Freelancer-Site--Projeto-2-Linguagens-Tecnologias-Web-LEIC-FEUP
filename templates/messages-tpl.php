@@ -31,7 +31,7 @@ require_once(__DIR__ . '/../classes/messages-class.php');
                     <?php if (!empty($message->file_path)): ?>
                         <?php
                             $fileExists = file_exists($message->file_path);
-                            $fileName = $fileExists ? basename($message->file_name) : null;
+                            $fileName = $fileExists ? htmlspecialchars(basename($message->file_name)) : null;
                         ?>
                         <p class="message-file">
                             <?php if ($fileExists): ?>
@@ -68,7 +68,7 @@ require_once(__DIR__ . '/../classes/messages-class.php');
         </section>
     </div>
 </main>
-<script> const USER_ID = <?= json_encode($userId) ?>; </script>
+<script> const USER_ID = <?= json_encode($userId) ?>; defer</script>
 <script src="../javascript/messages-handler.js"defer></script>
 <script src="../javascript/dynamic-textbar.js"defer></script>
 <?php } ?>

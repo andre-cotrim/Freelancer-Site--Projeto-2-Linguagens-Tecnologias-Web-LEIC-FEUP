@@ -22,7 +22,7 @@ try {
     }
     $services = Service::getServicesByProviderId($db, $_SESSION['user_id']);
   } catch (PDOException $e) {
-      echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+      echo "<p>There was an error, please try again.</p>";
       exit;
   }
 

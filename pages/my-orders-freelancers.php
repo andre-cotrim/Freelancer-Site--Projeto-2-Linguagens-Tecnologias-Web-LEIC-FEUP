@@ -30,7 +30,7 @@ try {
   $openOrders = $categorizedOrders['open'];
   $completedOrders = $categorizedOrders['completed'];
 } catch (PDOException $e) {
-  echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+  echo "<p>There was an error, please try again.</p>";
   exit();
 }
 

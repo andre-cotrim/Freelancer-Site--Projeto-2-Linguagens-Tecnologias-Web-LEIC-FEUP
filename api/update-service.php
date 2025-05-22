@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
@@ -40,10 +41,10 @@ function updateService(PDO $db): bool {
         exit();
     }
     $service->description = $description;
-    $service->category = $category;
-    $service->price = $price;
-    $service->maxDeliveryTimeDays = $max_days;
-    $service->minDeliveryTimeDays = $min_days;
+    $service->category = intval($category);
+    $service->price = intval($price);
+    $service->maxDeliveryTimeDays = intval($max_days);
+    $service->minDeliveryTimeDays = intval($min_days);
     $service->languageIds = $selected_language_ids;
     try {
         return $service->updateService($db);
@@ -75,5 +76,5 @@ try {
         echo json_encode(['success' => false, 'message' => 'Failed to update service']);
     }
 } catch (PDOException $e) {
-    echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => "There was an error, please try again."]);
 }

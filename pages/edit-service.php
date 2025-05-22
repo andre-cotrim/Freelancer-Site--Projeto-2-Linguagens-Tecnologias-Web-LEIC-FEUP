@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 // Main execution
 session_start();
 
@@ -26,19 +27,19 @@ try {
     $serviceId = $_GET['id'] ?? null;
     $userId = $_SESSION['user_id'];
     
-    if (!$serviceId) {
+    if (!$serviceId || !is_numeric($serviceId)) {
         header("Location: my-services.php");
         exit();
     }
 
-    $service = Service::getService($db, $serviceId);
+    $service = Service::getService($db, intval($serviceId));
     if (!$service || $service->providerId !== intval($userId)) {
         header("Location: my-services.php");
         exit();
     }
     
 } catch (PDOException $e) {
-    echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<p>There was an error, please try again.</p>";
     exit;
 }
 

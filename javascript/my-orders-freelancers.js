@@ -225,33 +225,53 @@ async function handleComplete(event) {
     const completeData = await completeRes.json();
 
     if (completeData.success) {
-        document.body.removeChild(modalOverlay);
-        const article = document.querySelector(`#open-orders article[data-order-id="${orderId}"]`);
-        article.querySelectorAll('button').forEach(btn => btn.remove());
-        let openSection = document.getElementById('open-orders');
-        let completedSection = document.getElementById('completed-orders');
-        if (!completedSection) {
-          const header = document.createElement('h2');
-          header.textContent = 'My Completed Orders';
-          document.querySelector('main').appendChild(header);
-
-          completedSection = document.createElement('section');
-          completedSection.id = 'completed-orders';
-          completedSection.className = 'grid';
-          document.querySelector('main').appendChild(completedSection);
-        }
+      document.body.removeChild(modalOverlay);
+    
+      const article = document.querySelector(`#open-orders article[data-order-id="${orderId}"]`);
+      if (!article) return;
+    
+      // Remove buttons (assumes all action buttons should go away)
+      article.querySelectorAll('button').forEach(btn => btn.remove());
+    
+      // Find open/completed sections
+      const openSection = document.getElementById('open-orders');
+      let completedSection = document.getElementById('completed-orders');
+      let completedAccordion = completedSection?.closest('.accordion-item');
+    
+      // Create completed section if it doesn't exist
+      if (!completedSection) {
+        // Accordion item
+        completedAccordion = document.createElement('div');
+        completedAccordion.className = 'accordion-item';
+      
+        // Accordion header
+        const completedHeader = document.createElement('button');
+        completedHeader.className = 'accordion-header';
+        completedHeader.textContent = 'My Completed Orders';
+      
+        // Accordion content section
+        completedSection = document.createElement('section');
+        completedSection.className = 'accordion-content grid';
+        completedSection.id = 'completed-orders';
+      
+        completedAccordion.appendChild(completedHeader);
+        completedAccordion.appendChild(completedSection);
+      
+        document.querySelector('main').appendChild(completedAccordion);
         completedSection.appendChild(article);
-        if (openSection && openSection.children.length === 0) {
-          const openHeader = openSection.previousElementSibling;
-          if (openHeader && openHeader.tagName.toLowerCase() === 'h2') {
-            openHeader.remove();
-          }
-          openSection.remove();
-        }
-      } else {
-        warningMessage.textContent = data.message || 'Something went wrong.';
-        warningMessage.style.display = 'block';
+        oneAccordion(completedHeader);
       }
+    
+      // Check if open section is now empty
+      if (openSection && openSection.children.length === 0) {
+        const openAccordion = openSection.closest('.accordion-item');
+        if (openAccordion) openAccordion.remove();
+      }
+    } else {
+      warningMessage.textContent = data.message || 'Something went wrong.';
+      warningMessage.style.display = 'block';
+    }
+
   });
 
 
@@ -366,28 +386,32 @@ function handleReject(button) {
     });
 }
 
+function oneAccordion(header) {
+  header.addEventListener('click', () => {
+    const content = header.nextElementSibling;
+    const isOpen = content.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.accordion-content').forEach(c => {
+      c.style.maxHeight = null;
+      c.classList.remove('open');
+    });
+    document.querySelectorAll('.accordion-header').forEach(h => {
+      h.classList.remove('active');
+    });
+    // Toggle this one
+    if (!isOpen) {
+      header.classList.add('active');
+      content.classList.add('open');
+      content.style.maxHeight = content.scrollHeight + "px";
+    }
+  });
+}
+
 function accordion() {
   const headers = document.querySelectorAll('.accordion-header');
   
   headers.forEach(header => {
-    header.addEventListener('click', () => {
-      const content = header.nextElementSibling;
-      const isOpen = content.classList.contains('open');
-      // Close all
-      document.querySelectorAll('.accordion-content').forEach(c => {
-        c.style.maxHeight = null;
-        c.classList.remove('open');
-      });
-      document.querySelectorAll('.accordion-header').forEach(h => {
-        h.classList.remove('active');
-      });
-      // Toggle this one
-      if (!isOpen) {
-        header.classList.add('active');
-        content.classList.add('open');
-        content.style.maxHeight = content.scrollHeight + "px";
-      }
-    });
+    oneAccordion(header);
   });
 }
 
@@ -505,7 +529,6 @@ function fetchOrders(type) {
               completeButtons.forEach(button => {
                 button.addEventListener('click', (event) => { handleComplete(event); });
               });
-
             }
         })
         .catch(err => {

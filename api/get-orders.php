@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -41,6 +42,6 @@ try {
     'orders' => $orders
   ]);
 } catch (PDOException $e) {
-  echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+  echo json_encode(['success' => false, 'error' => "There was an error, please try again."]);
   exit;
 }

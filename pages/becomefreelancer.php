@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header("Location: ../index.php"); // meter sucess e nao permitir enviar mais ate ser aceite
     } catch (PDOException $e) {
-        die("Erro ao conectar ao banco de dados: " . $e->getMessage());
+        die("There was an error, please try again.");
     }
 }
     $message = null;

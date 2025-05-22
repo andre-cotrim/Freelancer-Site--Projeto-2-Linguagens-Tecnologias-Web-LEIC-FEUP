@@ -54,7 +54,7 @@ document.getElementById('servicePhotoInput').addEventListener('change', function
     .then(r => r.json())
     .then(data => {
         if (data.success) {
-            document.getElementById('servicePhotoPreview').src = data.imagePath + '?t=' + new Date().getTime();
+            document.getElementById('servicePhotoPreview').src = data.imagePath;
         } else {
             alert('Upload failed: ' + data.message);
         }
@@ -79,7 +79,7 @@ document.getElementById('deleteServicePhotoBtn').addEventListener('click', funct
     .then(r => r.json())
     .then(data => {
         if (data.success) {
-            document.getElementById('servicePhotoPreview').src = data.imagePath + '?t=' + new Date().getTime();
+            document.getElementById('servicePhotoPreview').src = data.imagePath;
         } else {
             alert('Delete failed: ' + data.message);
         }
