@@ -73,7 +73,11 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
 function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [], string $error = ""): void { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
-<<<<<<< HEAD
+    <?php if (!empty($error)): ?>
+      <div class="message">
+          <div><?= $error ?></div>
+      </div>
+    <?php endif; ?>
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview" 
            src="<?= $freelancer->profilePic ? htmlspecialchars($freelancer->profilePic) : "../uploads/default_profile_pic.jpg" ?>" 
@@ -90,18 +94,7 @@ function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [],
         <button type="button" id="deleteProfilePicBtn" class="delete-button">Delete Profile Picture</button>
       </div>
     </div>
-=======
-<<<<<<< HEAD
-    <?php if (!empty($error)): ?>
-      <div class="message">
-          <div><?= $error ?></div>
-      </div>
-    <?php endif; ?>
-    <form action="editfreelancerprofile.php" method="POST"  enctype="multipart/form-data">
-=======
->>>>>>> d918739a7d6cd33b94d512946859594ce96d401b
     <form action="../pages/editfreelancerprofile.php" method="POST" enctype="multipart/form-data">
->>>>>>> 6049c6c1e78c03d338f1951b066cc07a46a7cd96
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $freelancer->name ?>" required>
       
