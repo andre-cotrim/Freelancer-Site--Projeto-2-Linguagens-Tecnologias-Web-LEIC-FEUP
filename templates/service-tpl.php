@@ -253,7 +253,7 @@ function drawEditServiceForm(PDO $db, Service $service): void {
     <script>
         const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-    </script>
+     defer </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/edit-service.js" defer></script>
     <?php
@@ -325,7 +325,7 @@ function drawNewServiceForm(PDO $db): void {
     <script>
         const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-    </script>
+    defer </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/new-service.js" defer></script>
 <?php } ?>

@@ -36,4 +36,4 @@ $services = Service::getServicesByProviderId($db, $freelancerId);
 drawFreelancerProfile($freelancer, $services, $currentUser);
 drawFooter();
 ?>
-<script src="../javascript/profile-tab.js"></script>
+<script src="../javascript/profile-tab.js" defer></script>

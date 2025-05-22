@@ -5,36 +5,38 @@ const hiddenSelectedLanguages = document.getElementById('selected_languages_ids'
 
 let selectedLanguages = [];
 
-languageInput.addEventListener('input', function() {
+// Handle user input to add a language
+languageInput.addEventListener('input', function () {
     const query = this.value.toLowerCase();
     const match = availableLanguages.find(lang => lang.name.toLowerCase() === query);
 
-    if (match && !selectedLanguages.includes(match.id)) {
-        selectedLanguages.push(match.id);
-        addSelectedLanguage(match.name, match.id);
+    const idStr = String(match?.id); // Ensure string comparison
+    if (match && !selectedLanguages.includes(idStr)) {
+        selectedLanguages.push(idStr);
+        addSelectedLanguage(match.name, idStr);
         this.value = '';
         updateHiddenField();
     }
 });
 
+// Add a selected language to the visible list
 function addSelectedLanguage(name, id) {
     const li = document.createElement('li');
     li.textContent = name;
     li.dataset.id = id;
     li.style.cursor = 'pointer';
-    li.addEventListener('click', function() {
-        selectedLanguages = selectedLanguages.filter(langId => langId != id);
+    li.addEventListener('click', function () {
+        selectedLanguages = selectedLanguages.filter(langId => langId !== id);
         li.remove();
         updateHiddenField();
     });
     selectedLanguagesList.appendChild(li);
 }
 
+// Sync hidden inputs with selected languages
 function updateHiddenField() {
-    // Clear all hidden inputs
-    hiddenSelectedLanguages.innerHTML = '';
+    hiddenSelectedLanguages.innerHTML = ''; // Clear all
 
-    // Add hidden inputs for each selected language
     selectedLanguages.forEach(id => {
         const input = document.createElement('input');
         input.type = 'hidden';
@@ -54,8 +56,8 @@ listItems.forEach(li => {
         li.remove();
         updateHiddenField();
     });
-    if (!selectedLanguages.includes(id)) {
-        selectedLanguages.push(id);
+    if (!selectedLanguages.includes(String(id))) {
+        selectedLanguages.push(String(id));
     }
     updateHiddenField();
 });

@@ -68,7 +68,7 @@ require_once(__DIR__ . '/../classes/messages-class.php');
         </section>
     </div>
 </main>
-<script> const USER_ID = <?= json_encode($userId) ?>; </script>
+<script> const USER_ID = <?= json_encode($userId) ?>; defer</script>
 <script src="../javascript/messages-handler.js"defer></script>
 <script src="../javascript/dynamic-textbar.js"defer></script>
 <?php } ?>

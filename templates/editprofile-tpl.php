@@ -71,7 +71,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
       </div>
     </div>
   </div>
-  <script src="../javascript/update-profile-pic.js"></script>
+  <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 ?>
 
@@ -136,6 +136,6 @@ function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [])
       </div>
     </div>
   </div>
-   <script src="../javascript/update-profile-pic.js"></script>
+   <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 ?>

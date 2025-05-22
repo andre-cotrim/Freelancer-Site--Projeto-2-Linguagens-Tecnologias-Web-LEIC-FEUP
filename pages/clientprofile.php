@@ -32,4 +32,4 @@ drawHeader("index");
 drawClientProfile($client);
 drawFooter();
 ?>
-<script src="../javascript/profile-tab.js"></script>
+<script src="../javascript/profile-tab.js" defer></script>

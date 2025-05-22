@@ -54,7 +54,7 @@ drawEditFreelancerProfile($freelancer,$passwordErrors);
 drawFooter();
 ?>
 
-<script src="../javascript/edit-profile.js"></script>
+<script src="../javascript/edit-profile.js" defer></script>
 <!-- falta editar fuso horario -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -62,5 +62,5 @@ document.addEventListener('DOMContentLoaded', function() {
     openPasswordModal();
   <?php endif; ?>
 });
-</script>
+defer</script>
 <link rel="stylesheet" href="../css/edit-profile.css">

@@ -35,3 +35,6 @@ definir imagens de fundo e imagens overall site
 apagar categorias-> usar on cascade delete
 on delete cascade a apagar users?
 client public?
+repopular totalmente base de dados e finalizar database.sql
+ver se nos serviços, orders, ... aparecem detalhes que queremos
+retirar todos as unidades px

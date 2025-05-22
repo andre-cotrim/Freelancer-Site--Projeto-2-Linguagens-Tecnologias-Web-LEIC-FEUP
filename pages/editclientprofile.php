@@ -54,12 +54,13 @@ drawEditClientProfile($client,$passwordErrors, $error);
 drawFooter();
 ?>
 
-<script src="../javascript/edit-profile.js"></script>
+<script src="../javascript/edit-profile.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   <?php if (!empty($passwordErrors)): ?>
     openPasswordModal();
   <?php endif; ?>
 });
+defer
 </script>
 <link rel="stylesheet" href="../css/edit-profile.css">
