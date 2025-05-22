@@ -7,6 +7,8 @@ require_once(__DIR__ . '/../classes/user-class.php');
 
 $db = getDatabase();
 $message = "";
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -38,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-drawHeader("index"); 
+drawHeader($filename); 
 drawRegister($message);
 drawFooter();
 ?>

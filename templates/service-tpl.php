@@ -9,55 +9,60 @@
 <?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void { ?>
   <main>
     <h2 class="services-title">Services</h2>
+    <!-- No results container (used for dynamic JS rendering too) -->
     <?php if (empty($services)): ?>
         <div class="no-results">
             <h3>We couldn't find any services that match your search</h3>
             <p>Try another keyword to optimize your search.</p>
         </div>
     <?php else: ?>
-    <section class="grid">
-        <?php foreach ($services as $service): 
-            // Resolve image path
+
+    <!-- Services Grid -->
+    <section class="grid" id="services-section">
+        <?php foreach ($services as $service):
             $defaultImage = '../uploads/default_service_pic.jpg';
             $imagePath = $defaultImage;
+
             if (!empty($service->imagePath)) {
-                // Convert URL path to actual server path
                 $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
                 if (file_exists($serverPath)) {
                     $imagePath = htmlspecialchars($service->imagePath);
                 }
             }
-            ?>
+        ?>
           <article class="service-card">
-            <a href="../../pages/service.php?id=<?=$service->id?>">
-            <figure>
-              <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?> path: |<?php $service->imagePath?>|">
-              <figcaption>
-                <h4><?= htmlspecialchars($service->description) ?></h4>
-                <p><strong>Price:</strong> €<?= number_format($service->price, 2) ?></p>
-                <p><strong>Provider:</strong> <?= htmlspecialchars($service->providerName) ?></p>
-              </figcaption>
-            </figure>
+            <a href="../../pages/service.php?id=<?= $service->id ?>">
+              <figure>
+                <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+                <figcaption>
+                  <h3><?= htmlspecialchars($service->description) ?></h3>
+                  <p><strong>Price:</strong> €<?= number_format($service->price, 2) ?></p>
+                  <p><strong>Provider:</strong> <?= htmlspecialchars($service->providerName) ?></p>
+                </figcaption>
+              </figure>
             </a>
           </article>
         <?php endforeach; ?>
     </section>
-     <?php drawPagination($page, $limit, $totalPages); ?>
+    <div id="pagination-container">
+        <?php drawPagination($page, $limit, $totalPages); ?>
+    </div>
     <?php endif; ?>
   </main>
 <?php } ?>
+
 
 <?php function drawService(Service $service, User $provider): void { 
         // Resolve image path
     $defaultImage = '../uploads/default_profile_pic.jpg';
     $imagePath = $defaultImage;
 
-    if (!empty($provider->providerPic)) {
+    if (!empty($provider->profilePic)) {
         // Convert URL path to actual server path
-        $serverPath = __DIR__ . '/' . ltrim($provider->providerPic, '/');
+        $serverPath = __DIR__ . '/' . ltrim($provider->profilePic, '/');
 
         if (file_exists($serverPath)) {
-            $imagePath = htmlspecialchars($provider->providerPic);
+            $imagePath = htmlspecialchars($provider->profilePic);
         }
     }
     ?>
@@ -162,7 +167,7 @@ require_once(__DIR__ . '/../classes/category-class.php');
 /**
  * Displays the service edit form
  * 
- * @param array $service Service data
+ * @param Service $service Service data
  * @param array $categories All available categories
  * @param array $languages All available languages
  * @param array $serviceLanguages Languages associated with this service
