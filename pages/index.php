@@ -20,7 +20,7 @@
   $searchText = isset($_GET['search']) ? $_GET['search'] : null;
 
   $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
-  $limit = 14;
+  $limit = 18;
   $offset = ($page - 1) * $limit;
 
   $totalServices = Service::countFilteredServices($db, $categoryId, $searchText);

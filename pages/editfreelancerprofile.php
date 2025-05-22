@@ -18,9 +18,9 @@ if (!isset($_SESSION['user_id']) && User::isFreelancer($db,$userId)) {
     exit();
 }
 
-$userIsLoggedIn = true;
-$userIsFreelancer = true;
+
 $passwordErrors = [];
+ $error = "";
 
 try {
 
@@ -41,8 +41,13 @@ try {
         $location = trim($_POST['location']);
         updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location);
 
-        header("Location: freelancerprofile.php?id=$userId");
+        $error = updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location);
+
+        if($error === ""){
+        header("Location: freelancerprofile.php?id=" . $freelancer->id);
+
         exit();
+        }
     }
 
 } catch (PDOException $e) {
@@ -50,7 +55,7 @@ try {
 }
 
 drawHeader("index");
-drawEditFreelancerProfile($freelancer,$passwordErrors);
+drawEditFreelancerProfile($freelancer,$passwordErrors, $error);
 drawFooter();
 ?>
 

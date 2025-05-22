@@ -12,8 +12,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$userIsLoggedIn = true;
-
 try {
 
     $userId = $_SESSION['user_id'];
@@ -21,7 +19,7 @@ try {
     $client = User::getUserById($pdo, $userId); 
 
     if (!$client) {
-        die("Erro: Cliente não encontrado.");
+        die("Error: Cliente not found.");
     }
 
 } catch (PDOException $e) {

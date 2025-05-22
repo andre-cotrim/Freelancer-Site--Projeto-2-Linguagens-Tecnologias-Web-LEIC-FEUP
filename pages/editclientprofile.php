@@ -13,7 +13,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$userIsLoggedIn = true;
 $passwordErrors = [];
 $error = "";
 

@@ -64,5 +64,7 @@ $services = Service::arrayToServices($db,$servicesArray);
 $categoriesArray = $db->query("SELECT * FROM CATEGORY ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
 $categories = Category::arrayToCategories($categoriesArray);
 drawHeader("index");
-drawAdminServicesTable($services,$categories,$addCategoryMsg,$search);
+drawAdminServicesTable($services,$search);
+drawAdminCategoriesTable($categories,$addCategoryMsg);
+
 ?>

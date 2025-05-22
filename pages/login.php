@@ -5,6 +5,7 @@ require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/auth-tpl.php');
 require_once(__DIR__ . '/../classes/login-class.php');
 
+
 $pdo = getDatabase();
 session_start();
 

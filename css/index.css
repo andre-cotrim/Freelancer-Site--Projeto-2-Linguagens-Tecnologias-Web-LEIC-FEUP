@@ -532,3 +532,39 @@ profile-card a:hover {
 .pagination a:hover {
   background: #ccc;
 }
+
+.accordion {
+  cursor: pointer;
+  padding: 2rem;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 2rem;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+  background: #f1f1f1;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.accordion:hover {
+  background-color: #e0e0e0;
+  transform: scale(1.01);
+}
+
+.accordion.active {
+  background-color: #d0d0d0;
+  color: #000;
+}
+
+.panel {
+  padding: 2rem;
+  display: none;
+  background-color: #fff;
+  overflow: hidden;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  animation: fadeIn 0.3s ease-in-out;
+}

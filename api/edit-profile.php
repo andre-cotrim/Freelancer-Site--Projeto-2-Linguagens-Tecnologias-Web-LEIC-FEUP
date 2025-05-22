@@ -38,8 +38,8 @@ function updateClientProfile(PDO $db, int $userId, string $name, string $usernam
     $stmt->execute();
     $existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($existingUser) {
-        $error = "Error: The username is already taken. Please choose another one.";
+    if ($existingUser['id']) {
+        $error[] = "Error: The username is already taken. Please choose another one.";
     }
 
     if (empty($error)) {
