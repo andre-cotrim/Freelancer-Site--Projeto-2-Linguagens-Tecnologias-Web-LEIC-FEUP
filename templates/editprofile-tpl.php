@@ -54,7 +54,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = []): void {
 function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = []): void { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
-    <form action="editfreelancerprofile.php" method="POST"  enctype="multipart/form-data">
+    <form action="../pages/editfreelancerprofile.php" method="POST" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $freelancer->name ?>" required>
       
