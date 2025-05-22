@@ -15,10 +15,9 @@ corrigir pixeis oara rem e ems
 corrigir navbars certas nas paginas
 
 andre:
-Fazer paginas (quando aparecem mais do que x serviços, passar para pagina 2, ...)
 Admin:
 Introduce new service categories and ->other pertinent entities.<-
-admin profile, aparecer serviços, css
+admin profile
 
 
 security
@@ -33,3 +32,6 @@ despromover admins?
 nao poder apagar admins?
 admin esta a desenhar perfil user...
 definir imagens de fundo e imagens overall site
+apagar categorias-> usar on cascade delete
+on delete cascade a apagar users?
+client public?

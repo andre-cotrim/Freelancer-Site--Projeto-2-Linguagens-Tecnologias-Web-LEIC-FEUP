@@ -3,7 +3,7 @@ require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../functions/image-handler.php');
 
 function updateFreelancerProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location, string $profilePicture): array {
-    $errors = [];
+    $error = [];
 
     // Verificar se o novo username já existe na base de dados (exceto o próprio user)
     $stmt = $db->prepare("SELECT id FROM USER WHERE username = :username AND id != :id");
@@ -19,10 +19,10 @@ function updateFreelancerProfile(PDO $db, int $userId, string $name, string $use
     deleteImageFile($existingUser['profile_pic'], '');
 
     if ($existingUser['id']) {
-        $errors[] = "Erro: O nome de usuário já está em uso. Escolha outro.";
+        $error[] = "Erro: O nome de usuário já está em uso. Escolha outro.";
     }
 
-    if (empty($errors)) {
+    if (empty($error)) {
         $stmt = $db->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location, profile_pic = :profile_pic WHERE id = :id");
         $stmt->bindParam(':name', $name, PDO::PARAM_STR);
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
@@ -33,11 +33,11 @@ function updateFreelancerProfile(PDO $db, int $userId, string $name, string $use
         $stmt->execute();
     }
 
-    return $errors;
+    return $error;
 }
 
 function updateClientProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location, $profilePicture): array {
-    $errors = [];
+    $error = [];
     // Verificar se o novo username já existe na base de dados (exceto o próprio user)
     $stmt = $db->prepare("SELECT id, profile_pic FROM USER WHERE username = :username AND id != :id");
     $stmt->bindParam(':username', $username, PDO::PARAM_STR);
@@ -52,10 +52,10 @@ function updateClientProfile(PDO $db, int $userId, string $name, string $usernam
     deleteImageFile($existingUser['profile_pic'], '');
 
     if ($existingUser['id']) {
-        $errors[] = "Erro: O nome de usuário já está em uso. Escolha outro.";
+        $error[] = "Erro: O nome de usuário já está em uso. Escolha outro.";
     }
 
-    if (empty($errors)) {
+    if (empty($error)) {
         $stmt = $db->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location, profile_pic = :profile_pic WHERE id = :id");
         $stmt->bindParam(':name', $name, PDO::PARAM_STR);
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
@@ -66,6 +66,6 @@ function updateClientProfile(PDO $db, int $userId, string $name, string $usernam
         $stmt->execute();
     }
 
-    return $errors;
+    return $error;
 }
 ?>

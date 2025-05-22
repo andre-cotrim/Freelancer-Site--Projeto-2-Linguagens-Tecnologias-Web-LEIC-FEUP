@@ -6,7 +6,7 @@
     require_once(__DIR__ . '/../classes/language-class.php');
 ?>
 
-<?php function drawServices(array $services): void { ?>
+<?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void { ?>
   <main>
     <h2 class="services-title">Services</h2>
     <?php if (empty($services)): ?>
@@ -42,6 +42,7 @@
           </article>
         <?php endforeach; ?>
     </section>
+     <?php drawPagination($page, $limit, $totalPages); ?>
     <?php endif; ?>
   </main>
 <?php } ?>
@@ -66,7 +67,7 @@
           <h3><?= htmlspecialchars($provider->name) ?></h3>
           <div class="provider-profile">
               <figure class="profile-pic-container">
-                  <a href="../pages/client.php?id=<?= $provider->id ?>" class="profile-link">
+                  <a href="../pages/freelancerprofile.php?id=<?= $provider->id ?>" class="profile-link">
                     <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
                   </a>
               </figure>
@@ -328,3 +329,24 @@ function drawNewServiceForm(PDO $db): void {
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/new-service.js" defer></script>
 <?php } ?>
+
+<?php
+ function drawPagination(int $page, int $limit, int $totalPages): void {
+    if ($totalPages > 1): ?>
+    <nav class="pagination">
+      <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+        <?php
+          $params = $_GET;
+          $params['page'] = $i;
+          $url = '?' . http_build_query($params);
+        ?>
+        <?php if ($i == $page): ?>
+          <strong style="margin:0 4px;"><?= $i ?></strong>
+        <?php else: ?>
+          <a href="<?= $url ?>" style="margin:0 4px;"><?= $i ?></a>
+        <?php endif; ?>
+      <?php endfor; ?>
+    </nav>
+  <?php endif;
+ }
+?>

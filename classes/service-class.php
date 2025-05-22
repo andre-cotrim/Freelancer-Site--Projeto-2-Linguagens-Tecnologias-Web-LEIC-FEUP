@@ -111,11 +111,13 @@ class Service {
         return array();
     }
 
-    public static function getFilteredServices(PDO $db, int $categoryId, ?string $text): ?array {
+    public static function getFilteredServices(PDO $db, int $categoryId, ?string $text, int $limit = 14, int $offset = 0): array  {
         $query = 'SELECT * FROM SERVICE';
     
+        $params = [];
         if ($categoryId > 0) {
             $query .= ' WHERE category = :categoryId';
+            $params[':categoryId'] = $categoryId;
         }
     
         if ($text !== null && $text !== '') {
@@ -124,21 +126,25 @@ class Service {
             } else {
                 $query .= ' WHERE description LIKE :text';
             }
+            $params[':text'] = "%$text%";
         }
+
+        $query .= ' LIMIT :limit OFFSET :offset';
     
         $stmt = $db->prepare($query);
-        if ($categoryId > 0) {
-            $stmt->bindParam(':categoryId', $categoryId, PDO::PARAM_INT);
+
+
+        foreach ($params as $key => $value) {
+            if ($key === ':categoryId') $stmt->bindValue($key, $value, PDO::PARAM_INT);
+            else $stmt->bindValue($key, $value, PDO::PARAM_STR);
         }
-    
-        if ($text !== null && $text !== '') {
-            $searchText = "%" . $text . "%";  
-            $stmt->bindParam(':text', $searchText, PDO::PARAM_STR);
-        }
-    
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
         $stmt->execute();
 
         $services = [];
+
         while ($row = $stmt->fetch()) {
             $providerName = User::name($db, (int) $row['provider_id']);
             $categoryName = Category::name($db, (int)$row['category']);
@@ -330,4 +336,31 @@ public static function arrayToServices(PDO $db, array $servicesArray): array {
     }
     return $services;
 }
+
+    public static function countFilteredServices(PDO $db, int $categoryId, ?string $text): int {
+        $query = 'SELECT COUNT(*) FROM SERVICE';
+        $params = [];
+
+        if ($categoryId > 0) {
+            $query .= ' WHERE category = :categoryId';
+            $params[':categoryId'] = $categoryId;
+        }
+
+        if ($text !== null && $text !== '') {
+            if ($categoryId > 0) {
+                $query .= ' AND description LIKE :text';
+            } else {
+                $query .= ' WHERE description LIKE :text';
+            }
+            $params[':text'] = "%$text%";
+        }
+
+        $stmt = $db->prepare($query);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+        }
+        $stmt->execute();
+        return (int)$stmt->fetchColumn();
+    }
+
 }

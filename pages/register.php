@@ -22,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $register = Register::getRegister($db, $name, $username, $email, $password, $confirmPassword);
 
-        // Password restrictions -> not working
         $passwordErrors = Register::validatePassword($register);
         
         $message = Register::validateRegisterFields($db,$name, $username, $email, $password, $confirmPassword, $passwordErrors);
@@ -30,7 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if($message === null){
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
             User::createUser($db,$name,$username,$email,$hashedPassword);
-            header("Location:../pages/login.php?success=1");
+            $_SESSION['register_success'] = true;
+            header("Location:../pages/login.php");
             exit();
         }
     } catch (PDOException $e) {
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-drawHeader("index"); // scroll errado
+drawHeader("index"); 
 drawRegister($message);
 drawFooter();
 ?>

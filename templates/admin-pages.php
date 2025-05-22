@@ -2,23 +2,30 @@
 declare(strict_types = 1); 
 
 function drawAdminUsersTable(array $users, User $currentUser) { ?>
-    <h1>Painel de Administração</h1>
+    <h1>Admin Panel - Users</h1>
     <form class="search-bar" method="get">
-        <input type="text" name="search" placeholder="Pesquisar utilizador..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
-        <button type="submit">Pesquisar</button>
+        <input type="text" name="search" placeholder="Search for user..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
+        <button type="submit">Search</button>
     </form>
     <table>
         <tr>
             <th>ID</th>
-            <th>Nome</th>
+            <th>Name</th>
             <th>Username</th>
             <th>Email</th>
-            <th>Tipo</th>
-            <th>Ações</th>
+            <th>Type</th>
+            <th>Admin Action</th>
         </tr>
         <?php foreach ($users as $user): ?>
         <tr>
-            <td><?= $user->id ?></td>
+            <td>
+                <?php if ($user->type == 1):?>
+                    <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
+                    <?= $user->id ?>
+                    </a>
+                <?php else: ?>
+                    <?= $user->id ?>
+                <?php endif; ?>
             <td><?= $user->name ?></td>
             <td><?= $user->username ?></td>
             <td><?= $user->email ?></td>
@@ -35,18 +42,18 @@ function drawAdminUsersTable(array $users, User $currentUser) { ?>
                 <?php if ($user->type != 2): ?>
                     <form class="inline" method="post" onsubmit="return confirm('Tornar este utilizador admin?');">
                         <input type="hidden" name="user_id" value="<?= $user->id?>">
-                        <button type="submit" name="make_admin">Tornar Admin</button>
+                        <button type="submit" name="make_admin">Make Admin</button>
                     </form>
                 <?php else: ?>
-                    <span>Já é admin</span>
+                    <span> Is Admin</span>
                 <?php endif; ?>
                 <?php if ($user->id != $currentUser->id): ?>
                     <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este utilizador?');">
                         <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                        <button type="submit" name="delete_user" class="delete-btn">Apagar</button>
+                        <button type="submit" name="delete_user" class="delete-btn">Delete</button>
                     </form>
                 <?php else: ?>
-                    <span style="color:gray;">(Tu)</span>
+                    <span style="color:gray;">(You)</span>
                 <?php endif; ?>
             </td>
         </tr>
@@ -56,21 +63,21 @@ function drawAdminUsersTable(array $users, User $currentUser) { ?>
 
 <?php
 function drawAdminServicesTable(array $services, array $categories, string $addCategoryMsg = '', string $search = '') { ?>
-    <h1>Administração de Serviços</h1>
+    <h1>Admin Panel - Services and Categories</h1>
 
     <form class="search-bar" method="get">
-        <input type="text" name="search" placeholder="Pesquisar serviço, user ou categoria..." value="<?= htmlspecialchars($search) ?>">
-        <button type="submit">Pesquisar</button>
+        <input type="text" name="search" placeholder="Search for user or category..." value="<?= $search ?>">
+        <button type="submit">Search</button>
     </form>
 
     <table>
         <tr>
             <th>ID</th>
-            <th>Descrição</th>
-            <th>Categoria</th>
-            <th>Preço</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Price</th>
             <th>Provider</th>
-            <th>Ações</th>
+            <th>Action</th>
         </tr>
         <?php foreach ($services as $service): ?>
         <tr>
@@ -82,11 +89,15 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
             </td>
             <td><?= $service->categoryName ?? 'Sem categoria' ?></td>
             <td><?= $service->price ?> €</td>
-            <td><?= $service->providerName ?></td>
+            <td>
+                <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
+                    <?= $service->providerName ?>
+                </a>
+            </td>
             <td>
                 <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este serviço?');">
                     <input type="hidden" name="service_id" value="<?= $service->id?>">
-                    <button type="submit" name="delete_service" class="delete-btn">Apagar</button>
+                    <button type="submit" name="delete_service" class="delete-btn">Delete</button>
                 </form>
             </td>
         </tr>
@@ -94,19 +105,19 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
     </table>
 
     <div class="add-category">
-    <h2>Adicionar Categoria</h2>
+    <h2>Add category</h2>
     <?php if ($addCategoryMsg): ?>
         <div style="color: green;"><?= $addCategoryMsg ?></div>
     <?php endif; ?>
     <form method="post">
-        <input type="text" name="category" placeholder="Nova categoria" required>
-        <button type="submit" name="add_category">Adicionar</button>
+        <input type="text" name="category" placeholder="New Category" required>
+        <button type="submit" name="add_category">Add</button>
     </form>
-    <h3>Categorias:</h3>
+    <h3>Categories:</h3>
     <table>
         <tr>
             <th>ID</th>
-            <th>Nome</th>
+            <th>Name</th>
         </tr>
         <?php foreach ($categories as $cat): ?>
             <tr>

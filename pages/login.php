@@ -8,7 +8,13 @@ $pdo = getDatabase();
 session_start();
 
 $message = "";
-$success = isset($_GET['success']) && $_GET['success'] == 1;
+$type = "error";
+
+if (isset($_SESSION['register_success']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $message = "✅ Account created successfully! You can now log in.";
+    $type = "success";
+    unset($_SESSION['register_success']);
+}
 
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -30,8 +36,7 @@ try {
     $message = "✖ Ocorreu um erro: " . $e->getMessage();
 }
 
-//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 drawHeader("index");
-drawLogin($message, $success);
+drawLogin($message,$type);
 drawFooter();
 ?>

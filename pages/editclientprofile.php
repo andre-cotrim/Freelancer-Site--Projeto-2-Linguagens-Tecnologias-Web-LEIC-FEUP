@@ -8,7 +8,6 @@ require_once(__DIR__ . '/../api/update-password.php');
 require_once(__DIR__ . '/../api/edit-profile.php');
 require_once(__DIR__ . '/../functions/image-handler.php');
 
-
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
@@ -16,6 +15,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $userIsLoggedIn = true;
 $passwordErrors = [];
+$error = "";
 
 try {
     $db = getDatabase();
@@ -46,17 +46,19 @@ try {
                 echo "Error storing image: " . $result['error'];
             }
         }
-        updateClientProfile($db,$userId,$name,$username,$bio,$location, $profilePic);
+        $error = updateClientProfile($db,$userId,$name,$username,$bio,$location, $profilePic);
 
-        header("Location: clientprofile.php");
-        exit();
+        if($error === ""){
+            header("Location: clientprofile.php");
+            exit();
+        }
     }
 
 } catch (PDOException $e) {
     die("Erro ao conectar ao banco de dados: " . $e->getMessage());
 }
 drawHeader("index");
-drawEditClientProfile($client,$passwordErrors);
+drawEditClientProfile($client,$passwordErrors, $error);
 drawFooter();
 ?>
 

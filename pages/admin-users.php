@@ -50,5 +50,4 @@ $users = User::arrayToUsers($usersArray);
 $currentUser = User::getUserById($db,$userId);
 drawHeader("index");
 drawAdminUsersTable($users, $currentUser); 
-
 ?>
