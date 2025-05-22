@@ -128,3 +128,28 @@ function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = ''
     </table>
 <?php }
 ?>
+<?php
+function drawAdminLanguagesTable(array $languages) { ?>
+        <h2>Add Language</h2>
+    <?php if ($addLanguageMsg): ?>
+        <div style="color: green;"><?= $addLanguageMsg ?></div>
+    <?php endif; ?>
+    <form method="post">
+        <input type="text" name="language" placeholder="New Language" required>
+        <button type="submit" name="add_language">Add</button>
+    </form>
+    <h3>Languages:</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+        </tr>
+        <?php foreach ($languagesArray as $lang): ?>
+            <tr>
+                <td><?= htmlspecialchars($lang['id']) ?></td>
+                <td><?= htmlspecialchars($lang['name']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+<?php }
+?>

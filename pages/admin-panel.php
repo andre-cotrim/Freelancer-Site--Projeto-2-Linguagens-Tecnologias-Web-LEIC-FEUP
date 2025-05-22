@@ -37,6 +37,20 @@ if (isset($_POST['add_category'])) {
     $addCategoryMsg = addCategory($db, $category);
 }
 
+$addLanguageMsg = '';
+
+if (isset($_POST['add_language'])) {
+    $language = trim($_POST['language']);
+    if ($language !== '') {
+        $stmt = $db->prepare("INSERT OR IGNORE INTO LANGUAGE (name) VALUES (?)");
+        if ($stmt->execute([$language])) {
+            $addLanguageMsg = "Linguagem adicionada!";
+        } else {
+            $addLanguageMsg = "Erro ao adicionar linguagem.";
+        }
+    }
+}
+
 // Pesquisa -> trocar depois
 $search = trim($_GET['search'] ?? '');
 
@@ -79,6 +93,9 @@ $services = Service::arrayToServices($db, $servicesArray);
 $categoriesArray = $db->query("SELECT * FROM CATEGORY ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
 $categories = Category::arrayToCategories($categoriesArray);
 
+//meter classes
+$languagesArray = $db->query("SELECT * FROM LANGUAGE ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
+
 drawHeader("index");
 ?>
 
@@ -100,4 +117,9 @@ drawHeader("index");
     <?php drawAdminCategoriesTable($categories, $addCategoryMsg); ?>
 </div>
 
+<!-- nao ta a conseguir buscar as linguagens -->
+<button class="accordion">Languages</button>
+<div class="panel">
+    <?php drawAdminLanguagesTable($languagesArray, $addLanguageMsg); ?>
+</div>
 <script src="/javascript/dynamic-admin-panel.js"></script>
