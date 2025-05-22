@@ -117,7 +117,6 @@ drawHeader("index");
     <?php drawAdminCategoriesTable($categories, $addCategoryMsg); ?>
 </div>
 
-<!-- nao ta a conseguir buscar as linguagens -->
 <button class="accordion">Languages</button>
 <div class="panel">
     <?php drawAdminLanguagesTable($languagesArray, $addLanguageMsg); ?>

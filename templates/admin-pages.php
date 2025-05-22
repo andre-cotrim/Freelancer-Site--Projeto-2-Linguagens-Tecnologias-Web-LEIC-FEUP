@@ -129,8 +129,8 @@ function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = ''
 <?php }
 ?>
 <?php
-function drawAdminLanguagesTable(array $languages) { ?>
-        <h2>Add Language</h2>
+function drawAdminLanguagesTable(array $languages, string $addLanguageMsg = '') { ?>
+    <h2>Add Language</h2>
     <?php if ($addLanguageMsg): ?>
         <div style="color: green;"><?= $addLanguageMsg ?></div>
     <?php endif; ?>
@@ -144,10 +144,10 @@ function drawAdminLanguagesTable(array $languages) { ?>
             <th>ID</th>
             <th>Name</th>
         </tr>
-        <?php foreach ($languagesArray as $lang): ?>
+        <?php foreach ($languages as $lang): ?>
             <tr>
-                <td><?= htmlspecialchars($lang['id']) ?></td>
-                <td><?= htmlspecialchars($lang['name']) ?></td>
+                <td><?= $lang['id'] ?></td>
+                <td><?= $lang['name'] ?></td>
             </tr>
         <?php endforeach; ?>
     </table>
