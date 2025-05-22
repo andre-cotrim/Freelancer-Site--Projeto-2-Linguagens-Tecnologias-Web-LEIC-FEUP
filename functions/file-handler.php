@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 function storeUploadedDocument(array $file): array {
     $uploadFolder = '../order-files/';
 

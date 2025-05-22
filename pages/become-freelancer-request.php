@@ -20,7 +20,7 @@ $db = getDatabase();
       }
       $requests = FreelancerRequest::getFreelancerRequests($db);
   } catch (PDOException $e) {
-      echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+      echo "There was an error, please try again.";
       exit;
   }
 drawHeader("index");

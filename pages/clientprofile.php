@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
@@ -24,7 +25,7 @@ try {
     }
 
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
+    die("There was an error, please try again.");
 }
 
 drawHeader("index");

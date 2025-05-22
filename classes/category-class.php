@@ -37,7 +37,7 @@ class Category {
         $stmt->execute([$category]);
         return "Categoria adicionada!";
     } catch (PDOException $e) {
-        return "Erro: " . $e->getMessage();
+        return "There was an error, please try again.";
     }
 }
 

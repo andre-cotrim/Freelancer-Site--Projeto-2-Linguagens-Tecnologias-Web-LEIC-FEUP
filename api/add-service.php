@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 require_once(__DIR__ . '/../classes/service-class.php');
 
 /**
@@ -19,7 +20,7 @@ function sendNewServiceForm(PDO $db): bool {
         }
     }
     $selected_language_ids = array_map('intval', $selected_language_ids);
-    $service = new Service(0, $description, $category, "", $price, $max_days, $min_days, $image_path, $_SESSION['user_id'], "", $selected_language_ids, []);
+    $service = new Service(0, $description, intval($category), "", intval($price), intval($max_days), intval($min_days), $image_path, $_SESSION['user_id'], "", $selected_language_ids, []);
 
     if ($description && $category && $price && !empty($selected_language_ids)) {
         try {
@@ -48,7 +49,7 @@ require_once(__DIR__ . '/../classes/user-class.php');
 try {
     $db = getDatabase();
     if (!(User::isFreelancer($db, $_SESSION['user_id']) || User::isAdmin($db, $_SESSION['user_id']))) {
-        echo json_encode(['success' => false]);
+        echo json_encode(['success' => false, 'message' => 'Unauthorized']);
         exit();
     }
     if (sendNewServiceForm($db)) {
@@ -57,7 +58,7 @@ try {
         echo json_encode(['success' => false, 'message' => 'Failed to update service']);
     }
 } catch (PDOException $e) {
-    echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<p>There was an error, please try again. </p>";
     exit;
 }
 ?>

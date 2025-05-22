@@ -31,7 +31,7 @@ require_once(__DIR__ . '/../classes/messages-class.php');
                     <?php if (!empty($message->file_path)): ?>
                         <?php
                             $fileExists = file_exists($message->file_path);
-                            $fileName = $fileExists ? basename($message->file_name) : null;
+                            $fileName = $fileExists ? htmlspecialchars(basename($message->file_name)) : null;
                         ?>
                         <p class="message-file">
                             <?php if ($fileExists): ?>

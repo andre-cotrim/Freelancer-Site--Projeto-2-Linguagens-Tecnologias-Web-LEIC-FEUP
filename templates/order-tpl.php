@@ -15,7 +15,7 @@ function drawOrder(Order $order): void {
         default => 'order'
     };
     ?>
-    <article class="order" id="<?php echo $articleId; ?>" data-order-id="<?= (int)$order->id ?>" data-client-id="<?= (int)$order->buyerId ?>">
+    <article class="order" id="<?php echo htmlspecialchars(strval($articleId)); ?>" data-order-id="<?= htmlspecialchars(strval($order->id)) ?>" data-client-id="<?= htmlspecialchars(strval($order->buyerId)) ?>">
       <figure>
         <img 
           src="<?= $order->imagePath ? htmlspecialchars($order->imagePath) : '../uploads/default_service_pic.jpg' ?>"

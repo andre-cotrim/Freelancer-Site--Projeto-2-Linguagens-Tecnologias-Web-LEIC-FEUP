@@ -17,3 +17,4 @@ $contactId = (int)$_GET['contact_id'];
 $messages = Message::getConversation($db, $userId, $contactId, 100);
 header('Content-Type: application/json');
 echo json_encode($messages);
+?>

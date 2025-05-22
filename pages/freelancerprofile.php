@@ -28,7 +28,7 @@ try {
         die("Freelancer não encontrado.");
     }
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
+    die("There was an error, please try again.");
 }
 
 drawHeader("index");
