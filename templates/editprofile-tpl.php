@@ -35,7 +35,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
         <span class="close" onclick="closePasswordModal()">&times;</span>
         <h2>Editar Password</h2>
         <?php if (!empty($passwordErrors)): ?>
-          <div class="password-errors" style="color: red; margin-bottom: 1rem;">
+          <div class="password-errors">
             <?php foreach ($passwordErrors as $error): ?>
               <div><?= htmlspecialchars($error) ?></div>
             <?php endforeach; ?>
@@ -57,12 +57,16 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
 function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [], string $error = ""): void { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
+<<<<<<< HEAD
     <?php if (!empty($error)): ?>
       <div class="message">
           <div><?= $error ?></div>
       </div>
     <?php endif; ?>
     <form action="editfreelancerprofile.php" method="POST"  enctype="multipart/form-data">
+=======
+    <form action="../pages/editfreelancerprofile.php" method="POST" enctype="multipart/form-data">
+>>>>>>> 6049c6c1e78c03d338f1951b066cc07a46a7cd96
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $freelancer->name ?>" required>
       
@@ -90,7 +94,7 @@ function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [],
         <span class="close" onclick="closePasswordModal()">&times;</span>
         <h2>Editar Password</h2>
         <?php if (!empty($passwordErrors)): ?>
-          <div class="password-errors" style="color: red; margin-bottom: 1rem;">
+          <div class="password-errors">
             <?php foreach ($passwordErrors as $error): ?>
               <div><?= htmlspecialchars($error) ?></div>
             <?php endforeach; ?>

@@ -11,8 +11,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$userIsLoggedIn = true;
-
 try {
 
     $userId = $_SESSION['user_id'];

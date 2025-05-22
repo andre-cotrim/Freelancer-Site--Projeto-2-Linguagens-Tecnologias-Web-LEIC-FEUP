@@ -111,7 +111,7 @@ class Service {
         return array();
     }
 
-    public static function getFilteredServices(PDO $db, int $categoryId, ?string $text, int $limit = 14, int $offset = 0): array  {
+    public static function getFilteredServices(PDO $db, int $categoryId, ?string $text, int $limit = 18, int $offset = 0): array  {
         $query = 'SELECT * FROM SERVICE';
     
         $params = [];
@@ -307,29 +307,28 @@ class Service {
         }
     }
 
-
-public static function arrayToServices(PDO $db, array $servicesArray): array {
+    public static function getAllServices(PDO $db): array {
+    $stmt = $db->query('SELECT * FROM SERVICE');
     $services = [];
-    foreach ($servicesArray as $serviceData) {
-        $providerName = User::name($db, (int) $serviceData['provider_id']);
-        $categoryName = Category::name($db, (int) $serviceData['category']);
-        $languageIds = Language::getServiceLanguagesIds($db, (int) $serviceData['id']);
+    while ($row = $stmt->fetch()) {
+        $providerName = User::name($db, (int) $row['provider_id']);
+        $categoryName = Category::name($db, (int)$row['category']);
+        $languageIds = Language::getServiceLanguagesIds($db, (int) $row['id']);
         $languageNames = [];
         foreach ($languageIds as $languageId) {
             $languageNames[] = Language::name($db, $languageId);
         }
-
         $services[] = new Service(
-            (int)$serviceData['id'],
-            (string)$serviceData['description'],
-            (int)$serviceData['category'],
-            (string)($categoryName ?? ''),
-            (float)$serviceData['price'],
-            isset($serviceData['max_delivery_time_days']) ? (int)$serviceData['max_delivery_time_days'] : 0,
-            isset($serviceData['min_delivery_time_days']) ? (int)$serviceData['min_delivery_time_days'] : 0,
-            $serviceData['image_path'] ?? null,
-            (int)$serviceData['provider_id'],
-            (string)($providerName ?? ''),
+            (int) $row['id'],
+            $row['description'],
+            (int) $row['category'],
+            $categoryName,
+            (float) $row['price'],
+            (int) $row['max_delivery_time_days'],
+            (int) $row['min_delivery_time_days'],
+            $row['image_path'],
+            (int) $row['provider_id'],
+            $providerName,
             $languageIds,
             $languageNames
         );

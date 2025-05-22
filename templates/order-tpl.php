@@ -32,30 +32,36 @@ function drawOrder(Order $order): void {
 <?php
 function renderOrderSections(array $pendingOrders, array $openOrders, array $completedOrders): void {
     if (!empty($pendingOrders)) : ?>
-        <h2>My Pending Orders</h2>
-        <section class="grid" id="pending-orders">
-            <?php foreach ($pendingOrders as $order) :
-                drawOrder($order);
-            endforeach; ?>
-        </section>
+        <div class="accordion-item">
+            <button class="accordion-header">My Pending Orders</button>
+            <section class="accordion-content grid" id="pending-orders">
+                <?php foreach ($pendingOrders as $order) :
+                    drawOrder($order);
+                endforeach; ?>
+            </section>
+        </div>
     <?php endif;
 
     if (!empty($openOrders)) : ?>
-        <h2>My Open Orders</h2>
-        <section class="grid" id="open-orders">
-            <?php foreach ($openOrders as $order) :
-                drawOrder($order);
-            endforeach; ?>
-        </section>
+        <div class="accordion-item">
+            <button class="accordion-header">My Open Orders</button>
+            <section class="accordion-content grid" id="open-orders">
+                <?php foreach ($openOrders as $order) :
+                    drawOrder($order);
+                endforeach; ?>
+            </section>
+        </div>
     <?php endif;
 
     if (!empty($completedOrders)) : ?>
-        <h2>My Completed Orders</h2>
-        <section class="grid" id="completed-orders">
-            <?php foreach ($completedOrders as $order) :
-                drawOrder($order);
-            endforeach; ?>
-        </section>
+        <div class="accordion-item">
+            <button class="accordion-header">My Completed Orders</button>
+            <section class="accordion-content grid" id="completed-orders">
+                <?php foreach ($completedOrders as $order) :
+                    drawOrder($order);
+                endforeach; ?>
+            </section>
+        </div>
     <?php endif;
 
     if (

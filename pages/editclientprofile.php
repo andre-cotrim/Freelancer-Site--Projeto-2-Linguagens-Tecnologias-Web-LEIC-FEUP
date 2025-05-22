@@ -6,13 +6,13 @@ require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/editprofile-tpl.php');
 require_once(__DIR__ . '/../api/update-password.php');
 require_once(__DIR__ . '/../api/edit-profile.php');
+require_once(__DIR__ . '/../functions/image-handler.php');
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
 
-$userIsLoggedIn = true;
 $passwordErrors = [];
 $error = "";
 
@@ -37,9 +37,15 @@ try {
         $username = trim($_POST['username']);
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
-        //$profilePic = $freelancer['profile_pic']; 
-
-        $error = updateClientProfile($db,$userId,$name,$username,$bio,$location);
+        if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] === UPLOAD_ERR_OK) {
+            $result = storeUploadedImage($_FILES['profile_picture']);
+            if ($result['success']) {
+                $profilePic = $result['path'];
+            } else {
+                echo "Error storing image: " . $result['error'];
+            }
+        }
+        $error = updateClientProfile($db,$userId,$name,$username,$bio,$location, $profilePic);
 
         if($error === ""){
             header("Location: clientprofile.php");

@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS USER (
     password_hash TEXT NOT NULL,
     type INTEGER CHECK(type >= 0 AND type <= 2),
     motivation TEXT,
-    profile_pic TEXT DEFAULT '../uploads/default_profile_pic.png',
+    profile_pic TEXT DEFAULT '../uploads/default_profile_pic.jpg',
     bio TEXT DEFAULT '',
     location TEXT DEFAULT 'Not specified',
     timezone TEXT DEFAULT  'Not specified',
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS SERVICE (
     price DECIMAL(10, 2) NOT NULL CHECK(price > 0),
     max_delivery_time_days INT CHECK(max_delivery_time_days >= 0),
     min_delivery_time_days INT CHECK(min_delivery_time_days >= 0),
-    image_path TEXT DEFAULT '../uploads/default_service_pic.png',
+    image_path TEXT DEFAULT '../uploads/default_service_pic.jpg',
     provider_id INT NOT NULL REFERENCES USER(id)
 );
 
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS ORDERS (
 );
 
 CREATE TABLE IF NOT EXISTS MESSAGE (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     sender_id INTEGER NOT NULL REFERENCES USER(id),
     receiver_id INTEGER NOT NULL REFERENCES USER(id),
     content TEXT,
@@ -46,12 +46,12 @@ CREATE TABLE IF NOT EXISTS MESSAGE (
 );
 
 CREATE TABLE IF NOT EXISTS CATEGORY (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(100) UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS LANGUAGE (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE
 );
 
@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS SERVICE_LANGUAGE (
 );
 
 CREATE TABLE IF NOT EXISTS FREELANCER_REQUEST (
-    id INT PRIMARY KEY,
+    id INT PRIMARY KEY AUTOINCREMENT,
     user_id INT NOT NULL REFERENCES USER(id),
     request_date DATETIME,
     motivation TEXT

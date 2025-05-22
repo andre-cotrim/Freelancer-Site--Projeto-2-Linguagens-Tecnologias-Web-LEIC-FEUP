@@ -38,11 +38,15 @@ drawHeader('index');
 ?>
 
 <script src="/../javascript/my-orders-freelancers.js" defer></script>
+<link rel="stylesheet" href="../css/my-orders-freelancers.css">
 
-<button id="view-sent">Sent Orders</button>
-<button id="view-received">Received Orders</button>
+<div class="toggle-switch">
+  <button id="view-sent" class="toggle-btn">Sent</button>
+  <button id="view-received" class="toggle-btn active">Received</button>
+</div>
 
 <main id="orders-container">
+
 <?php renderOrderSections(
     $pendingOrders,
     $openOrders,

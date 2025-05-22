@@ -41,15 +41,4 @@ class Category {
     }
 }
 
-  public static function arrayToCategories(array $categoriesArray): array {
-    $categories = [];
-    foreach ($categoriesArray as $catData) {
-        $categories[] = new Category(
-            (int)$catData['id'],
-            (string)$catData['name']
-        );
-    }
-    return $categories;
-}
-
 }

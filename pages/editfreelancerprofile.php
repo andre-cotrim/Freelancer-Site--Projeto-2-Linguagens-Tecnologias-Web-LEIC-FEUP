@@ -5,6 +5,7 @@ require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/editprofile-tpl.php');
 require_once(__DIR__ . '/../api/update-password.php');
+require_once(__DIR__ . '/../functions/image-handler.php');
 require_once(__DIR__ . '/../api/edit-profile.php');
 
 $db = getDatabase();
@@ -17,8 +18,7 @@ if (!isset($_SESSION['user_id']) && User::isFreelancer($db,$userId)) {
     exit();
 }
 
-$userIsLoggedIn = true;
-$userIsFreelancer = true;
+
 $passwordErrors = [];
  $error = "";
 
@@ -39,12 +39,24 @@ try {
         $username = trim($_POST['username']);
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
-        // $profilePic = $freelancer['profile_pic']; 
+        if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] === UPLOAD_ERR_OK) {
+            $result = storeUploadedImage($_FILES['profile_picture']);
+            if ($result['success']) {
+                $profilePic = $result['path'];
+            } else {
+                echo "Error storing image: " . $result['error'];
+            }
+        }
+        updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location, $profilePic);
 
+<<<<<<< HEAD
         $error = updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location);
 
         if($error === ""){
         header("Location: freelancerprofile.php?id=" . $freelancer->id);
+=======
+        header("Location: freelancerprofile.php?id=$userId");
+>>>>>>> 6049c6c1e78c03d338f1951b066cc07a46a7cd96
         exit();
         }
     }
