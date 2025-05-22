@@ -16,7 +16,7 @@ function handleAdminActions(PDO $db): string {
     }
     if (isset($_POST['add_category'])) {
         $category = trim($_POST['category']);
-        $addCategoryMsg = addCategory($db, $category);
+        $addCategoryMsg = Category::addCategory($db, $category);
     }
 
     return $addCategoryMsg;

@@ -49,14 +49,11 @@ try {
         }
         updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location, $profilePic);
 
-<<<<<<< HEAD
         $error = updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location);
 
         if($error === ""){
         header("Location: freelancerprofile.php?id=" . $freelancer->id);
-=======
-        header("Location: freelancerprofile.php?id=$userId");
->>>>>>> 6049c6c1e78c03d338f1951b066cc07a46a7cd96
+
         exit();
         }
     }
