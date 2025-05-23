@@ -1,6 +1,5 @@
 body {
   height: 100vh;
-  font-family: Arial, sans-serif;
 }
 
 .profile-card {
@@ -68,5 +67,4 @@ profile-card a:hover {
   padding: 1rem;
   font-size: 1rem;
   background-color: #fff;
-  box-sizing: border-box;
 }
