@@ -8,8 +8,6 @@ require_once(__DIR__ . '/../api/get-login.php');
 $pdo = getDatabase();
 session_start();
 
-
-
 $message = "";
 $type = "error";
 

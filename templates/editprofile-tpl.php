@@ -49,13 +49,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
       <div class="modal-content">
         <span class="close" onclick="closePasswordModal()">&times;</span>
         <h2>Editar Password</h2>
-        <?php if (!empty($passwordErrors)): ?>
-          <div class="password-errors">
-            <?php foreach ($passwordErrors as $error): ?>
-              <div><?= htmlspecialchars($error) ?></div>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
+          <div class="password-errors"></div>
         <form action="editclientprofile.php" method="POST">
           <label for="new_password">Nova Password:</label>
           <input type="password" id="new_password" name="new_password" minlength="8" required>

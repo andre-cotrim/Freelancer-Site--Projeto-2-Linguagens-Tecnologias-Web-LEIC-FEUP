@@ -22,7 +22,7 @@ try {
     $db = getDatabase();
     $userId = $_SESSION['user_id'];
 
-     $client = User::getUserById($db, $userId);
+    $client = User::getUserById($db, $userId);
 
 
     if (!$client) {
@@ -54,14 +54,5 @@ drawHeader("index");
 drawEditClientProfile($client,$passwordErrors, $error);
 drawFooter();
 ?>
-
 <script src="../javascript/edit-profile.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  <?php if (!empty($passwordErrors)): ?>
-    openPasswordModal();
-  <?php endif; ?>
-});
-defer
-</script>
 <link rel="stylesheet" href="../css/edit-profile.css">
