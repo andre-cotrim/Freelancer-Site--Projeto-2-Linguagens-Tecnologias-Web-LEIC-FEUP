@@ -41,3 +41,5 @@ ver se nos serviços, orders, ... aparecem detalhes que queremos
 retirar todos as unidades px
 meter o desconto, ou seja "x€ below normal price", só se x>0
 Na order meter tipo "negociar" em vez de ser só confirm purchase
+Sempre que se dá draw de uma imagem verificar se o ficheiro existe, senão usar default
+Trocar todos os emojis por carachter entities

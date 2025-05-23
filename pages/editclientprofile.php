@@ -25,7 +25,7 @@ try {
 
 
     if (!$client) {
-        die("Cliente não encontrado.");
+        die("Client not found.");
     }
 
 

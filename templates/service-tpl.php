@@ -190,7 +190,7 @@ function drawEditableService(Service $service): void
 function drawEditableServices(array $services): void
 {
     if (empty($services)) {
-        echo '<div class="no-results"> <h3>We did not find any requests.</h3></div>';
+        echo '<div class="no-results"> <h3>We did not find any services.</h3></div>';
         return;
     }
     echo '<section class="grid">';
