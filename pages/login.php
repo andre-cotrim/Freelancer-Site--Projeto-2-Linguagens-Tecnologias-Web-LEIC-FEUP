@@ -26,6 +26,7 @@ try {
 
         if ($login !== null) {
             $_SESSION['user_id'] = $login->id;
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
             header('Location: ../../index.php');
             exit();
         } else {

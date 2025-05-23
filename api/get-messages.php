@@ -4,7 +4,17 @@ require_once(__DIR__ . '/../classes/messages-class.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 
 session_start();
-if (!isset($_SESSION['user_id'], $_GET['contact_id'])) {
+
+header('Content-Type: application/json');
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    exit;
+}
+
+$input = json_decode(file_get_contents('php://input'), true);
+
+if (!isset($_SESSION['user_id'], $input['contact_id'])) {
     http_response_code(400);
     exit;
 }
@@ -12,9 +22,8 @@ if (!isset($_SESSION['user_id'], $_GET['contact_id'])) {
 $db = getDatabase();
 
 $userId = (int)$_SESSION['user_id'];
-$contactId = (int)$_GET['contact_id'];
+$contactId = (int)$input['contact_id'];
 
 $messages = Message::getConversation($db, $userId, $contactId, 100);
-header('Content-Type: application/json');
+
 echo json_encode($messages);
-?>

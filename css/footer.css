@@ -23,7 +23,7 @@ main {
     min-height: 35px;
     width: 100%;
     box-sizing: border-box; 
-    margin-top: 1rem;
+    margin-top: auto;
     overflow: hidden; 
 }
 

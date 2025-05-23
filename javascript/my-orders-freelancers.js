@@ -501,39 +501,46 @@ function renderOrders(orders, ordersContainer) {
 }
 
 function fetchOrders(type) {
-    fetch(`../api/get-orders.php?type=${encodeURIComponent(type)}`)
-        .then(res => res.json())
-        .then(data => {
-            if (!data.success || !Array.isArray(data.orders)) {
-                throw new Error(data.error || 'Failed to fetch orders.');
-            }
-            renderOrders(data.orders , ordersContainer);
-            if (type === 'sent') {
-                attachCancelButtons();
-                const cancelButtons = document.querySelectorAll('button[data-action="cancelOrder"]');
-                cancelButtons.forEach(button => {
-                  button.addEventListener('click', () => handleCancel(button));
-                });
-            } else {
-              attachAcceptRejectButtons();
-              acceptButtons = document.querySelectorAll('button[data-action="acceptOrder"]');
-              rejectButtons = document.querySelectorAll('button[data-action="rejectOrder"]');
-              acceptButtons.forEach(button => {
-                button.addEventListener('click', () => handleAccept(button));
-              });
-              rejectButtons.forEach(button => {
-                button.addEventListener('click', () => handleReject(button));
-              });
-              attachCompleteButtons();
-              completeButtons = document.querySelectorAll('button[data-action="completeOrder"]');
-              completeButtons.forEach(button => {
-                button.addEventListener('click', (event) => { handleComplete(event); });
-              });
-            }
-        })
-        .catch(err => {
-            ordersContainer.innerHTML = `<p>Error loading orders: ${err.message}</p>`;
-        });
+    fetch('../api/get-orders.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ type })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.success || !Array.isArray(data.orders)) {
+            throw new Error(data.error || 'Failed to fetch orders.');
+        }
+
+        renderOrders(data.orders, ordersContainer);
+
+        if (type === 'sent') {
+            attachCancelButtons();
+            document
+              .querySelectorAll('button[data-action="cancelOrder"]')
+              .forEach(btn => btn.addEventListener('click', () => handleCancel(btn)));
+        } else {
+            attachAcceptRejectButtons();
+
+            document
+              .querySelectorAll('button[data-action="acceptOrder"]')
+              .forEach(btn => btn.addEventListener('click', () => handleAccept(btn)));
+
+            document
+              .querySelectorAll('button[data-action="rejectOrder"]')
+              .forEach(btn => btn.addEventListener('click', () => handleReject(btn)));
+
+            attachCompleteButtons();
+            document
+              .querySelectorAll('button[data-action="completeOrder"]')
+              .forEach(btn => btn.addEventListener('click', e => handleComplete(e)));
+        }
+    })
+    .catch(err => {
+        ordersContainer.innerHTML = `<p>Error loading orders: ${err.message}</p>`;
+    });
 }
 
 attachAcceptRejectButtons();
