@@ -31,11 +31,6 @@
     <link rel="stylesheet" href="../../css/header.css">
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/footer.css">
-    <?php if ($filename === 'messages'): ?>
-      <link rel="stylesheet" href="../../css/messages.css">
-    <?php elseif ($filename === 'service'): ?>
-      <link rel="stylesheet" href="../../css/service.css">
-    <?php endif; ?>
   </head>
   <body>
   <header>

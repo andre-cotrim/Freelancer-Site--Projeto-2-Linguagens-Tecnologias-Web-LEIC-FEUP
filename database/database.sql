@@ -25,15 +25,30 @@ CREATE TABLE IF NOT EXISTS SERVICE (
 );
 
 CREATE TABLE IF NOT EXISTS ORDERS (
-    id INT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     buyer_id INT NOT NULL REFERENCES USER(id),
     service_id INT NOT NULL REFERENCES SERVICE(id),
     service_language INT NOT NULL REFERENCES LANGUAGE(id),
     placed_date DATETIME,
     comment TEXT,
     status INT CHECK(status >= 0 AND status <= 2), -- 0: pending, 1: in progress, 2: completed
-    file_path TEXT
+    file_path TEXT,
+    negotiated_price DECIMAL(10, 2) NOT NULL DEFAULT 0
 );
+
+CREATE TABLE reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER,
+    service_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now')),
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 
 CREATE TABLE IF NOT EXISTS MESSAGE (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -82,4 +97,6 @@ CREATE INDEX IF NOT EXISTS idx_message_sender ON MESSAGE(sender_id);
 CREATE INDEX IF NOT EXISTS idx_message_receiver ON MESSAGE(receiver_id);
 CREATE INDEX IF NOT EXISTS idx_message_date ON MESSAGE(date);
 CREATE INDEX IF NOT EXISTS idx_service_language ON SERVICE_LANGUAGE(service_id);
-
+CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews(user_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_service ON reviews(service_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_order ON reviews(order_id);

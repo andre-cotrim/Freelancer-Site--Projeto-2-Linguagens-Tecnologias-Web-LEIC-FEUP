@@ -1,7 +1,9 @@
 <?php
-declare(strict_types = 1);
 
-class Message {
+declare(strict_types=1);
+
+class Message
+{
     public int $id;
     public int $sender_id;
     public int $receiver_id;
@@ -10,7 +12,8 @@ class Message {
     public ?string $file_name;
     public string $date;
 
-    public function __construct(int $id, int $sender_id, int $receiver_id, string $content, ?string $file_path, ?string $file_name,  string $date) {
+    public function __construct(int $id, int $sender_id, int $receiver_id, string $content, ?string $file_path, ?string $file_name,  string $date)
+    {
         $this->id = $id;
         $this->sender_id = $sender_id;
         $this->receiver_id = $receiver_id;
@@ -20,7 +23,8 @@ class Message {
         $this->date = $date;
     }
 
-    public static function getRecentContacts(PDO $db, int $user_id): array {
+    public static function getRecentContacts(PDO $db, int $user_id): array
+    {
         $stmt = $db->prepare('
             SELECT DISTINCT u.id, u.username
             FROM USER u
@@ -40,7 +44,8 @@ class Message {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public static function getConversation(PDO $db, int $userId, int $contactId, int $limit = 100): array {
+    public static function getConversation(PDO $db, int $userId, int $contactId, int $limit = 100): array
+    {
         $stmt = $db->prepare("
             SELECT * FROM message
             WHERE (sender_id = ? AND receiver_id = ?) 
@@ -50,19 +55,25 @@ class Message {
         ");
         $stmt->execute([$userId, $contactId, $contactId, $userId, $limit]);
         $rawResults = $stmt->fetchAll();
-        $results = array_map(fn($row) =>
-            new Message(        
+        $results = array_map(
+            fn($row) =>
+            new Message(
                 (int)$row['id'],
                 (int)$row['sender_id'],
                 (int)$row['receiver_id'],
                 $row['content'],
                 $row['file_path'],
                 $row['file_name'],
-                $row['date']        
-            ),      
-            $rawResults     
+                $row['date']
+            ),
+            $rawResults
         );
-        return $results; 
+        return $results;
+    }
+
+    public static function sendMessage(PDO $db, int $senderId, int $receiverId, string $content): bool
+    {
+        $stmt = $db->prepare('INSERT INTO message (sender_id, receiver_id, content, file_path, file_name, date) VALUES (?, ?, ?, NULL, NULL, ?)');
+        return $stmt->execute([$senderId, $receiverId, $content, date('Y-m-d H:i:s')]);
     }
 }
-?>

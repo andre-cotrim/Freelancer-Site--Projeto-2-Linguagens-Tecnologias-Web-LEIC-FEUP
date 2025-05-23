@@ -115,7 +115,7 @@ class Service {
         $query = 'SELECT DISTINCT s.* FROM SERVICE s
               LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
               LEFT JOIN USER u ON s.provider_id = u.id
-              /*LEFT JOIN REVIEW r ON s.id = r.service_id Add later*/
+              LEFT JOIN REVIEWS r ON s.id = r.service_id
               WHERE 1=1';
 
         $params = [];
@@ -149,12 +149,11 @@ class Service {
             $orderClause = " ORDER BY s.price $orderDir";
         } elseif ($orderBy === 'rating') {
             $orderClause = " ORDER BY u.rating $orderDir";
-        } /*elseif ($orderBy === 'relevancy') {
-            // Order by number of reviews
+        } elseif ($orderBy === 'relevancy') {
             $query = str_replace('SELECT DISTINCT s.*', 'SELECT s.*, COUNT(r.id) AS review_count', $query);
             $query .= ' GROUP BY s.id';
             $orderClause = " ORDER BY review_count $orderDir";
-        } Add later */
+        } 
 
         $query .= $orderClause;
 
@@ -304,35 +303,63 @@ class Service {
         }
     }
 
-
-public static function arrayToServices(PDO $db, array $servicesArray): array {
-    $services = [];
-    foreach ($servicesArray as $serviceData) {
-        $providerName = User::name($db, (int) $serviceData['provider_id']);
-        $categoryName = Category::name($db, (int) $serviceData['category']);
-        $languageIds = Language::getServiceLanguagesIds($db, (int) $serviceData['id']);
-        $languageNames = [];
-        foreach ($languageIds as $languageId) {
-            $languageNames[] = Language::name($db, $languageId);
+    public static function getAllServices(PDO $db): array {
+        $stmt = $db->query('SELECT * FROM SERVICE');
+        $services = [];
+        while ($row = $stmt->fetch()) {
+            $providerName = User::name($db, (int) $row['provider_id']);
+            $categoryName = Category::name($db, (int)$row['category']);
+            $languageIds = Language::getServiceLanguagesIds($db, (int) $row['id']);
+            $languageNames = [];
+            foreach ($languageIds as $languageId) {
+                $languageNames[] = Language::name($db, $languageId);
+            }
+            $services[] = new Service(
+                (int) $row['id'],
+                $row['description'],
+                (int) $row['category'],
+                $categoryName,
+                (float) $row['price'],
+                (int) $row['max_delivery_time_days'],
+                (int) $row['min_delivery_time_days'],
+                $row['image_path'],
+                (int) $row['provider_id'],
+                $providerName,
+                $languageIds,
+                $languageNames
+            );
         }
-
-        $services[] = new Service(
-            (int)$serviceData['id'],
-            (string)$serviceData['description'],
-            (int)$serviceData['category'],
-            (string)($categoryName ?? ''),
-            (float)$serviceData['price'],
-            isset($serviceData['max_delivery_time_days']) ? (int)$serviceData['max_delivery_time_days'] : 0,
-            isset($serviceData['min_delivery_time_days']) ? (int)$serviceData['min_delivery_time_days'] : 0,
-            $serviceData['image_path'] ?? null,
-            (int)$serviceData['provider_id'],
-            (string)($providerName ?? ''),
-            $languageIds,
-            $languageNames
-        );
+        return $services;
     }
-    return $services;
-}
+
+    public static function arrayToServices(PDO $db, array $servicesArray): array {
+        $services = [];
+        foreach ($servicesArray as $serviceData) {
+            $providerName = User::name($db, (int) $serviceData['provider_id']);
+            $categoryName = Category::name($db, (int) $serviceData['category']);
+            $languageIds = Language::getServiceLanguagesIds($db, (int) $serviceData['id']);
+            $languageNames = [];
+            foreach ($languageIds as $languageId) {
+                $languageNames[] = Language::name($db, $languageId);
+            }
+        
+            $services[] = new Service(
+                (int)$serviceData['id'],
+                (string)$serviceData['description'],
+                (int)$serviceData['category'],
+                (string)($categoryName ?? ''),
+                (float)$serviceData['price'],
+                isset($serviceData['max_delivery_time_days']) ? (int)$serviceData['max_delivery_time_days'] : 0,
+                isset($serviceData['min_delivery_time_days']) ? (int)$serviceData['min_delivery_time_days'] : 0,
+                $serviceData['image_path'] ?? null,
+                (int)$serviceData['provider_id'],
+                (string)($providerName ?? ''),
+                $languageIds,
+                $languageNames
+            );
+        }
+        return $services;
+    }
 
     public static function countFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text): int {
         $query = 'SELECT COUNT(DISTINCT s.id) FROM SERVICE s

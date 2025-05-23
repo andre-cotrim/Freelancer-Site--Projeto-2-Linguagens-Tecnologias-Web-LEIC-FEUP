@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (!searchInput || !servicesSection || !filterForm) return;
 
-  // 🔁 Attach listeners directly to order radio buttons
   const orderInputs = document.querySelectorAll('input[name="orderBy"], input[name="orderDir"]');
   orderInputs.forEach(input => {
     input.addEventListener('change', fetchAndRenderServices);
@@ -73,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const figure = document.createElement('figure');
 
         const img = document.createElement('img');
-        const isValidImage = service.imagePath && service.imagePath.trim().toLowerCase().endsWith('.jpg');
+        const isValidImage = service.imagePath;
         img.src = isValidImage
           ? service.imagePath
           : '../uploads/default_service_pic.jpg';

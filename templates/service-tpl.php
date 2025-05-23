@@ -1,9 +1,11 @@
 <?php
     declare(strict_types = 1);
 
+    require_once(__DIR__ . '/../database/db-connection.php');
     require_once(__DIR__ . '/../classes/user-class.php');
     require_once(__DIR__ . '/../classes/service-class.php');
     require_once(__DIR__ . '/../classes/language-class.php');
+    require_once(__DIR__ . '/../classes/review-class.php');
 ?>
 
 <?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void { ?>
@@ -52,52 +54,81 @@
 <?php } ?>
 
 
-<?php function drawService(Service $service, User $provider): void { 
-        // Resolve image path
+<?php function drawService(Service $service, User $provider, array $reviews, float $avgRating): void {
+    $numberOfReviews = count(Review::getAllForService(getDatabase(), $service->id));
     $defaultImage = '../uploads/default_profile_pic.jpg';
     $imagePath = $defaultImage;
 
     if (!empty($provider->profilePic)) {
-        // Convert URL path to actual server path
         $serverPath = __DIR__ . '/' . ltrim($provider->profilePic, '/');
-
         if (file_exists($serverPath)) {
             $imagePath = htmlspecialchars($provider->profilePic);
         }
     }
-    ?>
-  <link rel="stylesheet" href="../css/service.css">
-  <main class="service-page">
-      <section class="provider-info">
-          <h3><?= htmlspecialchars($provider->name) ?></h3>
-          <div class="provider-profile">
-              <figure class="profile-pic-container">
-                  <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->id))) ?>" class="profile-link">
-                    <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
-                  </a>
-              </figure>
-              <div class="profile-details">
-                  <p><strong>Username:</strong> <?= htmlspecialchars($provider->username) ?></p>
-                  <p><strong>Location:</strong> <?= htmlspecialchars($provider->location) ?></p>
-                  <p><strong>Bio:</strong> <?= nl2br(htmlspecialchars($provider->bio)) ?></p>
-                  <p><strong>Rating:</strong> <?= htmlspecialchars(strval($provider->rating)) ?> / 5</p>
-              </div>
-          </div>
-          <div class="provider-actions">
-              <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="contact-btn">Contact Me</a>
-          </div>
-      </section>
-      <section class="service-details">
-          <h2><?= htmlspecialchars($service->description) ?></h2>
-          <div class="service-content">
-              <div class="service-info">
-                  <p><strong>Price:</strong> $<?= number_format($service->price, 2) ?></p>
-                  <p><strong>Delivery Time:</strong> <?= htmlspecialchars(strval($service->minDeliveryTimeDays)) ?> - <?= htmlspecialchars(strval($service->maxDeliveryTimeDays)) ?> days</p>
-                  <p><strong>Category:</strong> <?= htmlspecialchars(strval($service->categoryName)) ?></p>
-              </div>
-          </div>
-      </section>
-  </main>
+?>
+<link rel="stylesheet" href="../../css/service.css">
+<main class="service-page">
+    <div class="top-container">
+        <section class="provider-info">
+            <h3><?= htmlspecialchars($provider->name) ?></h3>
+            <div class="provider-profile">
+                <figure class="profile-pic-container">
+                    <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId))) ?>" class="profile-link">
+                        <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
+                    </a>
+                </figure>
+                <div class="profile-details">
+                    <p><strong>Username:</strong> <?= htmlspecialchars($provider->username) ?></p>
+                    <p><strong>Location:</strong> <?= htmlspecialchars($provider->location) ?></p>
+                    <p><strong>Bio:</strong> <?= nl2br(htmlspecialchars($provider->bio)) ?></p>
+                    <p><strong>Average Rating:</strong> <?= number_format($avgRating, 2) ?> / 5</p>
+                </div>
+            </div>
+            <div class="provider-actions">
+                <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="contact-btn">Contact Me</a>
+                <form action="transaction.php" method="POST" style="display:inline;">
+                    <input type="hidden" name="service_id" value="<?= htmlspecialchars(strval($service->id)) ?>">
+                    <button type="submit" class="buy-btn">Buy Now</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="service-details">
+            <h2><?= htmlspecialchars($service->description) ?></h2>
+            <div class="service-content">
+                <div class="service-info">
+                    <p><strong>Price:</strong> $<?= number_format($service->price, 2) ?></p>
+                    <p><strong>Delivery Time:</strong> <?= htmlspecialchars(strval($service->minDeliveryTimeDays)) ?> - <?= htmlspecialchars(strval($service->maxDeliveryTimeDays)) ?> days</p>
+                    <p><strong>Category:</strong> <?= htmlspecialchars($service->categoryName) ?></p>
+                    <p><strong>Languages:</strong> <?= htmlspecialchars(implode(', ', $service->languageNames)) ?></p>
+                    <?php if ($service->imagePath): ?>
+                        <p><strong>Preview:</strong><br>
+                            <img src="<?= htmlspecialchars($service->imagePath) ?>" alt="Service image" class="service-image" />
+                        </p>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="reviews-section">
+        <h3>Reviews (<?= $numberOfReviews ?>)</h3>
+        <div class="reviews-container">
+            <?php
+            $toShow = array_slice($reviews, 0, 3); // show max 3 reviews
+            if (count($toShow) === 0): ?>
+                <p>No reviews yet.</p>
+            <?php else:
+                foreach ($toShow as $review): ?>
+                <article class="review-card">
+                    <p><strong>Rating:</strong> <?= htmlspecialchars(strval($review->rating)) ?> / 5</p>
+                    <p><?= nl2br(htmlspecialchars($review->comment)) ?></p>
+                    <small><?= htmlspecialchars($review->created_at) ?></small>
+                </article>
+            <?php endforeach; endif; ?>
+        </div>
+    </section>
+</main>
 <?php } ?>
     
 

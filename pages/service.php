@@ -8,6 +8,7 @@
   require_once(__DIR__ . '/../database/db-connection.php');
   require_once(__DIR__ . '/../classes/user-class.php');
   require_once(__DIR__ . '/../classes/service-class.php');
+  require_once(__DIR__ . '/../classes/review-class.php');
   require_once(__DIR__ . '/../templates/common-tpl.php');
   require_once(__DIR__ . '/../templates/service-tpl.php');
 
@@ -18,8 +19,10 @@
 
   $service = Service::getService($db, $serviceId);
   $provider = User::getUserById($db, $service->providerId);
-
+  $reviews = Review::getAllForService($db, $service->id);
+  $avgRating = Review::getAverageRating($db, $service->id);
+  
   drawHeader($filename);
-  drawService($service, $provider);
+  drawService($service, $provider, $reviews, $avgRating);
   drawFooter();
 ?>

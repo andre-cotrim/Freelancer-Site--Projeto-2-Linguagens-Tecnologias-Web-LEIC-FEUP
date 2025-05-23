@@ -18,10 +18,11 @@ class Order {
     public ?string $comment;
     public int $status;
     public ?string $filePath;
+    public float $negotiatedPrice;
 
     public function __construct(
         int $id, int $buyerId, ?string $buyerName, int $serviceId, ?string $serviceDescription, ?string $imagePath,
-        int $serviceLanguage, ?string $languageName, ?string $placedDate, ?string $comment, int $status, ?string $filePath = null
+        int $serviceLanguage, ?string $languageName, ?string $placedDate, ?string $comment, int $status, ?string $filePath = null, float $negotiatedPrice
     ) {
         $this->id = $id;
         $this->buyerId = $buyerId;
@@ -35,6 +36,7 @@ class Order {
         $this->comment = $comment;
         $this->status = $status;
         $this->filePath = $filePath;
+        $this->negotiatedPrice = $negotiatedPrice;
     }
 
     public static function getOrders(PDO $db): array {
@@ -45,6 +47,7 @@ class Order {
             $buyerName = User::name($db, (int)$row['buyer_id']);
             $service = Service::getService($db, (int)$row['service_id']);
             $languageName = Language::name($db, (int)$row['service_language']);
+            $price = $service->price;
 
             $orders[] = new Order(
                 (int)$row['id'],
@@ -58,7 +61,8 @@ class Order {
                 $row['placed_date'],
                 $row['comment'],
                 (int)$row['status'],
-                $row['file_path'] ?? null
+                $row['file_path'] ?? null,
+                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price']
             );
         }
 
@@ -74,6 +78,7 @@ class Order {
             $buyerName = User::name($db, (int)$row['buyer_id']);
             $service = Service::getService($db, (int)$row['service_id']);
             $languageName = Language::name($db, (int)$row['service_language']);
+            $price = $service->price;
 
             return new Order(
                 (int)$row['id'],
@@ -87,7 +92,8 @@ class Order {
                 $row['placed_date'],
                 $row['comment'],
                 (int)$row['status'],
-                $row['file_path'] ?? null
+                $row['file_path'] ?? null,
+                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price']
             );
         }
 
@@ -143,22 +149,28 @@ class Order {
     }
 
     public function createOrder(PDO $db): bool {
-        $stmt = $db->prepare('
-            INSERT INTO ORDERS (id, buyer_id, service_id, service_language, placed_date, comment, status, file_path)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ');
+    $stmt = $db->prepare('
+        INSERT INTO ORDERS (buyer_id, service_id, service_language, placed_date, comment, status, file_path, negotiated_price)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ');
 
-        return $stmt->execute([
-            $this->id,
-            $this->buyerId,
-            $this->serviceId,
-            $this->serviceLanguage,
-            $this->placedDate,
-            $this->comment,
-            $this->status,
-            $this->filePath
-        ]);
+    $success = $stmt->execute([
+        $this->buyerId,
+        $this->serviceId,
+        $this->serviceLanguage,
+        $this->placedDate,
+        $this->comment,
+        $this->status,
+        $this->filePath,
+        $this->negotiatedPrice
+    ]);
+
+    if ($success) {
+        $this->id = (int)$db->lastInsertId();  // update the object with the generated ID
     }
+
+    return $success;
+}
 
     public function updateOrder(PDO $db): bool {
         $stmt = $db->prepare('

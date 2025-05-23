@@ -22,7 +22,7 @@ $languageIds = isset($_GET['language']) ? array_map('intval', $_GET['language'])
 $searchText = $_GET['search'] ?? null;
 
 $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
-$limit = 15;
+$limit = 16;
 $offset = ($page - 1) * $limit;
 
 $totalServices = Service::countFilteredServices($db, $categoryIds, $languageIds, $searchText);
