@@ -260,9 +260,9 @@ async function handleComplete(event) {
         completedAccordion.appendChild(completedSection);
 
         document.querySelector('main').appendChild(completedAccordion);
-        completedSection.appendChild(article);
         oneAccordion(completedHeader);
       }
+      completedSection.appendChild(article);
 
       // Check if open section is now empty
       if (openSection && openSection.children.length === 0) {
