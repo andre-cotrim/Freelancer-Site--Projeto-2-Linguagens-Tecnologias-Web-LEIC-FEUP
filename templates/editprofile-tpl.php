@@ -3,11 +3,13 @@
 declare(strict_types=1);
 
 // TEM VULNERABILIDADES XSS
-function drawEditClientProfile(User $client): void
+function drawEditClientProfile(User $client, string $error): void
 { ?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
-      <div class="message"></div>
+      <?php if (!empty($error)): ?>
+      <div class="message"><?= htmlspecialchars($error) ?></div>
+    <?php endif; ?>
 
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
@@ -62,11 +64,13 @@ function drawEditClientProfile(User $client): void
   <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 
-function drawEditFreelancerProfile(User $freelancer): void
+function drawEditFreelancerProfile(User $freelancer, $error): void
 { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
-      <div class="message"></div>
+      <?php if (!empty($error)): ?>
+      <div class="message"><?= htmlspecialchars($error) ?></div>
+    <?php endif; ?>
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
         src="<?= $freelancer->profilePic ? htmlspecialchars($freelancer->profilePic) : "../uploads/default_profile_pic.jpg" ?>"

@@ -9,6 +9,7 @@ require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../api/admin-actions.php');
 
 $db = getDatabase();
+$error ="";
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');

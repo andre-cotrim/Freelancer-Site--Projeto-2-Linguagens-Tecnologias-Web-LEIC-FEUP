@@ -7,17 +7,14 @@ require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/editprofile-tpl.php');
 require_once(__DIR__ . '/../api/update-password.php');
+require_once(__DIR__ . '/../api/edit-profile.php');
 
+$error="";
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
     exit();
 }
-
-
-$passwordErrors = [];
-$error = "";
-
     $db = getDatabase();
     $userId = $_SESSION['user_id'];
 
@@ -27,7 +24,6 @@ $error = "";
         die("Cliente não encontrado.");
     }
 
-/* 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {
         $name = trim($_POST['name']);
         $username = trim($_POST['username']);
@@ -39,10 +35,10 @@ $error = "";
             header("Location: clientprofile.php");
             exit();
         }
-    } */
+    } 
 
 drawHeader("index");
-drawEditClientProfile($client, $passwordErrors, $error);
+drawEditClientProfile($client, $error);
 drawFooter();
 ?>
 <script src="../javascript/edit-profile.js" defer></script>
