@@ -35,6 +35,7 @@ $languages = Language::getAllLanguages($db);
 
 drawHeader("index");
 drawAdminPanel($currentUser, $users, $services, $categories, $languages, $addCategoryMsg, $addLanguageMsg);
+drawFooter();
 ?>
 <script src="/javascript/dynamic-admin-panel.js"></script>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

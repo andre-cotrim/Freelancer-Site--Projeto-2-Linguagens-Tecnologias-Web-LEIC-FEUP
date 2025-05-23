@@ -605,7 +605,6 @@ profile-card a:hover {
   padding: 2rem;
   display: none;
   background-color: #fff;
-  overflow: hidden;
   border-radius: 1rem;
   margin-bottom: 1rem;
   animation: fadeIn 0.3s ease-in-out;
