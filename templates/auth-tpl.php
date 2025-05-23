@@ -14,11 +14,7 @@
       <label for="password">Password</label>
       <input type="password" id="password" name="password" required>
       <button type="submit" class="submit-auth">Login</button>
-      <?php if (!empty($message)): ?>
-      <div class="message <?= $type ?>">
-        <?= $message ?>
-      </div>
-      <?php endif; ?>
+      <div class="message <?= $type ?>"><?= $message ?></div>
       <a href="../pages/register.php" class="link">Dont have account yet</a>
     </fieldset>
   </form>
