@@ -1,25 +1,28 @@
 <?php
-  declare(strict_types = 1);
 
-  session_start();
+declare(strict_types=1);
 
-  $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+session_start();
 
-  require_once(__DIR__ . '/../database/db-connection.php');
-  require_once(__DIR__ . '/../classes/user-class.php');
-  require_once(__DIR__ . '/../classes/service-class.php');
-  require_once(__DIR__ . '/../templates/common-tpl.php');
-  require_once(__DIR__ . '/../templates/service-tpl.php');
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/user-class.php');
+require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../classes/review-class.php');
+require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../templates/service-tpl.php');
 
 
-  $db = getDatabase();
+$db = getDatabase();
 
-  $serviceId = (int)$_GET['id'];
+$serviceId = (int)$_GET['id'];
 
-  $service = Service::getService($db, $serviceId);
-  $provider = User::getUserById($db, $service->providerId);
+$service = Service::getService($db, $serviceId);
+$provider = User::getUserById($db, $service->providerId);
+$reviews = Review::getAllForService($db, $service->id);
+$avgRating = Review::getAverageRating($db, $service->id);
 
-  drawHeader($filename);
-  drawService($service, $provider);
-  drawFooter();
-?>
+drawHeader($filename);
+drawService($service, $provider, $reviews, $avgRating);
+drawFooter();

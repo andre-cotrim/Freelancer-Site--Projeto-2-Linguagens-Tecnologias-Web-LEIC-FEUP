@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -38,4 +39,3 @@ try {
 } catch (PDOException $e) {
   echo json_encode(['success' => false, 'error' => "There was an error, please try again."]);
 }
-?>

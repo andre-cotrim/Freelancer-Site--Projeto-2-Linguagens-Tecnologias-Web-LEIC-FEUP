@@ -1,10 +1,11 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
+  header("Location: login.php");
+  exit();
 }
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/common-tpl.php');
@@ -13,16 +14,16 @@ require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/freelancer-request-class.php');
 
 $db = getDatabase();
-  try {
-      if (!User::isAdmin($db, $_SESSION['user_id'])) {
-          header("Location: client.php");
-          exit();
-      }
-      $requests = FreelancerRequest::getFreelancerRequests($db);
-  } catch (PDOException $e) {
-      echo "There was an error, please try again.";
-      exit;
+try {
+  if (!User::isAdmin($db, $_SESSION['user_id'])) {
+    header("Location: client.php");
+    exit();
   }
+  $requests = FreelancerRequest::getFreelancerRequests($db);
+} catch (PDOException $e) {
+  echo "There was an error, please try again.";
+  exit;
+}
 drawHeader("index");
 ?>
 <script src="../javascript/freelancer-requests.js" defer></script>

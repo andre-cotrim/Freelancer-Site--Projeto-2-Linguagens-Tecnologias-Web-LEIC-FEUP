@@ -1,12 +1,14 @@
 <?php
-    declare(strict_types = 1);
-    require_once(__DIR__ . '/../database/db-connection.php');
-    require_once(__DIR__ . '/../classes/user-class.php')
+
+declare(strict_types=1);
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/user-class.php')
 ?>
 
 <!--timezone? -->
 <?php
-function drawClientProfile(User $client, ?User $currentUser = null): void { ?>
+function drawClientProfile(User $client, ?User $currentUser = null): void
+{ ?>
   <div class="profile-card">
     <a href="editclientprofile.php" title="Editar perfil">✏️</a>
 
@@ -20,7 +22,7 @@ function drawClientProfile(User $client, ?User $currentUser = null): void { ?>
     </div>
 
     <div id="profile" class="tab-content active">
-      <h2 class="profile-name"><?=$client->name ?></h2>
+      <h2 class="profile-name"><?= $client->name ?></h2>
       <h3 class="profile-username">@<?= $client->username ?></h3>
       <h4>Bio:</h4>
       <p class="bio"><?= $client->bio ?></p>
@@ -54,7 +56,8 @@ function drawClientProfile(User $client, ?User $currentUser = null): void { ?>
 
 <!-- skills  -->
 <?php
-function drawFreelancerProfile(User $freelancer, array $services = [], ?User $currentUser = null): void { ?>
+function drawFreelancerProfile(User $freelancer, array $services = [], ?User $currentUser = null): void
+{ ?>
   <div class="profile-card">
     <?php if ($currentUser && $currentUser->id === $freelancer->id): ?>
       <a href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
@@ -113,23 +116,23 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
       </p>
     </div>
 
-  <!-- confirmar -->  
+    <!-- confirmar -->
     <div id="services" class="tab-content">
       <?php if (empty($services)): ?>
         <p>No Services</p>
       <?php else: ?>
-    <ul class="services-grid">
-      <?php foreach ($services as $service): ?>
-        <li class="service-card-profile">
-          <a href="/pages/service.php?id=<?= $service->id ?>">
-            <?= $service->description ?>
-          </a>
-          <p class="price"><?= $service->price ?>€</p>
-        </li>
-      <?php endforeach; ?>
-    </ul>
-  <?php endif; ?>
-</div>
+        <ul class="services-grid">
+          <?php foreach ($services as $service): ?>
+            <li class="service-card-profile">
+              <a href="/pages/service.php?id=<?= $service->id ?>">
+                <?= $service->description ?>
+              </a>
+              <p class="price"><?= $service->price ?>€</p>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
+    </div>
   </div>
 <?php }
 ?>

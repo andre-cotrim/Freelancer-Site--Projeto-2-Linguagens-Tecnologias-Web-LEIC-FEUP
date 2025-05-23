@@ -51,7 +51,7 @@ const listItems = selectedLanguagesList.querySelectorAll('li');
 listItems.forEach(li => {
     const id = li.dataset.id;
     li.style.cursor = 'pointer';
-    li.addEventListener('click', function() {
+    li.addEventListener('click', function () {
         selectedLanguages = selectedLanguages.filter(langId => langId != id);
         li.remove();
         updateHiddenField();

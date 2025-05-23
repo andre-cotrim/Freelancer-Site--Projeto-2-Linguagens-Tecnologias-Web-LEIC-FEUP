@@ -1,6 +1,8 @@
 <?php
-declare(strict_types = 1);
-function UpdatePassword(PDO $db, int $userId, string $newPassword, string $confirmPassword): array {
+
+declare(strict_types=1);
+function UpdatePassword(PDO $db, int $userId, string $newPassword, string $confirmPassword): array
+{
     $passwordErrors = [];
 
     if (strlen($newPassword) < 8) {

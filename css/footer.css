@@ -1,10 +1,11 @@
 /* Page Wrapper */
-html, body {
+html,
+body {
     height: 100%;
     margin: 0;
     display: flex;
     flex-direction: column;
-    overflow-x: hidden;  
+    overflow-x: hidden;
 }
 
 main {
@@ -31,7 +32,7 @@ main {
 .site-footer .footer-center,
 .site-footer .footer-right {
     flex: 1;
-    min-width: 0; 
+    min-width: 0;
 }
 
 .site-footer .footer-logo {

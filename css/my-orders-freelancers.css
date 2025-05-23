@@ -4,8 +4,10 @@ article.order {
   flex-direction: column;
   align-items: center;
   padding: 1em;
-  border: 0.0625rem solid #ccc; /* 1px */
-  border-radius: 0.5rem;         /* 8px */
+  border: 0.0625rem solid #ccc;
+  /* 1px */
+  border-radius: 0.5rem;
+  /* 8px */
   margin-bottom: 1.5em;
   background-color: #f9f9f9;
 }
@@ -19,7 +21,8 @@ article.order figure {
 article.order img {
   max-width: 100%;
   height: auto;
-  border-radius: 0.25rem; /* 4px */
+  border-radius: 0.25rem;
+  /* 4px */
 }
 
 article.order figcaption {
@@ -41,7 +44,8 @@ article.order figcaption {
   font-size: 1em;
   cursor: pointer;
   border: none;
-  border-radius: 0.25rem; /* 4px */
+  border-radius: 0.25rem;
+  /* 4px */
   color: white;
   transition: background-color 0.2s;
 }
@@ -99,7 +103,7 @@ article.order figcaption {
 .toggle-switch .toggle-btn.active {
   background: #fff;
   color: #444;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .toggle-switch {

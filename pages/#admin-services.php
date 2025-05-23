@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../templates/admin-pages.php');
@@ -11,7 +12,7 @@ session_start();
 $db = getDatabase();
 
 // Só permite acesso a admins
-if (!isset($_SESSION['user_id']) && User::isAdmin()) {
+if (!isset($_SESSION['user_id']) && User::isAdmin($db, $_SESSION['user_id'])) {
     header('Location: login.php');
     exit();
 }
@@ -26,13 +27,13 @@ $addCategoryMsg = "";
 // Remover serviço
 if (isset($_POST['delete_service'])) {
     $serviceId = (int)$_POST['service_id'];
-    Service::deleteService($db,$serviceId);
+    Service::deleteService($db, $serviceId);
 }
 
 // Adicionar categoria
 if (isset($_POST['add_category'])) {
     $category = trim($_POST['category']);
-    $addCategoryMsg = addCategory($db, $category);
+    $addCategoryMsg = Category::addCategory($db, $category);
 }
 
 // Pesquisa
@@ -59,12 +60,10 @@ if ($search !== '') {
     );
 }
 $servicesArray = $stmt->fetchAll(PDO::FETCH_ASSOC);
-$services = Service::arrayToServices($db,$servicesArray);
+$services = Service::arrayToServices($db, $servicesArray);
 // Todas as categorias para mostrar/adicionar
 $categoriesArray = $db->query("SELECT * FROM CATEGORY ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
-$categories = Category::arrayToCategories($categoriesArray);
+$categories = Category::arrayToCategories($categoriesArray); // isto nao existe?!?!
 drawHeader("index");
-drawAdminServicesTable($services,$search);
-drawAdminCategoriesTable($categories,$addCategoryMsg);
-
-?>
+drawAdminServicesTable($services, $search);
+drawAdminCategoriesTable($categories, $addCategoryMsg);

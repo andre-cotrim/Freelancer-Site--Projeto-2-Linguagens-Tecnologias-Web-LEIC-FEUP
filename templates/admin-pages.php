@@ -1,7 +1,9 @@
-<?php 
-declare(strict_types = 1); 
+<?php
 
-function drawAdminUsersTable(array $users, User $currentUser) { ?>
+declare(strict_types=1);
+
+function drawAdminUsersTable(array $users, User $currentUser)
+{ ?>
     <table>
         <tr>
             <th>ID</th>
@@ -12,51 +14,57 @@ function drawAdminUsersTable(array $users, User $currentUser) { ?>
             <th>Admin Action</th>
         </tr>
         <?php foreach ($users as $user): ?>
-        <tr>
-            <td>
-                <?php if ($user->type == 1):?>
-                   <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
-                <?= $user->id ?>
-                <?php else: ?>
-                    <?= $user->id ?>
-                <?php endif; ?>
-            <td><?= $user->name ?></td>
-            <td><?= $user->username ?></td>
-            <td><?= $user->email ?></td>
-            <td>
-                <?php
+            <tr>
+                <td>
+                    <?php if ($user->type == 1): ?>
+                        <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
+                            <?= $user->id ?>
+                        <?php else: ?>
+                            <?= $user->id ?>
+                        <?php endif; ?>
+                <td><?= $user->name ?></td>
+                <td><?= $user->username ?></td>
+                <td><?= $user->email ?></td>
+                <td>
+                    <?php
                     switch ($user->type) {
-                        case 2: echo 'Admin'; break;
-                        case 1: echo 'Freelancer'; break;
-                        default: echo 'User';
+                        case 2:
+                            echo 'Admin';
+                            break;
+                        case 1:
+                            echo 'Freelancer';
+                            break;
+                        default:
+                            echo 'User';
                     }
-                ?>
-            </td>
-            <td>
-                <?php if ($user->type != 2): ?>
-                    <form class="inline" method="post" onsubmit="return confirm('Tornar este utilizador admin?');">
-                        <input type="hidden" name="user_id" value="<?= $user->id?>">
-                        <button type="submit" name="make_admin">Make Admin</button>
-                    </form>
-                <?php else: ?>
-                    <span> Is Admin</span>
-                <?php endif; ?>
-                <?php if ($user->id != $currentUser->id): ?>
-                    <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este utilizador?');">
-                        <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                        <button type="submit" name="delete_user" class="delete-btn">Delete</button>
-                    </form>
-                <?php else: ?>
-                    <span>(You)</span>
-                <?php endif; ?>
-            </td>
-        </tr>
+                    ?>
+                </td>
+                <td>
+                    <?php if ($user->type != 2): ?>
+                        <form class="inline" method="post" onsubmit="return confirm('Tornar este utilizador admin?');">
+                            <input type="hidden" name="user_id" value="<?= $user->id ?>">
+                            <button type="submit" name="make_admin">Make Admin</button>
+                        </form>
+                    <?php else: ?>
+                        <span> Is Admin</span>
+                    <?php endif; ?>
+                    <?php if ($user->id != $currentUser->id): ?>
+                        <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este utilizador?');">
+                            <input type="hidden" name="user_id" value="<?= $user->id ?>">
+                            <button type="submit" name="delete_user" class="delete-btn">Delete</button>
+                        </form>
+                    <?php else: ?>
+                        <span>(You)</span>
+                    <?php endif; ?>
+                </td>
+            </tr>
         <?php endforeach; ?>
     </table>
 <?php } ?>
 
 <?php
-function drawAdminServicesTable(array $services) { ?>
+function drawAdminServicesTable(array $services)
+{ ?>
 
     <table>
         <tr>
@@ -68,34 +76,35 @@ function drawAdminServicesTable(array $services) { ?>
             <th>Action</th>
         </tr>
         <?php foreach ($services as $service): ?>
-        <tr>
-            <td><?= $service->id?></td>
-            <td>
-                <a href="/pages/service.php?id=<?= $service->id ?>">
-                    <?= $service->description ?>
-                </a>
-            </td>
-            <td><?= $service->categoryName ?? 'Sem categoria' ?></td>
-            <td><?= $service->price ?> €</td>
-            <td>
-                <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
-                    <?= $service->providerName ?>
-                </a>
-            </td>
-            <td>
-                <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este serviço?');">
-                    <input type="hidden" name="service_id" value="<?= $service->id?>">
-                    <button type="submit" name="delete_service" class="delete-btn">Delete</button>
-                </form>
-            </td>
-        </tr>
+            <tr>
+                <td><?= $service->id ?></td>
+                <td>
+                    <a href="/pages/service.php?id=<?= $service->id ?>">
+                        <?= $service->description ?>
+                    </a>
+                </td>
+                <td><?= $service->categoryName ?? 'Sem categoria' ?></td>
+                <td><?= $service->price ?> €</td>
+                <td>
+                    <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
+                        <?= $service->providerName ?>
+                    </a>
+                </td>
+                <td>
+                    <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este serviço?');">
+                        <input type="hidden" name="service_id" value="<?= $service->id ?>">
+                        <button type="submit" name="delete_service" class="delete-btn">Delete</button>
+                    </form>
+                </td>
+            </tr>
         <?php endforeach; ?>
     </table>
 <?php }
 ?>
 
 <?php
-function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = '') { ?>
+function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = '')
+{ ?>
     <h2>Add category</h2>
     <?php if ($addCategoryMsg): ?>
         <div><?= $addCategoryMsg ?></div>
@@ -120,7 +129,8 @@ function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = ''
 <?php }
 ?>
 <?php
-function drawAdminLanguagesTable(array $languages, string $addLanguageMsg = '') { ?>
+function drawAdminLanguagesTable(array $languages, string $addLanguageMsg = '')
+{ ?>
     <h2>Add Language</h2>
     <?php if ($addLanguageMsg): ?>
         <div><?= $addLanguageMsg ?></div>
@@ -146,29 +156,30 @@ function drawAdminLanguagesTable(array $languages, string $addLanguageMsg = '') 
 ?>
 
 <?php
-function drawAdminPanel(User $currentUser, array $users, array $services, array $categories, array $languages, string $addCategoryMsg = '', string $addLanguageMsg = '') { ?>
+function drawAdminPanel(User $currentUser, array $users, array $services, array $categories, array $languages, string $addCategoryMsg = '', string $addLanguageMsg = '')
+{ ?>
 
-<h1>Admin Panel</h1>
+    <h1>Admin Panel</h1>
 
-<button class="accordion">Users</button>
-<div class="panel">
-    <?php drawAdminUsersTable($users, $currentUser); ?>
-</div>
+    <button class="accordion">Users</button>
+    <div class="panel">
+        <?php drawAdminUsersTable($users, $currentUser); ?>
+    </div>
 
-<button class="accordion">Services</button>
-<div class="panel">
-    <?php drawAdminServicesTable($services); ?>
-</div>
+    <button class="accordion">Services</button>
+    <div class="panel">
+        <?php drawAdminServicesTable($services); ?>
+    </div>
 
-<button class="accordion">Categories</button>
-<div class="panel">
-    <?php drawAdminCategoriesTable($categories, $addCategoryMsg); ?>
-</div>
+    <button class="accordion">Categories</button>
+    <div class="panel">
+        <?php drawAdminCategoriesTable($categories, $addCategoryMsg); ?>
+    </div>
 
-<button class="accordion">Languages</button>
-<div class="panel">
-    <?php drawAdminLanguagesTable($languages, $addLanguageMsg); ?>
-</div>
+    <button class="accordion">Languages</button>
+    <div class="panel">
+        <?php drawAdminLanguagesTable($languages, $addLanguageMsg); ?>
+    </div>
 
 <?php }
 ?>

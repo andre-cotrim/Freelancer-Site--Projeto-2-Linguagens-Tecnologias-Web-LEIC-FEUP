@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 // Main execution
 session_start();
 
@@ -23,10 +24,10 @@ try {
         header("Location: client.php");
         exit();
     }
-    
+
     $serviceId = $_GET['id'] ?? null;
     $userId = $_SESSION['user_id'];
-    
+
     if (!$serviceId || !is_numeric($serviceId)) {
         header("Location: my-services.php");
         exit();
@@ -37,7 +38,6 @@ try {
         header("Location: my-services.php");
         exit();
     }
-    
 } catch (PDOException $e) {
     echo "<p>There was an error, please try again.</p>";
     exit;
