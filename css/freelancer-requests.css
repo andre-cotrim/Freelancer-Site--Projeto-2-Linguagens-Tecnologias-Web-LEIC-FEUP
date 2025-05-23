@@ -1,0 +1,43 @@
+.freelancer-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #444;
+  margin: 0.5em 0;
+  position: relative;
+  letter-spacing: 0.01em;
+}
+
+.freelancer-title::after {
+  content: "";
+  display: block;
+  margin: 0.5em auto 0 auto;
+  width: 3.5em;
+  height: 0.18em;
+  background: linear-gradient(90deg, #a259fa 60%, #7c3aed 100%);
+  border-radius: 1em;
+  opacity: 0.7;
+}
+
+.freelancer-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 1em;
+}
+
+.freelancer-buttons button {
+  padding: 0.5em 1em;
+  font-size: 1em;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: #444;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+.freelancer-buttons button:hover {
+  background-color: #666;
+}

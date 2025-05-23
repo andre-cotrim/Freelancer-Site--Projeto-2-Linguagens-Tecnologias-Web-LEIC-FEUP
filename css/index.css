@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: sans-serif;
 }
 
 body {
@@ -301,7 +302,6 @@ textarea {
   border: 0.05rem solid #ccc;
   resize: vertical;
   font-size: 1rem;
-  font-family: 'Segoe UI', sans-serif;
   min-height: 9rem;
 }
 
@@ -498,7 +498,6 @@ profile-card a:hover {
   padding: 1rem;
   font-size: 1rem;
   background-color: #fff;
-  box-sizing: border-box;
 }
 
 .services-grid {
@@ -609,4 +608,11 @@ profile-card a:hover {
   border-radius: 1rem;
   margin-bottom: 1rem;
   animation: fadeIn 0.3s ease-in-out;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
 }

@@ -32,9 +32,8 @@ drawHeader('index');
 
 <link rel="stylesheet" href="../css/my-services.css">
 
-
-<h2 class="services-title">My Available Services</h2>
 <main>
+    <h2 class="services-title">My Available Services</h2>
     <?php drawEditableServices($services); ?>
 </main>
 <form action="new-service.php" method="get">

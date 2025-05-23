@@ -68,7 +68,7 @@
 }
 
 .service-form button {
-  width: 30%;
+  width: 40%;
   padding: 0.75em;
   font-size: 1.125rem;
   font-weight: bold;
@@ -130,7 +130,8 @@
 }
 
 /* custom “Choose Image” button */
-#chooseServiceImage {
+#chooseServiceImage , #deleteServicePhotoBtn  {
+  border: none;
   display: inline-block;
   padding: 0.8rem 1.6rem;
   background: #444;
@@ -141,44 +142,56 @@
   cursor: pointer;
   transition: background 0.25s, transform 0.2s;
   text-align: center;
+  box-shadow: none;
+  max-width: 250px;
+  flex: 1;
+  font-size: 1.125rem;
 }
 
-#chooseServiceImage:hover {
-  transform: translateY(-0.1rem) scale(1.03);
-}
-
-/* Delete button matches the theme */
-#deleteServicePhotoBtn {
-  background: #444;
-  font-weight: 600;
-  padding: 0.8rem 1.6rem;
-  margin: 0;
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: background 0.25s, transform 0.2s;
-}
-
-#deleteServicePhotoBtn:hover {
+#chooseServiceImage:hover, #deleteServicePhotoBtn:hover {
   transform: translateY(-0.1rem) scale(1.03);
 }
 
 /* Arrange buttons side-by-side on larger screens */
 .image-controls {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;      /* buttons on top of each other   */
   gap: 1rem;
   justify-content: center;
   align-items: center;
 }
 
-@media (min-width: 600px) {
-  .image-controls {
-    flex-direction: row;
-  }
-
+@media (min-width: 750px) {
   .image-controls>* {
     flex: 1;
-    max-width: 200px;
+  }
+}
+
+@media (max-width: 750px) {
+  h1 {
+    margin-bottom: 0;
+  }
+  .service-form {
+    margin: 0.4rem auto;
+  }
+  .image-controls {
+    flex-direction: column;
+  }
+  .service-form button, .service-form label {
+    width: 80%;
+  }
+  .service-form label {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .service-form {
+    margin-left: 0.1rem;
+    margin-right: 0.1rem;
+    padding-left: 0.1rem;
+    padding-right: 0.1rem;
   }
 }
