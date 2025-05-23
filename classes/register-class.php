@@ -57,11 +57,11 @@ class Register
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return "✖ Email inválido.";
         }
-        if ($password !== $confirmPassword) {
-            return "✖ As passwords não coincidem.";
-        }
         if (Register::checkUserExists($db, $username, $email)) {
             return "✖ O username ou email já estão em uso.";
+        }
+        if ($password !== $confirmPassword) {
+            return "✖ As passwords não coincidem.";
         }
         if (!empty($passwordErrors)) {
             return "✖<br>" . implode("<br>", $passwordErrors);
@@ -69,23 +69,12 @@ class Register
         return null;
     }
 
-    public static function createUserfromRegister(PDO $db, ?string $message, string $name, string $username, string $email, string $password): void {
-        header('Content-Type: application/json');
-        if ($message === null) {
-            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-            User::createUser($db, $name, $username, $email, $hashedPassword);
-            echo json_encode([
-                "success" => true,
-                "message" => "✅ Registration successful! Redirecting to login..."
-            ]);
-            exit();
-        } else {
-            echo json_encode([
-                "success" => false,
-                "message" => $message
-            ]);
-            exit();
-
-        }
-}
+    public static function checkUserExists(PDO $db, string $username, string $email): bool
+    {
+        $stmt = $db->prepare('SELECT COUNT(*) FROM USER WHERE username = :username OR email = :email');
+        $stmt->bindParam(':username', $username);
+        $stmt->bindParam(':email', $email);
+        $stmt->execute();
+        return $stmt->fetchColumn() > 0;
+    }
 }

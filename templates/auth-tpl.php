@@ -26,7 +26,6 @@ function drawLogin(): void
     <h1>Welcome! Create your account to get started</h1>
 
   <div class="form-wrapper">
-    <!-- Formulário -->
     <form method="POST" class="auth-form">
       <fieldset>
         <legend>Register</legend>

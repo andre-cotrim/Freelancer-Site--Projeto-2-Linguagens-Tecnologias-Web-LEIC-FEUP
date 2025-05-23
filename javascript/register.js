@@ -4,8 +4,7 @@ document.querySelector('.auth-form').addEventListener('submit', async function(e
     const form = e.target;
     const formData = new FormData(form);
 
-    try {
-    const response = await fetch("/pages/register.php", {
+    const response = await fetch("/api/register.php", {
       method: "POST",
         body: formData
     });
@@ -15,17 +14,14 @@ document.querySelector('.auth-form').addEventListener('submit', async function(e
 
 
     if (result.success) {
-            messageElement.textContent = result.message;
+            messageElement.innerHTML = result.message;
             messageElement.className = "message success";
             setTimeout(() => {
-                window.location.href = "/index.php";
+                window.location.href = "/pages/login.php";
             }, 1000);
         } else {
-            messageElement.textContent = result.message;
+            messageElement.innerHTML = result.message;
             messageElement.className = "message error";
         }
-   } catch (error) {
-        messageElement.textContent = "Internal server error.";
-        messageElement.className = "message error";
-    }
+  
 });
