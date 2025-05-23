@@ -14,8 +14,10 @@ function drawFreelancerRequest(FreelancerRequest $request): void
     <p>Email: <?php echo htmlspecialchars($request->email, ENT_QUOTES, 'UTF-8'); ?></p>
     <p>Motivation: <?php echo htmlspecialchars($request->motivation, ENT_QUOTES, 'UTF-8'); ?></p>
     <p>Request Date: <?php echo htmlspecialchars($request->request_date, ENT_QUOTES, 'UTF-8'); ?></p>
-    <button type="button" class="accept-request" data-action="acceptRequest" data-request-id="<?php echo htmlspecialchars(strval($request->id), ENT_QUOTES, 'UTF-8'); ?>">Accept</button>
-    <button type="button" class="reject-request" data-action="rejectRequest" data-request-id="<?php echo htmlspecialchars(strval($request->id), ENT_QUOTES, 'UTF-8'); ?>">Reject</button>
+    <div class="freelancer-buttons">
+      <button type="button" class="accept-request" data-action="acceptRequest" data-request-id="<?php echo htmlspecialchars(strval($request->id), ENT_QUOTES, 'UTF-8'); ?>">Accept</button>
+      <button type="button" class="reject-request" data-action="rejectRequest" data-request-id="<?php echo htmlspecialchars(strval($request->id), ENT_QUOTES, 'UTF-8'); ?>">Reject</button>
+    </div>
   </article>
 <?php } ?>
 

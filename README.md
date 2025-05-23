@@ -29,7 +29,6 @@ repopular totalmente base de dados e finalizar database.sql
 ver se nos serviços, orders, ... aparecem detalhes que queremos
 retirar todos as unidades px
 
-
 # ltw01g01
 
 ## Features
@@ -68,3 +67,7 @@ retirar todos as unidades px
 
 - admin/p4s5w0rd
 - johndoe/1234
+
+meter o desconto, ou seja "x€ below normal price", só se x>0
+Na order meter tipo "negociar" em vez de ser só confirm purchase
+

@@ -30,9 +30,9 @@ try {
 drawHeader('index',[],["my-services"]);
 ?>
 
-
 <h2 class="services-title">My Available Services</h2>
 <main>
+    <h2 class="services-title">My Available Services</h2>
     <?php drawEditableServices($services); ?>
 </main>
 <form action="new-service.php" method="get">
