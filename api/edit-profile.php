@@ -1,7 +1,8 @@
 <?php
 require_once(__DIR__ . '/../classes/user-class.php');
 
-function updateFreelancerProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location): string {
+function updateFreelancerProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location): string
+{
     $error = "";
 
     // Verificar se o novo username já existe na base de dados (exceto o próprio user)
@@ -28,7 +29,8 @@ function updateFreelancerProfile(PDO $db, int $userId, string $name, string $use
     return $error;
 }
 
-function updateClientProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location): string {
+function updateClientProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location): string
+{
     $error = "";
 
 
@@ -55,4 +57,3 @@ function updateClientProfile(PDO $db, int $userId, string $name, string $usernam
 
     return $error;
 }
-?>

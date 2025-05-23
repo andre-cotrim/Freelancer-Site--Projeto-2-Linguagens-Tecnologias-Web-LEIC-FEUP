@@ -2,192 +2,191 @@
 
 /* Styling the header */
 .main-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #333;
-    padding: 15px;
+  position: relative;
+  /* Add this */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #333;
+  padding: 15px;
+  z-index: 1;
+  /* Helps with stacking */
 }
 
-.sub-header {
-    background-color: #ffffff;
-    padding: 10px 15px;
-    border-top: 1px solid #aaa;
-}
 
 .logo-container {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .logo-link {
-    display: flex;
-    align-items: center;
-    text-decoration: none; /* Removes underline */
-    color: inherit; /* Keeps text white */
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  /* Removes underline */
+  color: inherit;
+  /* Keeps text white */
 }
 
 .logo {
-    max-width: 100px;
-    height: auto;
-    margin-right: 15px;
+  max-width: 100px;
+  height: auto;
+  margin-right: 15px;
 }
 
 .logo-title {
-    font-size: 28px;
-    font-family: 'Special Elite', cursive;
-    color: #ffffff;
+  font-size: 28px;
+  font-family: 'Special Elite', cursive;
+  color: #ffffff;
 }
 
 header .search-form {
-    display: flex;
-    align-items: center;
-    flex: 2;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  flex: 2;
+  justify-content: center;
 }
 
 header .search-input {
-    padding: 8px;
-    width: 60%;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+  padding: 8px;
+  margin-left: 20px;
+  width: 40%;
+  border-radius: 4px;
+  border: 1px solid #ccc;
 }
 
 header .search-button {
-    padding: 8px;
-    background-color: #444;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    margin-left: 10px;
+  padding: 8px;
+  background-color: #444;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
 }
 
 header nav {
-    flex: 2;
-    display: flex;
-    justify-content: flex-end;
+  flex: 2;
+  display: flex;
+  justify-content: flex-end;
 }
 
 header .nav-buttons a {
-    text-decoration: none;
-    color: #fff;
-    margin-left: 15px;
-    font-weight: bold;
-    font-size: 1rem;
+  text-decoration: none;
+  color: #fff;
+  margin-left: 15px;
+  font-weight: bold;
+  font-size: 1rem;
 }
 
 header .nav-buttons a:hover {
-    color: #ffcc00;
+  color: #ffcc00;
 }
 
-/* Category Filter Styles */
-.category-list {
-    list-style: none;
-    padding: 10px;
-    margin: 0;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 10px;
-    overflow-x: auto;
-    scrollbar-width: none; /* Firefox: hide scrollbar */
+.filter-toggle-button {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
-.category-list::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Edge: hide scrollbar */
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 1rem 0;
 }
 
-.category-button {
-    white-space: nowrap; 
-    background-color: #444;
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    font-weight: bold;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
+.filter-dropdown-btn {
+  margin-left: 7px;
+  padding: 0.5rem 1rem;
+  background-color: #222;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
-.category-button:hover {
-    background-color: #ffcc00;
-    color: #333;
+.filter-options {
+  position: absolute;
+  /* Make it overlay */
+  top: 100%;
+  /* Place it just below the button */
+  z-index: 10;
+  display: none;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #fafafa;
+  width: 250px;
+  /* Optional: set a fixed width */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  /* Optional: better UX */
 }
 
-/* Responsive Styles */
-@media (max-width: 768px) {
-    .main-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.filter-options {
+  display: none;
+  /* initially hidden */
+  flex-direction: column;
+  /* stack vertically if using flex */
+  gap: 0.5rem;
+  /* optional: spacing between items */
+}
 
-    .sub-header {
-        width: 100%;
-        padding: 10px;
-    }
+.filter-options label {
+  display: block;
+  /* force full-width vertical stacking */
+}
 
-    .logo-title {
-        font-size: 24px;
-        margin-right: 10px; /* Reduce logo size */
-    }
+.apply-filters {
+  margin-top: 0.1rem;
+  margin-left: 130px;
+  padding: 0.5rem 1rem;
+  background-color: #222;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
 
-    .logo {
-        max-width: 80px; /* Reduce the size of the logo */
-    }
+.reset-filters {
+  margin-top: 0.1rem;
+  margin-left: 10px;
+  padding: 0.5rem 1rem;
+  background-color: #222;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
 
-    header .search-form {
-        width: 100%;
-        margin-top: 10px;
-        justify-content: flex-start;
-        margin-left: 5px; /* Move search bar 5px to the right */
-    }
+.reset-filters:hover {
+  background-color: #777;
+}
 
-    header .search-input {
-        width: 70%;
-    }
 
-    header .nav-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-top: 10px;
-    }
-
-    header .nav-buttons a {
-        margin-left: 0;
-        margin-bottom: 10px;
-    }
-
-    .category-list {
-        flex-wrap: nowrap; /* Keep horizontal scrolling */
-        overflow-x: auto; /* Keep horizontal scroll */
-    }
-
-    .category-button {
-        font-size: 14px;
-        padding: 8px 15px;
-    }
+.filter-wrapper {
+  position: relative;
+  display: inline-block;
 }
 
 @media (max-width: 480px) {
-    .logo-title {
-        font-size: 20px;
-    }
+  .logo-title {
+    font-size: 20px;
+  }
 
-    header .search-input {
-        width: 80%;
-    }
+  header .search-input {
+    width: 80%;
+  }
 
-    header .search-button {
-        width: 20%;
-    }
+  header .search-button {
+    width: 20%;
+  }
 
-    .category-button {
-        font-size: 12px;
-        padding: 6px 12px;
-    }
-
-    header .nav-buttons {
-        margin-top: 10px;
-    }
+  header .nav-buttons {
+    margin-top: 10px;
+  }
 }

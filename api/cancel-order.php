@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -28,9 +29,8 @@ try {
   }
 
   Order::deleteOrder($db, (int)$data['order_id']);
-  
+
   echo json_encode(['success' => true]);
 } catch (PDOException $e) {
   echo json_encode(['success' => false, 'error' => "There was an error, please try again."]);
 }
-?>

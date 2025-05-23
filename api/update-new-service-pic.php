@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -59,8 +60,6 @@ try {
     }
 
     echo json_encode(['success' => true, 'message' => 'Service image updated.', 'imagePath' => $uploadResult['path']]);
-
 } catch (Exception $e) {
     echo json_encode(['success' => false, 'message' => 'Server error: ' . $e->getMessage()]);
 }
-?>

@@ -1,18 +1,19 @@
 lourenço:
 botao para trocar my orders - DONE
-adicionar profile pics      - DONE
-fotos                       - DONE
-acabar a order              - DONE
+adicionar profile pics- DONE
+fotos - DONE
+acabar a order - DONE
 
 kiko:
-botao para comprar e negociar
-Leave ratings and reviews for completed services.
-falta comentarios
-pesquisa com ajax/json chinock - For asynchronous web page updates.
-Browse services using filters like category, price, and rating - substituir botões debaixo do header
-novas navbar - sem categorias e pesquisa; sem categorias
-corrigir pixeis oara rem e ems
-corrigir navbars certas nas paginas
+- [x] botao para comprar e negociar  
+- [x] Leave ratings and reviews for completed services.  
+- [ ] falta comentarios **-> Comentários não é o mesmo que reviews?**  
+- [x] pesquisa e filtros com ajax/json chinock - For asynchronous web page updates.  
+- [x] Browse services using filters like category, price, and rating - substituir botões debaixo do header  
+- [x] novas navbar - sem categorias e pesquisa; sem categorias  
+- [ ] corrigir pixeis para rem e ems **-> É suposto eu mudar todos os css?**  
+- [ ] corrigir navbars certas nas paginas **-> ????? todas as navbars estam corretas menos nas páginas "Admin Services, Admin Users e Profile" presumo que o problem n seja da navbar :/**  
+  
 
 andre:
 Admin:

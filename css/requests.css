@@ -1,17 +1,20 @@
 /* temp-requests.css */
 .requests-container {
-    font-family: Arial, sans-serif;
-    padding: 1rem;
-    background-color: #f9f9f9;
-    border-left: 4px solid #0077cc;
-    margin: 1rem auto; /* center horizontally */
-    max-width: 400px;
-    text-align: center; /* center text */
-  }
-  
-  .requests-container p {
-    margin: 0.5rem 0;
-    font-weight: bold;
-    color: #333;
-    text-align: center; /* centers the text */
-  }
+  font-family: Arial, sans-serif;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-left: 4px solid #0077cc;
+  margin: 1rem auto;
+  /* center horizontally */
+  max-width: 400px;
+  text-align: center;
+  /* center text */
+}
+
+.requests-container p {
+  margin: 0.5rem 0;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  /* centers the text */
+}

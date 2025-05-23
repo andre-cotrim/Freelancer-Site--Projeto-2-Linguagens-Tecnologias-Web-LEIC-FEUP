@@ -1,12 +1,14 @@
 <?php
+
 declare(strict_types=1);
 
-class FreelancerRequest {
+class FreelancerRequest
+{
     public int $id;
     public int $user_id;
     public string $request_date;
     public string $motivation;
-    
+
     // From joined USER table
     public string $name;
     public string $username;
@@ -30,7 +32,8 @@ class FreelancerRequest {
         $this->email = $email;
     }
 
-    public static function getFreelancerRequests(PDO $db): array {
+    public static function getFreelancerRequests(PDO $db): array
+    {
         $stmt = $db->prepare("
             SELECT FREELANCER_REQUEST.id AS id, FREELANCER_REQUEST.user_id, request_date,
                    name, username, email, FREELANCER_REQUEST.motivation AS motivation
@@ -56,7 +59,8 @@ class FreelancerRequest {
     /**
      * Static factory method to create an array of FreelancerRequest objects from DB rows.
      */
-    public static function fromRows(array $rows): array {
+    public static function fromRows(array $rows): array
+    {
         $requests = [];
         foreach ($rows as $row) {
             $requests[] = new self(
@@ -72,21 +76,22 @@ class FreelancerRequest {
         return $requests;
     }
 
-    public static function acceptRequest(PDO $db, int $requestId): bool {
+    public static function acceptRequest(PDO $db, int $requestId): bool
+    {
         try {
             $db->beginTransaction();
-        
+
             // Get user_id from the request
             $stmt = $db->prepare("SELECT user_id FROM FREELANCER_REQUEST WHERE id = :request_id");
             $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
             $stmt->execute();
             $user_id = $stmt->fetchColumn();
-        
+
             if (!$user_id) {
                 $db->rollBack();
                 return false;
             }
-        
+
             // Update user type to 1
             $stmt = $db->prepare("UPDATE USER SET type = 1 WHERE id = :user_id");
             $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
@@ -94,7 +99,7 @@ class FreelancerRequest {
                 $db->rollBack();
                 return false;
             }
-        
+
             // Delete request
             $stmt = $db->prepare("DELETE FROM FREELANCER_REQUEST WHERE id = :request_id");
             $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
@@ -102,7 +107,7 @@ class FreelancerRequest {
                 $db->rollBack();
                 return false;
             }
-        
+
             $db->commit();
             return true;
         } catch (PDOException $e) {
@@ -111,7 +116,8 @@ class FreelancerRequest {
         }
     }
 
-    public static function rejectRequest(PDO $db, int $requestId): bool {
+    public static function rejectRequest(PDO $db, int $requestId): bool
+    {
         try {
             $db->beginTransaction();
             // Delete request
@@ -121,7 +127,7 @@ class FreelancerRequest {
                 $db->rollBack();
                 return false;
             }
-        
+
             $db->commit();
             return true;
         } catch (PDOException $e) {

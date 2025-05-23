@@ -1,11 +1,13 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../classes/language-class.php');
 
-class Order {
+class Order
+{
     public int $id;
     public int $buyerId;
     public ?string $buyerName;
@@ -18,10 +20,22 @@ class Order {
     public ?string $comment;
     public int $status;
     public ?string $filePath;
+    public float $negotiatedPrice;
 
     public function __construct(
-        int $id, int $buyerId, ?string $buyerName, int $serviceId, ?string $serviceDescription, ?string $imagePath,
-        int $serviceLanguage, ?string $languageName, ?string $placedDate, ?string $comment, int $status, ?string $filePath = null
+        int $id,
+        int $buyerId,
+        ?string $buyerName,
+        int $serviceId,
+        ?string $serviceDescription,
+        ?string $imagePath,
+        int $serviceLanguage,
+        ?string $languageName,
+        ?string $placedDate,
+        ?string $comment,
+        int $status,
+        ?string $filePath = null,
+        float $negotiatedPrice
     ) {
         $this->id = $id;
         $this->buyerId = $buyerId;
@@ -35,9 +49,11 @@ class Order {
         $this->comment = $comment;
         $this->status = $status;
         $this->filePath = $filePath;
+        $this->negotiatedPrice = $negotiatedPrice;
     }
 
-    public static function getOrders(PDO $db): array {
+    public static function getOrders(PDO $db): array
+    {
         $stmt = $db->query('SELECT * FROM ORDERS');
         $orders = [];
 
@@ -45,6 +61,7 @@ class Order {
             $buyerName = User::name($db, (int)$row['buyer_id']);
             $service = Service::getService($db, (int)$row['service_id']);
             $languageName = Language::name($db, (int)$row['service_language']);
+            $price = $service->price;
 
             $orders[] = new Order(
                 (int)$row['id'],
@@ -58,14 +75,16 @@ class Order {
                 $row['placed_date'],
                 $row['comment'],
                 (int)$row['status'],
-                $row['file_path'] ?? null
+                $row['file_path'] ?? null,
+                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price']
             );
         }
 
         return $orders;
     }
 
-    public static function getOrder(PDO $db, int $id): ?Order {
+    public static function getOrder(PDO $db, int $id): ?Order
+    {
         $stmt = $db->prepare('SELECT * FROM ORDERS WHERE id = ?');
         $stmt->execute([$id]);
         $row = $stmt->fetch();
@@ -74,6 +93,7 @@ class Order {
             $buyerName = User::name($db, (int)$row['buyer_id']);
             $service = Service::getService($db, (int)$row['service_id']);
             $languageName = Language::name($db, (int)$row['service_language']);
+            $price = $service->price;
 
             return new Order(
                 (int)$row['id'],
@@ -87,7 +107,8 @@ class Order {
                 $row['placed_date'],
                 $row['comment'],
                 (int)$row['status'],
-                $row['file_path'] ?? null
+                $row['file_path'] ?? null,
+                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price']
             );
         }
 
@@ -101,7 +122,8 @@ class Order {
      * @param int $user_id The ID of the buyer.
      * @return array An array of orders.
      */
-    public static function getOrdersByBuyer(PDO $db, int $user_id): array {
+    public static function getOrdersByBuyer(PDO $db, int $user_id): array
+    {
         $stmt = $db->prepare("SELECT id FROM ORDERS WHERE buyer_id = :buyer_id");
         $stmt->bindParam(':buyer_id', $user_id, PDO::PARAM_INT);
         $stmt->execute();
@@ -123,7 +145,8 @@ class Order {
      * @param int $user_id The ID of the provider user.
      * @return array An array of orders.
      */
-    public static function getOrdersByProvider(PDO $db, int $user_id): array {
+    public static function getOrdersByProvider(PDO $db, int $user_id): array
+    {
         $stmt = $db->prepare("
             SELECT ORDERS.id as id FROM ORDERS 
             JOIN SERVICE ON ORDERS.service_id = SERVICE.id
@@ -142,25 +165,33 @@ class Order {
         return $orders;
     }
 
-    public function createOrder(PDO $db): bool {
+    public function createOrder(PDO $db): bool
+    {
         $stmt = $db->prepare('
-            INSERT INTO ORDERS (id, buyer_id, service_id, service_language, placed_date, comment, status, file_path)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ');
+        INSERT INTO ORDERS (buyer_id, service_id, service_language, placed_date, comment, status, file_path, negotiated_price)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ');
 
-        return $stmt->execute([
-            $this->id,
+        $success = $stmt->execute([
             $this->buyerId,
             $this->serviceId,
             $this->serviceLanguage,
             $this->placedDate,
             $this->comment,
             $this->status,
-            $this->filePath
+            $this->filePath,
+            $this->negotiatedPrice
         ]);
+
+        if ($success) {
+            $this->id = (int)$db->lastInsertId();  // update the object with the generated ID
+        }
+
+        return $success;
     }
 
-    public function updateOrder(PDO $db): bool {
+    public function updateOrder(PDO $db): bool
+    {
         $stmt = $db->prepare('
             UPDATE ORDERS
             SET buyer_id = ?, service_id = ?, service_language = ?, placed_date = ?, comment = ?, status = ?, file_path = ?
@@ -179,18 +210,20 @@ class Order {
         ]);
     }
 
-    public static function deleteOrder(PDO $db, int $id): bool {
+    public static function deleteOrder(PDO $db, int $id): bool
+    {
         $stmt = $db->prepare('DELETE FROM ORDERS WHERE id = ?');
         return $stmt->execute([$id]);
     }
-  
+
     /**
      * Categorizes an array of Order objects into status-based arrays.
      *
      * @param Order[] $orders Array of Order objects.
      * @return array An associative array with keys: 'pending', 'open', 'completed'
      */
-    public static function categorizeOrdersByStatus(array $orders): array {
+    public static function categorizeOrdersByStatus(array $orders): array
+    {
         $pendingOrders = [];
         $openOrders = [];
         $completedOrders = [];

@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 session_start();
 
@@ -22,11 +23,10 @@ try {
     $orders = Order::getOrdersByBuyer($db, $_SESSION['user_id']);
 
     $categorizedOrders = Order::categorizeOrdersByStatus($orders);
-    
+
     $pendingOrders = $categorizedOrders['pending'];
     $openOrders = $categorizedOrders['open'];
     $completedOrders = $categorizedOrders['completed'];
-
 } catch (PDOException $e) {
     echo "<p>There was an error, please try again.</p>";
     exit();
@@ -43,13 +43,13 @@ drawHeader('index');
 </form>
 
 <main>
-<?php renderOrderSections(
-    $pendingOrders,
-    $openOrders,
-    $completedOrders
-); ?>
+    <?php renderOrderSections(
+        $pendingOrders,
+        $openOrders,
+        $completedOrders
+    ); ?>
 </main>
 
-<?php 
-  drawFooter();
+<?php
+drawFooter();
 ?>

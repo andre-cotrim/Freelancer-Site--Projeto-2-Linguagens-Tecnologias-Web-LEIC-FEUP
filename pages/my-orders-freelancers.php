@@ -1,10 +1,11 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
+  header("Location: login.php");
+  exit();
 }
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
@@ -19,13 +20,13 @@ $db = getDatabase();
 
 try {
   if (!(User::isFreelancer($db, $_SESSION['user_id']) || User::isAdmin($db, $_SESSION['user_id']))) {
-      header("Location: client.php");
-      exit();
+    header("Location: client.php");
+    exit();
   }
   $orders = Order::getOrdersByProvider($db, $_SESSION['user_id']);
 
   $categorizedOrders = Order::categorizeOrdersByStatus($orders);
-  
+
   $pendingOrders = $categorizedOrders['pending'];
   $openOrders = $categorizedOrders['open'];
   $completedOrders = $categorizedOrders['completed'];
@@ -47,11 +48,11 @@ drawHeader('index');
 
 <main id="orders-container">
 
-<?php renderOrderSections(
+  <?php renderOrderSections(
     $pendingOrders,
     $openOrders,
     $completedOrders
-); ?>
+  ); ?>
 </main>
 
 

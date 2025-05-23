@@ -1,5 +1,6 @@
 <?php
-function handleAdminActions(PDO $db): string {
+function handleAdminActions(PDO $db): string
+{
     $addCategoryMsg = '';
 
     if (isset($_POST['make_admin'])) {
@@ -22,7 +23,8 @@ function handleAdminActions(PDO $db): string {
     return $addCategoryMsg;
 }
 
-function handleAddLanguage(PDO $db): string {
+function handleAddLanguage(PDO $db): string
+{
     if (isset($_POST['add_language'])) {
         $language = trim($_POST['language']);
         if ($language !== '') {
@@ -36,4 +38,3 @@ function handleAddLanguage(PDO $db): string {
     }
     return '';
 }
-?>

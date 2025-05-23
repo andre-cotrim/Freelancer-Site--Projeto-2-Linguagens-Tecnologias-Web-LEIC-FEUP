@@ -1,20 +1,22 @@
-<?php 
-declare(strict_types = 1); 
+<?php
+
+declare(strict_types=1);
 
 // TEM VULNERABILIDADES XSS
-function drawEditClientProfile(User $client, array $passwordErrors = [], string $error): void { ?>
+function drawEditClientProfile(User $client, array $passwordErrors = [], string $error): void
+{ ?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
     <?php if (!empty($error)): ?>
       <div class="message">
-          <div><?= htmlspecialchars($error) ?></div>
+        <div><?= htmlspecialchars($error) ?></div>
       </div>
     <?php endif; ?>
 
     <div id="profile-picture-section" class="profile-settings-block">
-      <img id="profilePicturePreview" class="profile-picture-preview" 
-           src="<?= $client->profilePic ? htmlspecialchars($client->profilePic) : "../uploads/default_profile_pic.jpg" ?>" 
-           alt="Profile Picture">
+      <img id="profilePicturePreview" class="profile-picture-preview"
+        src="<?= $client->profilePic ? htmlspecialchars($client->profilePic) : "../uploads/default_profile_pic.jpg" ?>"
+        alt="Profile Picture">
 
       <div id="uploadMessage" class="profile-upload-message"></div>
 
@@ -30,9 +32,9 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
     <form action="editclientprofile.php" method="POST" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $client->name ?>" required>
-      
+
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?=$client->username ?>" required>
+      <input type="text" id="username" name="username" value="<?= $client->username ?>" required>
 
       <label for="bio" class="edit-profile">Bio:</label>
       <textarea id="bio" name="bio" rows="5"><?= $client->bio ?></textarea>
@@ -64,40 +66,41 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
   <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 
-function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [], string $error = ""): void { ?>
+function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [], string $error = ""): void
+{ ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
     <?php if (!empty($error)): ?>
       <div class="message">
-          <div><?= $error ?></div>
+        <div><?= $error ?></div>
       </div>
     <?php endif; ?>
     <div id="profile-picture-section" class="profile-settings-block">
-      <img id="profilePicturePreview" class="profile-picture-preview" 
-           src="<?= $freelancer->profilePic ? htmlspecialchars($freelancer->profilePic) : "../uploads/default_profile_pic.jpg" ?>" 
-           alt="Profile Picture">
-      
+      <img id="profilePicturePreview" class="profile-picture-preview"
+        src="<?= $freelancer->profilePic ? htmlspecialchars($freelancer->profilePic) : "../uploads/default_profile_pic.jpg" ?>"
+        alt="Profile Picture">
+
       <div id="uploadMessage" class="profile-upload-message"></div>
-    
+
       <div class="profile-button-row">
         <label for="profile_picture" class="profile-upload-label">
           Upload New Picture
           <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
         </label>
-        
+
         <button type="button" id="deleteProfilePicBtn" class="delete-button">Delete Profile Picture</button>
       </div>
     </div>
     <form action="../pages/editfreelancerprofile.php" method="POST" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $freelancer->name ?>" required>
-      
+
       <label for="username" class="edit-profile">Username:</label>
       <input type="text" id="username" name="username" value="<?= $freelancer->username ?>" required>
 
       <label for="bio" class="edit-profile">Bio:</label>
       <textarea id="bio" name="bio" rows="5"><?= $freelancer->bio ?></textarea>
-      
+
 
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= $freelancer->location ?>">
@@ -129,6 +132,6 @@ function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [],
       </div>
     </div>
   </div>
-   <script src="../javascript/update-profile-pic.js" defer></script>
+  <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 ?>

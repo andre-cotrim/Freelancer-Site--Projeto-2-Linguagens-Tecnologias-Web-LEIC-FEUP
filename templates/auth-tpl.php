@@ -1,10 +1,12 @@
 <?php
-    declare(strict_types = 1);
-    require_once(__DIR__ . '/../database/db-connection.php');
-    require_once(__DIR__ . '/../database/db-connection.php');
-    session_start();
-  
-  function drawLogin(string $message = "", string $type = "error"): void { ?>
+
+declare(strict_types=1);
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../database/db-connection.php');
+session_start();
+
+function drawLogin(string $message = "", string $type = "error"): void
+{ ?>
   <h1>Welcome Back!</h1>
   <form action="login.php" method="POST" class="auth-form">
     <fieldset>
@@ -15,6 +17,11 @@
       <input type="password" id="password" name="password" required>
       <button type="submit" class="submit-auth">Login</button>
       <div class="message <?= $type ?>"><?= $message ?></div>
+      <?php if (!empty($message)): ?>
+        <div class="message <?= $type ?>">
+          <?= $message ?>
+        </div>
+      <?php endif; ?>
       <a href="../pages/register.php" class="link">Dont have account yet</a>
     </fieldset>
   </form>

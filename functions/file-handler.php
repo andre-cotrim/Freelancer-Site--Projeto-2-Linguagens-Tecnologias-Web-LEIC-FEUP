@@ -1,6 +1,8 @@
 <?php
-declare(strict_types = 1);
-function storeUploadedDocument(array $file): array {
+
+declare(strict_types=1);
+function storeUploadedDocument(array $file): array
+{
     $uploadFolder = '../order-files/';
 
     // Step 1: Check for upload errors
@@ -51,4 +53,3 @@ function storeUploadedDocument(array $file): array {
 
     return ['success' => false, 'message' => 'Failed to store uploaded file.'];
 }
-?>

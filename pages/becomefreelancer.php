@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../templates/freelancer-request-tpl.php');
@@ -8,7 +9,7 @@ require_once(__DIR__ . '/../database/db-connection.php');
 session_start();
 $pdo = getDatabase();
 
-if (!isset($_SESSION['user_id'])) { 
+if (!isset($_SESSION['user_id'])) {
     header("Location: ../pages/login.php");
     exit();
 }
@@ -26,9 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("There was an error, please try again.");
     }
 }
-    $message = null;
-    //$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-    drawHeader("index");
-    drawBecomeFreelancerForm(); //tirar fieldset ou form
-    drawFooter();
-?>
+$message = null;
+//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+drawHeader("index");
+drawBecomeFreelancerForm(); //tirar fieldset ou form
+drawFooter();

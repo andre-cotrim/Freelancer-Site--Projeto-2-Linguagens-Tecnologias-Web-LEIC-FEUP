@@ -46,7 +46,15 @@ function escapeHtml(str) {
 
 async function fetchMessages() {
     if (!contactId) return;
-    const res = await fetch(`../api/get-messages.php?contact_id=${contactId}`);
+
+    const res = await fetch('../api/get-messages.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ contact_id: contactId })
+    });
+
     const data = await res.json();
     renderMessages(data);
 }

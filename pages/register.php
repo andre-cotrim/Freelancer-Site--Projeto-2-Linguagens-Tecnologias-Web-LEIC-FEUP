@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/auth-tpl.php');
@@ -8,6 +9,8 @@ require_once(__DIR__ . '/../classes/user-class.php');
 
 $db = getDatabase();
 $message = "";
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name']) ?? '';
@@ -31,3 +34,4 @@ drawRegister();
 drawFooter();
 ?>
 <script src="/javascript/register.js"></script>
+
