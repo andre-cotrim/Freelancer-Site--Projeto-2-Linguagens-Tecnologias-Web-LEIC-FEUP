@@ -12,16 +12,16 @@ window.onclick = function (event) {
     }
 }
 
-document.getElementById('passwordModal').addEventListener('submit', async function (e) {
+document.getElementById('editpassword-form').addEventListener('submit', async function (e) {
         e.preventDefault();
 
-        const formData = new FormData(passwordForm);
+        const modal = document.getElementById('passwordModal');
+
+        const formData = new FormData(e.target);
         const messageDiv = document.getElementById('passwordModal').querySelector('.password-errors');
         messageDiv.className = 'password-errors';
         messageDiv.innerHTML = '';
-
-        try {
-            const response = await fetch("/pages/editclientprofile.php", {
+            const response = await fetch("/api/update-password.php", {
                 method: 'POST',
                 body: formData
             });
@@ -32,18 +32,15 @@ document.getElementById('passwordModal').addEventListener('submit', async functi
                 messageDiv.innerHTML = result.message;
                 setTimeout(() => {
                     modal.style.display = 'none';
-                    passwordForm.reset();
+                    e.target.reset();
                 }, 1500);
             } else {
-                if (Array.isArray(result.message)) {
-                    result.message.forEach(msg => {
-                        messageDiv.innerHTML += {msg};
+                if (Array.isArray(result.errors)) {
+                    result.errors.forEach(msg => {
+                        messageDiv.innerHTML += `<div>${msg}</div>`;
                     });
                 } else {
-                    messageDiv.innerHTML = result.message;
+                    messageDiv.innerHTML = result.errors || "Erro desconhecido.";
                 }
             }
-        } catch (error) {
-            messageDiv.innerHTML = "Intern error";
-        }
     });

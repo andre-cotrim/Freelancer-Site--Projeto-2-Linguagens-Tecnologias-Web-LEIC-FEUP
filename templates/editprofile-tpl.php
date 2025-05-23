@@ -3,15 +3,11 @@
 declare(strict_types=1);
 
 // TEM VULNERABILIDADES XSS
-function drawEditClientProfile(User $client, array $passwordErrors = [], string $error): void
+function drawEditClientProfile(User $client): void
 { ?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
-    <?php if (!empty($error)): ?>
-      <div class="message">
-        <div><?= htmlspecialchars($error) ?></div>
-      </div>
-    <?php endif; ?>
+      <div class="message"></div>
 
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
@@ -29,7 +25,7 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
         <button type="button" id="deleteProfilePicBtn" class="delete-button">Delete Profile Picture</button>
       </div>
     </div>
-    <form action="editclientprofile.php" method="POST" enctype="multipart/form-data">
+    <form method="POST" id= 'editprofile-form'>
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= $client->name ?>" required>
 
@@ -50,15 +46,15 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
     <div id="passwordModal" class="modal">
       <div class="modal-content">
         <span class="close" onclick="closePasswordModal()">&times;</span>
-        <h2>Editar Password</h2>
+        <h2>Update Password</h2>
           <div class="password-errors"></div>
-        <form action="editclientprofile.php" method="POST">
-          <label for="new_password">Nova Password:</label>
+        <form id="editpassword-form" method="POST">
+          <label for="new_password">New Password:</label>
           <input type="password" id="new_password" name="new_password" minlength="8" required>
-          <label for="confirm_new_password">Confirmar Nova Password:</label>
+          <label for="confirm_new_password">Confirm New Password:</label>
           <input type="password" id="confirm_new_password" name="confirm_new_password" minlength="8" required>
-          <button type="submit" class="submit-button">Guardar Password</button>
-          <button type="button" class="cancel-btn" onclick="closePasswordModal()">Cancelar</button>
+          <button type="submit" class="submit-button">Update Password</button>
+          <button type="button" class="cancel-btn" onclick="closePasswordModal()">Cancel</button>
         </form>
       </div>
     </div>
@@ -66,15 +62,11 @@ function drawEditClientProfile(User $client, array $passwordErrors = [], string 
   <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 
-function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [], string $error = ""): void
+function drawEditFreelancerProfile(User $freelancer): void
 { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
-    <?php if (!empty($error)): ?>
-      <div class="message">
-        <div><?= $error ?></div>
-      </div>
-    <?php endif; ?>
+      <div class="message"></div>
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
         src="<?= $freelancer->profilePic ? htmlspecialchars($freelancer->profilePic) : "../uploads/default_profile_pic.jpg" ?>"
@@ -113,21 +105,15 @@ function drawEditFreelancerProfile(User $freelancer, array $passwordErrors = [],
     <div id="passwordModal" class="modal">
       <div class="modal-content">
         <span class="close" onclick="closePasswordModal()">&times;</span>
-        <h2>Editar Password</h2>
-        <?php if (!empty($passwordErrors)): ?>
-          <div class="password-errors">
-            <?php foreach ($passwordErrors as $error): ?>
-              <div><?= htmlspecialchars($error) ?></div>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
-        <form action="editfreelancerprofile.php" method="POST">
-          <label for="new_password">Nova Password:</label>
+        <h2>Update Password</h2>
+        <div class="password-errors"></div>
+        <form id="editpassword-form" method="POST">
+          <label for="new_password">New Password:</label>
           <input type="password" id="new_password" name="new_password" minlength="8" required>
-          <label for="confirm_new_password">Confirmar Nova Password:</label>
+          <label for="confirm_new_password">Confirm New Password:</label>
           <input type="password" id="confirm_new_password" name="confirm_new_password" minlength="8" required>
-          <button type="submit" class="submit-button">Guardar Password</button>
-          <button type="button" class="cancel-btn" onclick="closePasswordModal()">Cancelar</button>
+          <button type="submit" class="submit-button">Update Password</button>
+          <button type="button" class="cancel-btn" onclick="closePasswordModal()">Cancel</button>
         </form>
       </div>
     </div>
