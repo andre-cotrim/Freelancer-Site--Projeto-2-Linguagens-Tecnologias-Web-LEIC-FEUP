@@ -194,16 +194,15 @@ class User
     ]);
   }
 
-  public static function deleteUser(PDO $db, int $userId)
+  public static function deleteUser(PDO $db, int $userId) : bool
   {
     $stmt = $db->prepare("DELETE FROM USER WHERE id = ?");
-    $stmt->execute([$userId]);
+    return $stmt->execute([$userId]);
   }
 
-  public static function makeAdmin(PDO $db, int $userId)
-  {
+  public static function makeAdmin(PDO $db, int $userId) : bool{
     $stmt = $db->prepare("UPDATE USER SET type = 2 WHERE id = ?");
-    $stmt->execute([$userId]);
+    return $stmt->execute([$userId]);
   }
 
   public static function getAllUsers(PDO $db): array

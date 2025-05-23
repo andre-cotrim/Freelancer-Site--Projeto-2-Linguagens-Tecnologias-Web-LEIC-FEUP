@@ -15,7 +15,7 @@ class Category
 
   public static function getCategories(PDO $db): array
   {
-    $stmt = $db->query('SELECT * FROM CATEGORY ORDER BY name ASC');
+    $stmt = $db->query('SELECT * FROM CATEGORY ORDER BY id ASC');
     $categories = array();
 
     while ($row = $stmt->fetch()) {
@@ -34,16 +34,14 @@ class Category
     return $row ? $row['name'] : null;
   }
 
-  public static function addCategory(PDO $db, string $category): string
-  {
+  public static function addCategory(PDO $db, string $category): bool{
     $category = trim($category);
-    if ($category === "") return "O nome da categoria não pode ser vazio.";
     $stmt = $db->prepare("INSERT INTO CATEGORY (name) VALUES (?)");
-    try {
-      $stmt->execute([$category]);
-      return "Categoria adicionada!";
-    } catch (PDOException $e) {
-      return "There was an error, please try again.";
-    }
+    return $stmt->execute([$category]);
   }
+
+  public static function deleteCategory(PDO $db, int $categoryId): bool{
+    $stmt = $db->prepare("DELETE FROM CATEGORY WHERE id = ?");
+    return $stmt->execute([$categoryId]);
+}
 }

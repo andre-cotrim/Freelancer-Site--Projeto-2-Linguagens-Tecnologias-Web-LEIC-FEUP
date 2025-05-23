@@ -6,7 +6,6 @@ require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../templates/admin-pages.php');
 require_once(__DIR__ . '/../templates/common-tpl.php');
-require_once(__DIR__ . '/../api/admin-actions.php');
 
 $db = getDatabase();
 $error ="";
@@ -21,21 +20,18 @@ if ($currentUser->type != 2) {
     die('Acesso restrito a administradores.');
 }
 
-$addCategoryMsg = handleAdminActions($db);
-
-$addLanguageMsg = handleAddLanguage($db);
-
 $users = User::getAllUsers($db);
 
-$services = Service::getAllServices($db); //get all services
+$services = Service::getAllServices($db); 
 
 $categories = Category::getCategories($db);
 
 $languages = Language::getAllLanguages($db);
 
 drawHeader("index");
-drawAdminPanel($currentUser, $users, $services, $categories, $languages, $addCategoryMsg, $addLanguageMsg);
+drawAdminPanel($currentUser, $users, $services, $categories, $languages);
 drawFooter();
 ?>
-<script src="/javascript/dynamic-admin-panel.js"></script>
+<script src="/javascript/dynamic-admin-panel.js" defer></script>
+<script src="/javascript/admin-panel.js" defer></script>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

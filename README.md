@@ -17,12 +17,9 @@ kiko:
 
 
 
-
-delete user?
+base de dados para delete user,apagar categorias-> usar on cascade delete
 despromover admins?
 nao poder apagar admins?
-apagar categorias-> usar on cascade delete
-on delete cascade a apagar users?
 
 definir variaveis para css?
 uniformizar css

@@ -103,52 +103,31 @@ function drawAdminServicesTable(array $services)
 ?>
 
 <?php
-function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = '')
+function drawAdminCategoriesTable(array $categories)
 { ?>
     <h2>Add category</h2>
-    <?php if ($addCategoryMsg): ?>
-        <div><?= $addCategoryMsg ?></div>
-    <?php endif; ?>
-    <form method="post">
+    <form method="post" id="add-category">
         <input type="text" name="category" placeholder="New Category" required>
         <button type="submit" name="add_category">Add</button>
     </form>
+    <div class= "message"></div>
     <h3>Categories:</h3>
     <table>
         <tr>
             <th>ID</th>
             <th>Name</th>
+            <th>Action</th>
         </tr>
         <?php foreach ($categories as $cat): ?>
             <tr>
                 <td><?= $cat->id ?></td>
                 <td><?= $cat->name ?></td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
-<?php }
-?>
-<?php
-function drawAdminLanguagesTable(array $languages, string $addLanguageMsg = '')
-{ ?>
-    <h2>Add Language</h2>
-    <?php if ($addLanguageMsg): ?>
-        <div><?= $addLanguageMsg ?></div>
-    <?php endif; ?>
-    <form method="post">
-        <input type="text" name="language" placeholder="New Language" required>
-        <button type="submit" name="add_language">Add</button>
-    </form>
-    <h3>Languages:</h3>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-        </tr>
-        <?php foreach ($languages as $lang): ?>
-            <tr>
-                <td><?= $lang->id ?></td>
-                <td><?= $lang->name ?></td>
+                <td>
+                    <form method="post" class="inline" onsubmit="return confirm('Tens a certeza que queres apagar esta categoria?');">
+                        <input type="hidden" name="category_id" value="<?= $cat->id ?>">
+                        <button type="submit" name="delete_category" class="delete-btn">Delete</button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach; ?>
     </table>
@@ -156,7 +135,39 @@ function drawAdminLanguagesTable(array $languages, string $addLanguageMsg = '')
 ?>
 
 <?php
-function drawAdminPanel(User $currentUser, array $users, array $services, array $categories, array $languages, string $addCategoryMsg = '', string $addLanguageMsg = '')
+function drawAdminLanguagesTable(array $languages)
+{ ?>
+    <h2>Add Language</h2>
+    <form method="post" id="add-language">
+        <input type="text" name="language" placeholder="New Language" required>
+        <button type="submit" name="add_language">Add</button>
+    </form>
+    <div class="message"></div>
+    <h3>Languages:</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+        <?php foreach ($languages as $lang): ?>
+            <tr>
+                <td><?= $lang->id ?></td>
+                <td><?= $lang->name ?></td>
+                <td>
+                    <form method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this language?');">
+                        <input type="hidden" name="language_id" value="<?= $lang->id ?>">
+                        <button type="submit" name="delete_language" class="delete-btn">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+<?php }
+?>
+
+<?php
+function drawAdminPanel(User $currentUser, array $users, array $services, array $categories, array $languages)
 { ?>
 
     <h1>Admin Panel</h1>
@@ -173,12 +184,12 @@ function drawAdminPanel(User $currentUser, array $users, array $services, array 
 
     <button class="accordion">Categories</button>
     <div class="panel">
-        <?php drawAdminCategoriesTable($categories, $addCategoryMsg); ?>
+        <?php drawAdminCategoriesTable($categories); ?>
     </div>
 
     <button class="accordion">Languages</button>
     <div class="panel">
-        <?php drawAdminLanguagesTable($languages, $addLanguageMsg); ?>
+        <?php drawAdminLanguagesTable($languages); ?>
     </div>
 
 <?php }
