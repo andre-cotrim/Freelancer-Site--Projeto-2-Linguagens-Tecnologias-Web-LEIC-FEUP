@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+
+require_once(__DIR__ . '/../classes/review-class.php');
+require_once(__DIR__ . '/../classes/user-class.php');
+require_once(__DIR__ . '/../database/db-connection.php');
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ../pages/orders.php');
+    exit;
+}
+
+$db = getDatabase();
+
+$serviceId = (int)$_POST['service_id'];
+$userId = (int)$_POST['user_id'];
+$orderId = (int)$_POST['order_id'];
+$rating = (int)$_POST['rating'];
+$comment = trim($_POST['comment']);
+
+if ($rating < 1 || $rating > 5 || empty($comment)) {
+    die("Invalid input.");
+}
+
+Review::create($db, $orderId, $serviceId, $userId, $rating, $comment);
+
+$isFreelancer = User::isFreelancer($db, $userId);
+if ($isFreelancer) {
+    header("Location: ../pages/my-orders-freelancers.php");
+} else {
+    header("Location: ../pages/my-orders-clients.php");
+}
+exit;
+?>

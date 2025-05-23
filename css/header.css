@@ -2,18 +2,15 @@
 
 /* Styling the header */
 .main-header {
+    position: relative; /* Add this */
     display: flex;
     align-items: center;
     justify-content: space-between;
     background-color: #333;
     padding: 15px;
+    z-index: 1; /* Helps with stacking */
 }
 
-.sub-header {
-    background-color: #ffffff;
-    padding: 10px 15px;
-    border-top: 1px solid #aaa;
-}
 
 .logo-container {
     display: flex;
@@ -48,7 +45,8 @@ header .search-form {
 
 header .search-input {
     padding: 8px;
-    width: 60%;
+    margin-left: 20px;
+    width: 40%;
     border-radius: 4px;
     border: 1px solid #ccc;
 }
@@ -81,92 +79,86 @@ header .nav-buttons a:hover {
     color: #ffcc00;
 }
 
-/* Category Filter Styles */
-.category-list {
-    list-style: none;
-    padding: 10px;
+.filter-toggle-button {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 1rem 0;
+}
+
+.filter-dropdown-btn {
+  margin-left: 7px;
+  padding: 0.5rem 1rem;
+  background-color: #222;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.filter-options {
+    position: absolute; /* Make it overlay */
+    top: 100%;           /* Place it just below the button */
+    z-index: 10;
+    display: none;
     margin: 0;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 10px;
-    overflow-x: auto;
-    scrollbar-width: none; /* Firefox: hide scrollbar */
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fafafa;
+    width: 250px; /* Optional: set a fixed width */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Optional: better UX */
 }
 
-.category-list::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Edge: hide scrollbar */
+.filter-options {
+  display: none; /* initially hidden */
+  flex-direction: column; /* stack vertically if using flex */
+  gap: 0.5rem; /* optional: spacing between items */
 }
 
-.category-button {
-    white-space: nowrap; 
-    background-color: #444;
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    font-weight: bold;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
+.filter-options label {
+  display: block; /* force full-width vertical stacking */
 }
 
-.category-button:hover {
-    background-color: #ffcc00;
-    color: #333;
+.apply-filters {
+  margin-top: 0.1rem;
+  margin-left: 130px;
+  padding: 0.5rem 1rem;
+  background-color: #222;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
-/* Responsive Styles */
-@media (max-width: 768px) {
-    .main-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.reset-filters {
+  margin-top: 0.1rem;
+  margin-left: 10px;
+  padding: 0.5rem 1rem;
+  background-color: #222;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
 
-    .sub-header {
-        width: 100%;
-        padding: 10px;
-    }
+.reset-filters:hover {
+  background-color: #777;
+}
 
-    .logo-title {
-        font-size: 24px;
-        margin-right: 10px; /* Reduce logo size */
-    }
 
-    .logo {
-        max-width: 80px; /* Reduce the size of the logo */
-    }
-
-    header .search-form {
-        width: 100%;
-        margin-top: 10px;
-        justify-content: flex-start;
-        margin-left: 5px; /* Move search bar 5px to the right */
-    }
-
-    header .search-input {
-        width: 70%;
-    }
-
-    header .nav-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-top: 10px;
-    }
-
-    header .nav-buttons a {
-        margin-left: 0;
-        margin-bottom: 10px;
-    }
-
-    .category-list {
-        flex-wrap: nowrap; /* Keep horizontal scrolling */
-        overflow-x: auto; /* Keep horizontal scroll */
-    }
-
-    .category-button {
-        font-size: 14px;
-        padding: 8px 15px;
-    }
+.filter-wrapper {
+  position: relative;
+  display: inline-block;
 }
 
 @media (max-width: 480px) {
@@ -180,11 +172,6 @@ header .nav-buttons a:hover {
 
     header .search-button {
         width: 20%;
-    }
-
-    .category-button {
-        font-size: 12px;
-        padding: 6px 12px;
     }
 
     header .nav-buttons {

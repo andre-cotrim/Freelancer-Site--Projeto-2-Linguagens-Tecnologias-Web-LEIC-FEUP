@@ -11,6 +11,7 @@ session_start();
 
 $message = "";
 $type = "error";
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
 if (isset($_SESSION['register_success']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $message = "✅ Account created successfully! You can now log in.";
@@ -38,7 +39,7 @@ try {
     $message = "There was an error, please try again.";
 }
 
-drawHeader("index");
+drawHeader($filename);
 drawLogin($message,$type);
 drawFooter();
 ?>

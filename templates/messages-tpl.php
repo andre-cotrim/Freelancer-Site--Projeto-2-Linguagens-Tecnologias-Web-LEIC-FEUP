@@ -8,6 +8,7 @@ require_once(__DIR__ . '/../classes/messages-class.php');
     $contacts = Message::getRecentContacts($db, $userId);
     $messages = $contactId !== null ? Message::getConversation($db, $userId, $contactId, 100) : [];
 ?>
+<link rel="stylesheet" href="../../css/messages.css">
 <main>
     <div class="messages-container">
         <aside class="contact-list">

@@ -1,36 +1,35 @@
 <?php
-  declare(strict_types = 1);
+declare(strict_types = 1);
+session_start();
 
-  session_start();
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
-  $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/category-class.php');
+require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../templates/category-tpl.php');
+require_once(__DIR__ . '/../templates/service-tpl.php');
 
-  require_once(__DIR__ . '/../database/db-connection.php');
-  require_once(__DIR__ . '/../classes/category-class.php');
-  require_once(__DIR__ . '/../classes/service-class.php');
-  require_once(__DIR__ . '/../templates/common-tpl.php');
-  require_once(__DIR__ . '/../templates/category-tpl.php');
-  require_once(__DIR__ . '/../templates/service-tpl.php');
+$db = getDatabase();
 
+$orderBy = $_GET['orderBy'] ?? null;
+$orderDir = $_GET['orderDir'] ?? 'asc';
 
-  $db = getDatabase();
+$categoryIds = isset($_GET['category']) ? array_map('intval', $_GET['category']) : [];
+$languageIds = isset($_GET['language']) ? array_map('intval', $_GET['language']) : [];
 
-  $categoryId = isset($_POST['category_id']) ? (int)$_POST['category_id'] : 0;
+$searchText = $_GET['search'] ?? null;
 
-  $searchText = isset($_GET['search']) ? $_GET['search'] : null;
+$page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+$limit = 16;
+$offset = ($page - 1) * $limit;
 
-  $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
-  $limit = 18;
-  $offset = ($page - 1) * $limit;
+$totalServices = Service::countFilteredServices($db, $categoryIds, $languageIds, $searchText);
+$services = Service::getFilteredServices($db, $categoryIds, $languageIds, $searchText, $limit, $offset, $orderBy, $orderDir);
+$totalPages = (int)ceil($totalServices / $limit);
 
-  $totalServices = Service::countFilteredServices($db, $categoryId, $searchText);
-
-  $services = Service::getFilteredServices($db, $categoryId, $searchText,$limit, $offset);
-
-  $totalPages = (int)ceil($totalServices / $limit);
-
-  drawHeader($filename);
-  drawServices($services, $page, $limit, $totalPages);
-
-  drawFooter();
+drawHeader($filename);
+drawServices($services, $page, $limit, $totalPages);
+drawFooter();
 ?>
