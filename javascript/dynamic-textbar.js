@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const textarea = document.querySelector('.send-message-form textarea');
+    if (!textarea) return;
 
     textarea.addEventListener('input', () => {
         textarea.style.height = 'auto';

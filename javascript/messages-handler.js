@@ -79,6 +79,8 @@ form?.addEventListener('submit', async (e) => {
         textarea.dispatchEvent(new Event('input'));
         fetchMessages();
         document.getElementById('messageFileInput').value = '';
+    } else {
+        alert('An error occurred while sending the message.');
     }
 });
 
