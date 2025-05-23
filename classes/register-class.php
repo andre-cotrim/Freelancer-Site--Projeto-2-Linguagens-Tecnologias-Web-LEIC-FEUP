@@ -71,16 +71,23 @@ class Register{
     return $stmt->fetchColumn() > 0;
     }
 
-    public static function getUserById(PDO $db, int $id): ?Register {
-        $stmt = $db->prepare("SELECT * FROM USER WHERE id = :id");
-        $stmt->bindParam(':id', $id);
-        $stmt->execute();
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($user) {
-            return new Register((int)$user['id'], $user['name'], $user['surname'], $user['email'], "", "");
+    public static function createUserfromRegister(PDO $db, ?string $message, string $name, string $username, string $email, string $password): void {
+        header('Content-Type: application/json');
+        if ($message === null) {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            User::createUser($db, $name, $username, $email, $hashedPassword);
+            echo json_encode([
+                "success" => true,
+                "message" => "✅ Registration successful! Redirecting to login..."
+            ]);
+            exit();
+        } else {
+            echo json_encode([
+                "success" => false,
+                "message" => $message
+            ]);
+            exit();
         }
-        return null;
-    }
+}
 }
 ?>

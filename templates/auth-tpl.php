@@ -20,7 +20,7 @@
   </form>
 <?php }
 
- function drawRegister(string $message = ""): void { ?>
+ function drawRegister(): void { ?>
     <h1>Welcome! Create your account to get started</h1>
 
   <div class="form-wrapper">
@@ -47,11 +47,6 @@
         <a href="../pages/login.php" class="link">I have account already</a>
       </fieldset>
     </form>
-
-    <?php if (!empty($message)): ?>
-      <div class="message <?= strpos($message, 'success') !== false ? 'success' : 'error' ?>">
-        <?= $message ?>
-      </div>
-    <?php endif; ?>
+      <div class="message"></div>
   </div>
 <?php } ?>

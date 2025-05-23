@@ -31,7 +31,6 @@ document.querySelector('.auth-form').addEventListener('submit', async function(e
             messageElement.className = "message error";
         }
    } catch (error) {
-        console.error("Erro na requisição:", error);
         messageElement.textContent = "Internal server error.";
         messageElement.className = "message error";
     }

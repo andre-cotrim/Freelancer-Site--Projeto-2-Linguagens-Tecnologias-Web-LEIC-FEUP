@@ -8,28 +8,19 @@ require_once(__DIR__ . '/../api/get-login.php');
 $pdo = getDatabase();
 session_start();
 
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 $message = "";
 $type = "error";
 
-if (isset($_SESSION['register_success'])) {
-    $message = "✅ Account created successfully! You can now log in.";
-    $type = "success";
-    unset($_SESSION['register_success']);
-}
-
-try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
         getLogin($pdo, $email, $password);
     }
-} catch (PDOException $e) {
-    http_response_code(500);
-    echo json_encode([
-        "success" => false,
-        "message" => "Internal server error."
-    ]);
-} 
+
 
 drawHeader("index");
 drawLogin($message,$type);
