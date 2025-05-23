@@ -45,3 +45,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 drawHeader($filename);
 drawRegister($message);
 drawFooter();
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

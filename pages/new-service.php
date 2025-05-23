@@ -23,3 +23,4 @@ drawNewServiceForm($db);
 drawFooter();
 ?>
 <link rel="stylesheet" href="../css/service-form.css">
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

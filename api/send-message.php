@@ -25,6 +25,15 @@ if (!isset($_SESSION['user_id'], $_POST['receiver_id'], $_POST['message'], $_FIL
   exit;
 }
 
+$data = json_decode(file_get_contents('php://input'), true);
+
+// Check CSRF token
+if (!isset($data['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $data['csrf_token'])) {
+    // Use hash_equals for timing-attack safe comparison
+    echo json_encode(['success' => false, 'error' => 'Invalid CSRF token']);
+    exit;
+}
+
 $userId = (int)$_SESSION['user_id'];
 $receiverId = (int)$_POST['receiver_id'];
 $content = trim($_POST['message']);

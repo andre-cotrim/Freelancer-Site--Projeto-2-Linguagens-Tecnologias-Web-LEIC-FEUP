@@ -9,6 +9,7 @@ document.getElementById('profile_picture').addEventListener('change', function (
   // Create FormData and append the file
   const formData = new FormData();
   formData.append('profile_image', file);
+  formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
   fetch('/api/update-profile-picture.php', {
     method: 'POST',
@@ -41,7 +42,8 @@ document.getElementById('deleteProfilePicBtn').addEventListener('click', functio
   uploadMessage.textContent = ''; // clear old messages
   fetch('../api/update-profile-picture.php', {
     method: 'POST',
-    credentials: 'include' // include session cookie
+    credentials: 'include', // include session cookie
+    body: JSON.stringify({csrf_token: document.getElementById('csrf-token')?.value || ''})
   })
     .then(response => response.json())
     .then(data => {

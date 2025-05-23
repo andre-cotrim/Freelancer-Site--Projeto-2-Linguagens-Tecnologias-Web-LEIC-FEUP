@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const formData = new FormData(form);
             formData.append('service_id', form.dataset.serviceId);
             formData.append('selected_languages', JSON.stringify(selectedLanguages));
+            formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
             try {
                 const response = await fetch('../api/update-service.php', {
@@ -45,6 +46,7 @@ document.getElementById('servicePhotoInput').addEventListener('change', function
 
     formData.append('service_image', fileInput.files[0]);
     formData.append('service_id', serviceId);  // make sure your PHP endpoint expects this
+    formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
     fetch('../api/update-service-picture.php', {
         method: 'POST',
@@ -70,6 +72,7 @@ document.getElementById('deleteServicePhotoBtn').addEventListener('click', funct
     const formData = new FormData();
     formData.append('service_id', serviceId);
     // Do not include the image file -> deletion is triggered
+    formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
     fetch('../api/update-service-picture.php', {
         method: 'POST',

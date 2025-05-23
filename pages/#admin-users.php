@@ -52,3 +52,5 @@ $users = User::arrayToUsers($usersArray);       //isto nao existe?!?!
 $currentUser = User::getUserById($db, $userId);
 drawHeader("index");
 drawAdminUsersTable($users, $currentUser);
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

@@ -31,3 +31,4 @@ drawClientProfile($client);
 drawFooter();
 ?>
 <script src="../javascript/profile-tab.js" defer></script>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

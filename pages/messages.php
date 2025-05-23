@@ -34,3 +34,5 @@ if ($userId && $contactId && $orderComment !== '') {
 drawHeader($filename);
 drawMessages($db, $userId, $contactId);
 drawFooter();
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

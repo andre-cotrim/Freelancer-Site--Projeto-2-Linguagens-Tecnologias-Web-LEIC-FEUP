@@ -16,6 +16,13 @@ if (!isset($_POST['service_id'], $_POST['service_language'], $_SESSION['user_id'
     exit;
 }
 
+if (!isset($_POST['csrf_token'], $_SESSION['csrf_token']) ||
+    !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+    http_response_code(403);
+    echo "Invalid CSRF token.";
+    exit;
+}
+
 $db = getDatabase();
 
 $buyerId        = (int)$_SESSION['user_id'];

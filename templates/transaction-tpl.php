@@ -38,6 +38,7 @@ function drawTransactionForm(): void
             <p><strong>Service:</strong> <?= htmlspecialchars($service->description) ?></p>
         </div>
         <form method="post" action="../api/create-order.php">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
             <input type="hidden" name="service_id" value="<?= $service->id ?>">
 
             <label for="service_language">Select Language:</label><br>
