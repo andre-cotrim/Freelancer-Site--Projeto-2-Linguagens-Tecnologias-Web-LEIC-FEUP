@@ -15,27 +15,19 @@ kiko:
 - [ ] corrigir navbars certas nas paginas **-> ????? todas as navbars estam corretas menos nas páginas "Admin Services, Admin Users e Profile" presumo que o problem n seja da navbar :/**  
   
 
-andre:
-Admin:
-Introduce new service categories and ->other pertinent entities.<-
-admin profile
 
 
-security
-definir variaveis para css?
 
 delete user?
-confirmar todas as navbars
-uniformizar css
-index to style (f2)
-
 despromover admins?
 nao poder apagar admins?
-admin esta a desenhar perfil user...
-definir imagens de fundo e imagens overall site
 apagar categorias-> usar on cascade delete
 on delete cascade a apagar users?
-client public?
+
+definir variaveis para css?
+uniformizar css
+css dinamico
+definir imagens de fundo e imagens overall site
 repopular totalmente base de dados e finalizar database.sql
 ver se nos serviços, orders, ... aparecem detalhes que queremos
 retirar todos as unidades px
