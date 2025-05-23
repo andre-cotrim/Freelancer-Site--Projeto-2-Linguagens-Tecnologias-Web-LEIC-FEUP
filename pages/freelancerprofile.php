@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+session_start();
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
@@ -8,7 +9,7 @@ require_once(__DIR__ . '/../templates/profile-tpl.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 
-session_start();
+
 $db = getDatabase();
 
 // Obter o id do freelancer por GET
