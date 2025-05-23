@@ -5,10 +5,10 @@ require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 session_start();
 
-function drawLogin(string $message = "", string $type = "error"): void
+function drawLogin(): void
 { ?>
   <h1>Welcome Back!</h1>
-  <form action="login.php" method="POST" class="auth-form">
+  <form method="POST" class="auth-form">
     <fieldset>
       <legend>Login</legend>
       <label for="email">Email</label>
@@ -16,12 +16,7 @@ function drawLogin(string $message = "", string $type = "error"): void
       <label for="password">Password</label>
       <input type="password" id="password" name="password" required>
       <button type="submit" class="submit-auth">Login</button>
-      <div class="message <?= $type ?>"><?= $message ?></div>
-      <?php if (!empty($message)): ?>
-        <div class="message <?= $type ?>">
-          <?= $message ?>
-        </div>
-      <?php endif; ?>
+      <div class="message"></div>
       <a href="../pages/register.php" class="link">Dont have account yet</a>
     </fieldset>
   </form>
@@ -32,7 +27,7 @@ function drawLogin(string $message = "", string $type = "error"): void
 
   <div class="form-wrapper">
     <!-- Formulário -->
-    <form action="register.php" method="POST" class="auth-form">
+    <form method="POST" class="auth-form">
       <fieldset>
         <legend>Register</legend>
         <label for="name">Name</label>

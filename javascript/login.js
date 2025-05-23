@@ -9,8 +9,8 @@ document.querySelector('.auth-form').addEventListener('submit', async function(e
     formData.append("password", password);
 
     try {
-    const response = await fetch("/pages/login.php", {
-      method: "POST",
+    const response = await fetch("/api/login.php", {
+        method: "POST",
         body: formData
     });
 
@@ -18,15 +18,14 @@ document.querySelector('.auth-form').addEventListener('submit', async function(e
     const messageElement = document.querySelector('.message');
 
 
-    if (response.ok) {
-            // Exibe mensagem de sucesso e redireciona
+    if (result.success) {
             messageElement.textContent = result.message;
             messageElement.className = "message success";
             setTimeout(() => {
                 window.location.href = "/index.php";
             }, 1000);
         } else {
-            // Exibe mensagem de erro
+
             messageElement.textContent = result.message;
             messageElement.className = "message error";
         }
