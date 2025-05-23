@@ -27,10 +27,8 @@ try {
     exit;
 }
 
-drawHeader('index');
+drawHeader('index',[],["my-services"]);
 ?>
-
-<link rel="stylesheet" href="../css/my-services.css">
 
 
 <h2 class="services-title">My Available Services</h2>

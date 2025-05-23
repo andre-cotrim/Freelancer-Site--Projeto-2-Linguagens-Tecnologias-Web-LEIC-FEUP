@@ -43,10 +43,8 @@ try {
     exit;
 }
 
-drawHeader('index');
+drawHeader('index',["editprofile"],["service-form"]);
 drawEditServiceForm($db, $service);
 drawFooter(); 
 ?>
-<script src="/javascript/editprofile.js" defer></script>
-<link rel="stylesheet" href="../css/service-form.css">
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

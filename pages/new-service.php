@@ -18,7 +18,7 @@ if (!(User::isFreelancer($db, $_SESSION['user_id']) || User::isAdmin($db, $_SESS
     header("Location: client.php");
     exit();
 }
-drawHeader("index");
+drawHeader("index",[],["service"]);
 drawNewServiceForm($db);
 drawFooter();
 ?>

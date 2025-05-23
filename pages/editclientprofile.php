@@ -37,10 +37,8 @@ if (!isset($_SESSION['user_id'])) {
         }
     } 
 
-drawHeader("index");
+drawHeader("index",["edit-profile"],["edit-profile"]);
 drawEditClientProfile($client, $error);
 drawFooter();
 ?>
-<script src="../javascript/edit-profile.js" defer></script>
-<link rel="stylesheet" href="../css/edit-profile.css">
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

@@ -35,10 +35,9 @@ try {
   exit();
 }
 
-drawHeader('index');
+drawHeader('index',["my-orders-freelancers"]);
 ?>
 
-<script src="/../javascript/my-orders-freelancers.js" defer></script>
 <link rel="stylesheet" href="../css/my-orders-freelancers.css">
 
 <div class="toggle-switch">

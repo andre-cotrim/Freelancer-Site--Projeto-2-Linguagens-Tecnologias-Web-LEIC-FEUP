@@ -14,9 +14,8 @@ $message = "";
 $type = "error";
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
-drawHeader($filename);
+drawHeader($filename, ["login"]);
 drawLogin($message, $type);
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
-<script src="/javascript/login.js" defer></script>

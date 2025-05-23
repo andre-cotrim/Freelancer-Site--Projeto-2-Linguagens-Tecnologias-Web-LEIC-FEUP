@@ -26,10 +26,9 @@ if (isset($_SESSION['user_id'])) {
 $freelancer = User::getUserById($db, $freelancerId);
 
 
-drawHeader("index");
+drawHeader("index",["profile-tab"]);
 $services = Service::getServicesByProviderId($db, $freelancerId);
 drawFreelancerProfile($freelancer, $services, $currentUser);
 drawFooter();
 ?>
-<script src="../javascript/profile-tab.js" defer></script>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

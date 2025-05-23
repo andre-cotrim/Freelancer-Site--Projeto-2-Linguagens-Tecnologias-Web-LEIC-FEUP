@@ -32,11 +32,9 @@ try {
     exit();
 }
 
-drawHeader('index');
+drawHeader('index',["my-orders-clients"],["my-orders-clients"]);
 ?>
 
-<script src="/../javascript/my-orders-clients.js" defer></script>
-<link rel="stylesheet" href="../css/my-orders-clients.css">
 
 <form action="index.php" method="get" class="new-order-container">
     <button type="submit">New Order</button>

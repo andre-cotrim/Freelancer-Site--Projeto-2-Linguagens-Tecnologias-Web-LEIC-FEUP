@@ -29,10 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 $message = null;
-//$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 drawHeader("index");
 drawBecomeFreelancerForm(); //tirar fieldset ou form
 drawFooter();
 ?>
-
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

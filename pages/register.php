@@ -11,9 +11,8 @@ $db = getDatabase();
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
 
-drawHeader($filename); 
+drawHeader($filename,["register"]); 
 drawRegister();
 drawFooter();
 ?>
-<script src="/javascript/register.js" defer></script>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

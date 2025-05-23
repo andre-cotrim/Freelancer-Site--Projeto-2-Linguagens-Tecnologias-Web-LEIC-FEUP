@@ -512,7 +512,7 @@ profile-card a:hover {
 .service-card-profile {
   background-color: #f9f9f9;
   border-radius: 0.75rem;
-  /*  padding: 5rem; */
+  padding: 3rem; 
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 

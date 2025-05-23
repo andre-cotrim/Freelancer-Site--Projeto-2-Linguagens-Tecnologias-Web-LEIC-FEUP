@@ -28,10 +28,8 @@ $categories = Category::getCategories($db);
 
 $languages = Language::getAllLanguages($db);
 
-drawHeader("index");
+drawHeader("index", ["dynamic-admin-panel","admin-panel"]);
 drawAdminPanel($currentUser, $users, $services, $categories, $languages);
 drawFooter();
 ?>
-<script src="/javascript/dynamic-admin-panel.js" defer></script>
-<script src="/javascript/admin-panel.js" defer></script>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

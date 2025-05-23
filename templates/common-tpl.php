@@ -19,7 +19,7 @@ if ($userIsLoggedIn) {
 }
 ?>
 
-<?php function drawHeader(string $filename): void
+<?php function drawHeader(string $filename, array $scripts = null, array $styles = null): void
 {
   global $userIsLoggedIn;
   global $userIsFreelancer;
@@ -34,6 +34,19 @@ if ($userIsLoggedIn) {
     <link rel="stylesheet" href="../../css/header.css">
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/footer.css">
+
+    <?php if ($styles): ?>
+    <?php foreach ($styles as $style): ?>
+      <link rel="stylesheet" href="<?= '../css/' . trim($style) . '.css' ?>">
+    <?php endforeach; ?>
+    <?php endif; ?>
+
+    <?php if ($scripts): ?>
+    <?php foreach ($scripts as $script): ?>
+      <script src="<?= '../javascript/' . trim($script) . '.js' ?>" defer></script>
+    <?php endforeach; ?>
+    <?php endif; ?>
+
   </head>
 
   <body>

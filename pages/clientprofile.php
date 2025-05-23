@@ -35,9 +35,8 @@ if (!$client) {
     die("Error: Client not found.");
 }
 
-drawHeader("index");
+drawHeader("index",["rofile-tab"]);
 drawClientProfile($client, $currentUser);
 drawFooter();
 ?>
-<script src="../javascript/profile-tab.js" defer></script>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

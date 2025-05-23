@@ -48,12 +48,9 @@ try {
     die("There was an error, please try again.");
 }
 
-drawHeader("index");
+drawHeader("index",["edit-profile"],["edit-profile"]);
 drawEditFreelancerProfile($freelancer, $passwordErrors, $error);
 drawFooter();
 ?>
-
-<script src="../javascript/edit-profile.js" defer></script>
 <!-- falta editar fuso horario -->
-<link rel="stylesheet" href="../css/edit-profile.css">
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

@@ -118,7 +118,6 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
       </p>
     </div>
 
-    <!-- confirmar -->
     <div id="services" class="tab-content">
       <?php if (empty($services)): ?>
         <p>No Services</p>
