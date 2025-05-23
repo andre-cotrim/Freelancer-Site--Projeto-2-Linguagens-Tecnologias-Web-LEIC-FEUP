@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 session_start();
 
@@ -24,7 +23,7 @@ if (isset($_SESSION['user_id'])) {
     $currentUser = User::getUserById($db, (int)$_SESSION['user_id']);
 }
 
-    $freelancer = User::getUserById($db, $freelancerId);
+$freelancer = User::getUserById($db, $freelancerId);
 
 
 drawHeader("index");
