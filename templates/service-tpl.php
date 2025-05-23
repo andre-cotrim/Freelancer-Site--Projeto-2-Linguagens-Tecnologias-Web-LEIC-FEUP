@@ -9,8 +9,7 @@ require_once(__DIR__ . '/../classes/language-class.php');
 require_once(__DIR__ . '/../classes/review-class.php');
 ?>
 
-<?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void
-{ ?>
+<?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void { ?>    
     <main>
         <h2 class="services-title">Services</h2>
         <!-- No results container (used for dynamic JS rendering too) -->
@@ -77,7 +76,7 @@ require_once(__DIR__ . '/../classes/review-class.php');
                 <div class="provider-profile">
                     <figure class="profile-pic-container">
                         <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId))) ?>" class="profile-link">
-                            <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
+                            <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic">
                         </a>
                     </figure>
                     <div class="profile-details">
@@ -106,7 +105,7 @@ require_once(__DIR__ . '/../classes/review-class.php');
                         <p><strong>Languages:</strong> <?= htmlspecialchars(implode(', ', $service->languageNames)) ?></p>
                         <?php if ($service->imagePath): ?>
                             <p><strong>Preview:</strong><br>
-                                <img src="<?= htmlspecialchars($service->imagePath) ?>" alt="Service image" class="service-image" />
+                                <img src="<?= htmlspecialchars($service->imagePath) ?>" alt="Service image" class="service-image">
                             </p>
                         <?php endif; ?>
                     </div>

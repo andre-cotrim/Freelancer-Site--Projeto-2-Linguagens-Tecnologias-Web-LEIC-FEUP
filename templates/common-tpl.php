@@ -25,7 +25,8 @@ if ($userIsLoggedIn) {
   global $userIsFreelancer;
   global $userIsAdmin;
 ?>
-
+  <!DOCTYPE html>
+  <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,6 +35,8 @@ if ($userIsLoggedIn) {
     <link rel="stylesheet" href="../../css/header.css">
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/footer.css">
+    <script src="../../javascript/search-filter-results.js" defer></script>
+    <script src="../../javascript/interactive-filters.js" defer></script>
   </head>
 
   <body>
@@ -163,9 +166,6 @@ if ($userIsLoggedIn) {
 
   <?php function drawFooter(): void
   { ?>
-    <script src="../../javascript/search-filter-results.js" defer></script>
-    <script src="../../javascript/interactive-filters.js" defer></script>
-  </body>
   <footer class="site-footer">
     <div class="footer-logo-container">
       <img src="../uploads/logo.jpg" alt="Logo" class="footer-logo">
@@ -173,4 +173,6 @@ if ($userIsLoggedIn) {
     <div class="footer-center">@Writerr</div>
     <div class="footer-right">Contact Information: writerr@is.easy</div>
   </footer>
+  </body>
+  </html>
 <?php } ?>
