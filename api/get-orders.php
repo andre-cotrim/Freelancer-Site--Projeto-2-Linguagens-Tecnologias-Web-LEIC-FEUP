@@ -19,6 +19,14 @@ if (empty($_SESSION['user_id'])) {
 
 /* ---------- 2.  Read JSON body ---------- */
 $input = json_decode(file_get_contents('php://input'), true);
+
+// Check CSRF token
+if (!isset($input['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $input['csrf_token'])) {
+    // Use hash_equals for timing-attack safe comparison
+    echo json_encode(['success' => false, 'error' => 'Invalid CSRF token']);
+    exit;
+}
+
 if (empty($input['type'])) {
     http_response_code(400);                       // Bad Request
     echo json_encode(['success' => false, 'error' => 'Missing type']);

@@ -67,3 +67,5 @@ $categories = Category::arrayToCategories($categoriesArray); // isto nao existe?
 drawHeader("index");
 drawAdminServicesTable($services, $search);
 drawAdminCategoriesTable($categories, $addCategoryMsg);
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

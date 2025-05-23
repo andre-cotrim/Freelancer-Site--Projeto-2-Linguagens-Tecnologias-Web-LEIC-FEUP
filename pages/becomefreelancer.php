@@ -32,3 +32,6 @@ $message = null;
 drawHeader("index");
 drawBecomeFreelancerForm(); //tirar fieldset ou form
 drawFooter();
+?>
+
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

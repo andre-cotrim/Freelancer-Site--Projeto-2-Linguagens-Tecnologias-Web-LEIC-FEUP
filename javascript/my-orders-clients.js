@@ -31,7 +31,7 @@ function handleCancel(button) {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ order_id: orderId })
+    body: JSON.stringify({ order_id: orderId, csrf_token: document.getElementById('csrf-token')?.value || '' })
   })
     .then(response => response.json())
     .then(json => {

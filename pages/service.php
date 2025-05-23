@@ -26,3 +26,5 @@ $avgRating = Review::getAverageRating($db, $service->id);
 drawHeader($filename);
 drawService($service, $provider, $reviews, $avgRating);
 drawFooter();
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

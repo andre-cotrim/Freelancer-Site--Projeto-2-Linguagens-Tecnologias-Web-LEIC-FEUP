@@ -34,4 +34,4 @@ drawRegister();
 drawFooter();
 ?>
 <script src="/javascript/register.js"></script>
-
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

@@ -26,3 +26,5 @@ $service = Service::getService($db, $order->serviceId);
 drawHeader("review");
 drawReviewForm($service, $order);
 drawFooter();
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

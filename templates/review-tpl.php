@@ -13,6 +13,7 @@ function drawReviewForm(Service $service, Order $order): void
         <section id="review-form">
             <h2>Leave a Review for: <?= htmlspecialchars($service->providerName) ?></h2>
             <form method="post" action="../api/submit-review.php">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                 <input type="hidden" name="order_id" value="<?= $order->id ?>">
                 <input type="hidden" name="service_id" value="<?= $order->serviceId ?>">
                 <input type="hidden" name="user_id" value="<?= $_SESSION['user_id'] ?? 0 ?>">

@@ -5,7 +5,7 @@ document.querySelectorAll('.delete-service-btn').forEach(function (btn) {
         fetch('../api/delete-service.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id: serviceId }),
+            body: JSON.stringify({ id: serviceId, csrf_token: document.getElementById('csrf-token')?.value || '' }),
             credentials: 'same-origin'
         })
             .then(r => r.json())

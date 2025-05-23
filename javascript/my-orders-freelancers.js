@@ -66,7 +66,7 @@ function handleCancel(button) {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ order_id: orderId })
+    body: JSON.stringify({ order_id: orderId, csrf_token: document.getElementById('csrf-token')?.value || '' })
   })
     .then(response => response.json())
     .then(json => {
@@ -197,11 +197,13 @@ async function handleComplete(event) {
     // Prepare form data
     const formData = new FormData();
     formData.append('orderId', orderId);
+    formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
     const messageFormData = new FormData();
     messageFormData.append('message', messageInput.value);
     messageFormData.append('receiver_id', clientId);
     messageFormData.append('file', file);
+    messageFormData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
     const messageRes = await fetch('../api/send-message.php', {
       method: 'POST',
@@ -293,7 +295,7 @@ function handleAccept(button) {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ order_id: orderId })
+    body: JSON.stringify({ order_id: orderId, csrf_token: document.getElementById('csrf-token')?.value || '' })
   })
     .then(response => response.json())
     .then(json => {
@@ -352,7 +354,7 @@ function handleReject(button) {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ order_id: orderId })
+    body: JSON.stringify({ order_id: orderId, csrf_token: document.getElementById('csrf-token')?.value || '' })
   })
     .then(response => response.json())
     .then(json => {
@@ -506,7 +508,7 @@ function fetchOrders(type) {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ type })
+        body: JSON.stringify({ type , csrf_token: document.getElementById('csrf-token')?.value || '' })
     })
     .then(res => res.json())
     .then(data => {

@@ -17,7 +17,7 @@ function handleAcceptRequest(button) {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ request_id: requestId })
+    body: JSON.stringify({ request_id: requestId, csrf_token: document.getElementById('csrf-token')?.value || ''})
   })
     .then(response => response.json())
     .then(json => {
@@ -43,7 +43,7 @@ function handleRejectRequest(button) {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ request_id: requestId })
+    body: JSON.stringify({ request_id: requestId, csrf_token: document.getElementById('csrf-token')?.value || '' })
   })
     .then(response => response.json())
     .then(json => {

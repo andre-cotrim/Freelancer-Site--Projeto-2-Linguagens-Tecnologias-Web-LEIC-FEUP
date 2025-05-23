@@ -15,3 +15,5 @@ $db = getDatabase();
 drawHeader($filename); // temporary header name, should be changed to $filename but i dont have a css for in the moment
 drawRequests(array());
 drawFooter();
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

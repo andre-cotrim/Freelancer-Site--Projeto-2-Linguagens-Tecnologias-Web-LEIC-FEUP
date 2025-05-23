@@ -63,6 +63,16 @@ if (!isset($_SESSION['user_id'])) {
     echo json_encode(['success' => false, 'message' => 'Unauthorized']);
     exit();
 }
+
+$data = json_decode(file_get_contents('php://input'), true);
+
+// Check CSRF token
+if (!isset($data['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $data['csrf_token'])) {
+    // Use hash_equals for timing-attack safe comparison
+    echo json_encode(['success' => false, 'error' => 'Invalid CSRF token']);
+    exit;
+}
+
 try {
     $db = getDatabase();
 

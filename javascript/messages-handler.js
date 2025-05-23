@@ -52,7 +52,7 @@ async function fetchMessages() {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ contact_id: contactId })
+        body: JSON.stringify({ contact_id: contactId, csrf_token: document.getElementById('csrf-token')?.value || '' })
     });
 
     const data = await res.json();
@@ -69,6 +69,7 @@ form?.addEventListener('submit', async (e) => {
         return;
     }
     const formData = new FormData(form);
+    formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
     const res = await fetch('../api/send-message.php', {
         method: 'POST',
         body: formData,

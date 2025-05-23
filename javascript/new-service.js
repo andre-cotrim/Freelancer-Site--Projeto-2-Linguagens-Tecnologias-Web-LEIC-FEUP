@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const formData = new FormData(form);
             formData.append('selected_languages', JSON.stringify(selectedLanguages));
             formData.append('image', uploadPath);
+            formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
             try {
                 const response = await fetch('../api/add-service.php', {
@@ -53,6 +54,7 @@ document.getElementById('servicePhotoInput').addEventListener('change', function
     let uploadPath = match ? match[0] : '';
     uploadPath = '..' + uploadPath;
     formData.append('current_image', uploadPath);
+    formData.append('csrf_token' , document.getElementById('csrf-token')?.value || '');
 
 
     fetch('../api/update-new-service-pic.php', {
@@ -81,6 +83,7 @@ document.getElementById('deleteServicePhotoBtn').addEventListener('click', funct
     let uploadPath = match ? match[0] : '';
     uploadPath = '..' + uploadPath;
     formData.append('current_image', uploadPath);
+    formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
 
     fetch('../api/update-new-service-pic.php', {
         method: 'POST',
