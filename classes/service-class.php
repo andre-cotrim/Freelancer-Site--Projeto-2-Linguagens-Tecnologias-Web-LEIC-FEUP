@@ -1,12 +1,14 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/category-class.php');
 require_once(__DIR__ . '/../classes/language-class.php');
 require_once(__DIR__ . '/../functions/image-handler.php');
 
-class Service {
+class Service
+{
     public int $id;
     public string $description;
     public int $category;
@@ -21,9 +23,19 @@ class Service {
     public array $languageNames = [];
 
     public function __construct(
-        int $id, string $description, int $category, string $categoryName, float $price, int $maxDeliveryTimeDays, 
-        int $minDeliveryTimeDays, ?string $imagePath, int $providerId, ?string $providerName, array $languageIds = [], array $languageNames = []) 
-    {
+        int $id,
+        string $description,
+        int $category,
+        string $categoryName,
+        float $price,
+        int $maxDeliveryTimeDays,
+        int $minDeliveryTimeDays,
+        ?string $imagePath,
+        int $providerId,
+        ?string $providerName,
+        array $languageIds = [],
+        array $languageNames = []
+    ) {
         $this->id = $id;
         $this->description = $description;
         $this->category = $category;
@@ -33,23 +45,25 @@ class Service {
         $this->minDeliveryTimeDays = $minDeliveryTimeDays;
         $this->imagePath = $imagePath;
         $this->providerId = $providerId;
-        $this->providerName = $providerName; 
+        $this->providerName = $providerName;
         $this->languageIds = $languageIds;
         $this->languageNames = $languageNames;
     }
 
-    public static function getDescription(PDO $db, int $id): ?string {
+    public static function getDescription(PDO $db, int $id): ?string
+    {
         $stmt = $db->prepare('SELECT description FROM SERVICE WHERE id = ?');
         $stmt->execute([$id]);
         $row = $stmt->fetch();
         return $row ? $row['description'] : null;
     }
 
-    public static function getServicesByProviderId(PDO $db, int $providerId): array {
+    public static function getServicesByProviderId(PDO $db, int $providerId): array
+    {
         $stmt = $db->query('SELECT * FROM SERVICE WHERE provider_id = ?');
         $stmt->execute([$providerId]);
         $services = array();
-        
+
         while ($row = $stmt->fetch()) {
             $providerName = User::name($db, (int) $row['provider_id']);
             $categoryName = Category::name($db, (int)$row['category']);
@@ -58,7 +72,7 @@ class Service {
             foreach ($languageIds as $languageId) {
                 $languageNames[] = Language::name($db, $languageId);
             }
-            
+
             $services[] = new Service(
                 (int) $row['id'],
                 $row['description'],
@@ -74,11 +88,12 @@ class Service {
                 $languageNames
             );
         }
-    
+
         return $services;
     }
-    
-    public static function getService(PDO $db, int $id): ?Service {
+
+    public static function getService(PDO $db, int $id): ?Service
+    {
         $stmt = $db->prepare('SELECT * FROM SERVICE WHERE id = ?');
         $stmt->execute([$id]);
         $row = $stmt->fetch();
@@ -111,7 +126,8 @@ class Service {
         return null;
     }
 
-    public static function getFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text, ?int $limit = null, ?int $offset = null, ?string $orderBy = null, string $orderDir = 'asc'): array {
+    public static function getFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text, ?int $limit = null, ?int $offset = null, ?string $orderBy = null, string $orderDir = 'asc'): array
+    {
         $query = 'SELECT DISTINCT s.* FROM SERVICE s
               LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
               LEFT JOIN USER u ON s.provider_id = u.id
@@ -153,7 +169,7 @@ class Service {
             $query = str_replace('SELECT DISTINCT s.*', 'SELECT s.*, COUNT(r.id) AS review_count', $query);
             $query .= ' GROUP BY s.id';
             $orderClause = " ORDER BY review_count $orderDir";
-        } 
+        }
 
         $query .= $orderClause;
 
@@ -168,9 +184,10 @@ class Service {
 
         return self::arrayToServices($db, $stmt->fetchAll());
     }
-    
-    
-    public function createService(PDO $db): bool {
+
+
+    public function createService(PDO $db): bool
+    {
         try {
             $db->beginTransaction();
 
@@ -214,7 +231,8 @@ class Service {
         }
     }
 
-    public function updateService(PDO $db): bool {
+    public function updateService(PDO $db): bool
+    {
         try {
             $db->beginTransaction();
 
@@ -264,7 +282,8 @@ class Service {
         }
     }
 
-    public static function deleteService(PDO $db, int $id): bool {
+    public static function deleteService(PDO $db, int $id): bool
+    {
         try {
             $stmt = $db->prepare('SELECT image_path FROM SERVICE WHERE id = ?');
             $stmt->execute([$id]);
@@ -303,7 +322,8 @@ class Service {
         }
     }
 
-    public static function getAllServices(PDO $db): array {
+    public static function getAllServices(PDO $db): array
+    {
         $stmt = $db->query('SELECT * FROM SERVICE');
         $services = [];
         while ($row = $stmt->fetch()) {
@@ -332,7 +352,8 @@ class Service {
         return $services;
     }
 
-    public static function arrayToServices(PDO $db, array $servicesArray): array {
+    public static function arrayToServices(PDO $db, array $servicesArray): array
+    {
         $services = [];
         foreach ($servicesArray as $serviceData) {
             $providerName = User::name($db, (int) $serviceData['provider_id']);
@@ -342,7 +363,7 @@ class Service {
             foreach ($languageIds as $languageId) {
                 $languageNames[] = Language::name($db, $languageId);
             }
-        
+
             $services[] = new Service(
                 (int)$serviceData['id'],
                 (string)$serviceData['description'],
@@ -361,7 +382,8 @@ class Service {
         return $services;
     }
 
-    public static function countFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text): int {
+    public static function countFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text): int
+    {
         $query = 'SELECT COUNT(DISTINCT s.id) FROM SERVICE s
                   LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
                   WHERE 1=1';

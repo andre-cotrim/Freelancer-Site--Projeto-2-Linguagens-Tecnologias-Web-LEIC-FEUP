@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/auth-tpl.php');
@@ -26,12 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $register = Register::getRegister($db, $name, $username, $email, $password, $confirmPassword);
 
         $passwordErrors = Register::validatePassword($register);
-        
-        $message = Register::validateRegisterFields($db,$name, $username, $email, $password, $confirmPassword, $passwordErrors);
 
-        if($message === null){
+        $message = Register::validateRegisterFields($db, $name, $username, $email, $password, $confirmPassword, $passwordErrors);
+
+        if ($message === null) {
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-            User::createUser($db,$name,$username,$email,$hashedPassword);
+            User::createUser($db, $name, $username, $email, $hashedPassword);
             $_SESSION['register_success'] = true;
             header("Location:../pages/login.php");
             exit();
@@ -41,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-drawHeader($filename); 
+drawHeader($filename);
 drawRegister($message);
 drawFooter();
-?>

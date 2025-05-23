@@ -1,24 +1,25 @@
 /* Page Wrapper */
-html, body {
-    height: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;  
+html,
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
 }
 
 main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow-y: hidden; 
+  overflow-y: hidden;
 }
 
 /* Contacts Container */
 .messages-container {
   flex: 1;
   display: flex;
-  min-height: 0; 
+  min-height: 0;
   border: 1px solid #ccc;
 }
 
@@ -38,25 +39,25 @@ main {
 }
 
 .contact-list {
-    width: 250px;
-    border-right: 1px solid #ccc;
-    background: #f4f4f4;
-    padding: 15px;
-    overflow-y: auto;
+  width: 250px;
+  border-right: 1px solid #ccc;
+  background: #f4f4f4;
+  padding: 15px;
+  overflow-y: auto;
 }
 
 .contact-item {
-    display: block;
-    padding: 10px;
-    margin-bottom: 5px;
-    text-decoration: none;
-    color: #333;
-    border-radius: 5px;
+  display: block;
+  padding: 10px;
+  margin-bottom: 5px;
+  text-decoration: none;
+  color: #333;
+  border-radius: 5px;
 }
 
 .contact-item:hover,
 .contact-item.active {
-    background-color: #ddd;
+  background-color: #ddd;
 }
 
 /* Messages Container */
@@ -68,59 +69,59 @@ main {
   padding: 20px;
   overflow: hidden;
   position: relative;
-  min-height: 0; 
+  min-height: 0;
 }
 
-  
-  .conversation {
-    flex: 1;
-    overflow-y: auto;
-    margin-bottom: 1rem;
-  }
 
-  .send-message-form {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-  }
-  
-  .send-message-form textarea {
-    flex: 1;
-    resize: none;
-    padding: 0.75rem;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
-    overflow-y: auto;
-  
-    max-height: 30vh; 
-    min-height: 60px;
-    line-height: 1.4;
-  }
-  
-  
-  .send-message-form button {
-    padding: 0.6rem 1.2rem;
-    background-color: #333;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-  }
-  
-  .send-message-form button:hover {
-    background-color: #000000;
-  }
+.conversation {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
 
-  /* Ensure conversation is scrollable */
-  .conversation {
-    display: flex;
-    flex-direction: column-reverse;
-    overflow-y: auto;
-    padding-right: 15px;
-  }
+.send-message-form {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.send-message-form textarea {
+  flex: 1;
+  resize: none;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  overflow-y: auto;
+
+  max-height: 30vh;
+  min-height: 60px;
+  line-height: 1.4;
+}
+
+
+.send-message-form button {
+  padding: 0.6rem 1.2rem;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.send-message-form button:hover {
+  background-color: #000000;
+}
+
+/* Ensure conversation is scrollable */
+.conversation {
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: auto;
+  padding-right: 15px;
+}
 
 /* Style for messages */
 .message {
@@ -149,12 +150,12 @@ main {
 
 /* For date in message */
 .message small {
-    display: block;
-    font-size: 0.75rem;
-    color: #000000;
-    margin-top: 5px;
+  display: block;
+  font-size: 0.75rem;
+  color: #000000;
+  margin-top: 5px;
 }
-  
+
 @media (max-width: 768px) {
   .contact-list {
     width: 180px;
@@ -208,7 +209,3 @@ main {
     font-size: 0.85rem;
   }
 }
-
-
-
-

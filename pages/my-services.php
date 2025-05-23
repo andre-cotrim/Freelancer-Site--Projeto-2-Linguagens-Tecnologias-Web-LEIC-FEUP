@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -21,12 +22,12 @@ try {
         exit();
     }
     $services = Service::getServicesByProviderId($db, $_SESSION['user_id']);
-  } catch (PDOException $e) {
-      echo "<p>There was an error, please try again.</p>";
-      exit;
-  }
+} catch (PDOException $e) {
+    echo "<p>There was an error, please try again.</p>";
+    exit;
+}
 
-  drawHeader('index');
+drawHeader('index');
 ?>
 
 <link rel="stylesheet" href="../css/my-services.css">
@@ -34,7 +35,7 @@ try {
 
 <h2 class="services-title">My Available Services</h2>
 <main>
-  <?php drawEditableServices($services);?>
+    <?php drawEditableServices($services); ?>
 </main>
 <form action="new-service.php" method="get">
     <button type="submit">Create a new service</button>

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 require_once(__DIR__ . '/../classes/messages-class.php');
 require_once(__DIR__ . '/../database/db-connection.php');
@@ -17,4 +18,3 @@ $contactId = (int)$_GET['contact_id'];
 $messages = Message::getConversation($db, $userId, $contactId, 100);
 header('Content-Type: application/json');
 echo json_encode($messages);
-?>

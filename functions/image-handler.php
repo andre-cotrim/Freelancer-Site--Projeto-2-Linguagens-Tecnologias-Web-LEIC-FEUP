@@ -1,6 +1,8 @@
 <?php
-declare(strict_types = 1);
-function storeUploadedImage(array $image): array {
+
+declare(strict_types=1);
+function storeUploadedImage(array $image): array
+{
     $uploadFolder = '../uploads/';
 
     // Step 1: Check for errors
@@ -50,7 +52,8 @@ function storeUploadedImage(array $image): array {
 }
 
 
-function deleteImageFile(string $relativePath, string $baseFolder = ''): array {
+function deleteImageFile(string $relativePath, string $baseFolder = ''): array
+{
     $fullPath = $baseFolder . $relativePath;
 
     // Basic validation to avoid abuse
@@ -68,5 +71,3 @@ function deleteImageFile(string $relativePath, string $baseFolder = ''): array {
 
     return ['success' => true, 'message' => 'Image deleted successfully.'];
 }
-
-?>

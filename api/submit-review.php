@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../classes/review-class.php');
@@ -31,4 +32,3 @@ if ($isFreelancer) {
     header("Location: ../pages/my-orders-clients.php");
 }
 exit;
-?>

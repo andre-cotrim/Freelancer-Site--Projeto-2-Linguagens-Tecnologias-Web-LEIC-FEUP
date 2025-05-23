@@ -1,11 +1,13 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../classes/service-class.php');
 
 /**
  * Handles form submission and service creation
  */
-function sendNewServiceForm(PDO $db): bool {
+function sendNewServiceForm(PDO $db): bool
+{
     $description = $_POST['description'] ?? null;
     $category = $_POST['category'] ?? null;
     $price = $_POST['price'] ?? null;
@@ -32,6 +34,7 @@ function sendNewServiceForm(PDO $db): bool {
         }
     } else {
         echo "<p>Please fill in all required fields.</p>";
+        return false;
     }
 }
 
@@ -61,4 +64,3 @@ try {
     echo "<p>There was an error, please try again. </p>";
     exit;
 }
-?>

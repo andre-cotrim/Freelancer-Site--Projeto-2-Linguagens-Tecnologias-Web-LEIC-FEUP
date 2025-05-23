@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 session_start();
@@ -19,7 +20,7 @@ $db = getDatabase();
 
 $buyerId        = (int)$_SESSION['user_id'];
 $serviceId      = (int)$_POST['service_id'];
-$serviceLanguage= (int)$_POST['service_language'];
+$serviceLanguage = (int)$_POST['service_language'];
 $comment        = trim($_POST['comment'] ?? '');
 
 // 1) Validate service
@@ -72,8 +73,7 @@ if ($comment !== '') {
     $commentEncoded = urlencode($comment);
     header("Location: ../pages/messages.php?contact_id={$providerId}&order_comment={$commentEncoded}");
     exit;
-}
-else if (User::isFreelancer($db, $buyerId)) {
+} else if (User::isFreelancer($db, $buyerId)) {
     header("Location: ../pages/my-orders-freelancers.php");
 } else {
     header("Location: ../pages/my-orders-clients.php");

@@ -1,8 +1,10 @@
 <?php
-    declare(strict_types = 1);
+
+declare(strict_types=1);
 ?>
 
-<?php function drawRequests(array $requests): void { ?>
+<?php function drawRequests(array $requests): void
+{ ?>
     <div class="requests-container">
         <p><strong>NOTHING FOR NOW</strong></p>
         <p><strong>WHEN I GET TIME</strong></p>

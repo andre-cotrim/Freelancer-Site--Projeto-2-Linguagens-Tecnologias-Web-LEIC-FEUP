@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 session_start();
@@ -23,6 +24,5 @@ if (!$order) {
 $service = Service::getService($db, $order->serviceId);
 
 drawHeader("review");
-drawReviewForm($service, $order); 
+drawReviewForm($service, $order);
 drawFooter();
-?>

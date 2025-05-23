@@ -6,7 +6,7 @@ main {
     padding: 1.5rem 2rem;
     background-color: #f9f9f9;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #333;
 }
@@ -18,7 +18,7 @@ h2 {
     font-weight: 600;
 }
 
-main > div {
+main>div {
     text-align: center;
     margin-bottom: 1.5rem;
 }
@@ -27,7 +27,7 @@ main img {
     max-width: 200px;
     height: auto;
     border-radius: 6px;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
 }
 
 main p {
@@ -48,7 +48,8 @@ main label {
     color: #444;
 }
 
-main select, textarea {
+main select,
+textarea {
     padding: 0.5rem 0.75rem;
     border-radius: 4px;
     border: 1px solid #ccc;
@@ -58,10 +59,11 @@ main select, textarea {
     transition: border-color 0.3s ease;
 }
 
-main select:focus, textarea:focus {
+main select:focus,
+textarea:focus {
     outline: none;
     border-color: #007BFF;
-    box-shadow: 0 0 4px rgba(0,123,255,0.5);
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
 }
 
 main button[type="submit"] {

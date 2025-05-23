@@ -38,9 +38,10 @@ function drawOrder(Order $order): void
                     <input type="hidden" name="order_id" value="<?= $order->id ?>">
                     <button type="submit">Leave Review</button>
                 </form>
-        <?php
+            <?php
             else: ?>
-                <br><p><em>Review submitted</em></p>
+                <br>
+                <p><em>Review submitted</em></p>
         <?php
             endif;
         endif; ?>

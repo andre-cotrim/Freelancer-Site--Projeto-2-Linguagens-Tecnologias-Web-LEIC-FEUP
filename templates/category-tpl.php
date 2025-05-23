@@ -1,10 +1,12 @@
-<?php 
-declare(strict_types = 1); 
+<?php
+
+declare(strict_types=1);
 
 require_once(__DIR__ . '/../classes/category-class.php');
 ?>
 
-<?php function drawCategories(array $categories): void { ?>
+<?php function drawCategories(array $categories): void
+{ ?>
   <ul class="category-list">
     <li>
       <form method="post" action="../../pages/index.php">

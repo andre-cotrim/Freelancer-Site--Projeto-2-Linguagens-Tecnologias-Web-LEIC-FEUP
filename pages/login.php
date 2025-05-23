@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/auth-tpl.php');
@@ -40,6 +41,5 @@ try {
 }
 
 drawHeader($filename);
-drawLogin($message,$type);
+drawLogin($message, $type);
 drawFooter();
-?>

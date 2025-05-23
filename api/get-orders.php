@@ -1,10 +1,11 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
-    exit;
+  echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
+  exit;
 }
 
 if (!isset($_SESSION['user_id']) || !isset($_GET['type'])) {

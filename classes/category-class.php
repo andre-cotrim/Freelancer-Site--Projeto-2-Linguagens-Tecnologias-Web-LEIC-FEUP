@@ -1,16 +1,20 @@
 <?php
-declare(strict_types = 1);
 
-class Category {
+declare(strict_types=1);
+
+class Category
+{
   public int $id;
   public string $name;
 
-  public function __construct(int $id, string $name) {
+  public function __construct(int $id, string $name)
+  {
     $this->id = $id;
     $this->name = $name;
   }
 
-  public static function getCategories(PDO $db): array {
+  public static function getCategories(PDO $db): array
+  {
     $stmt = $db->query('SELECT * FROM CATEGORY ORDER BY name ASC');
     $categories = array();
 
@@ -21,24 +25,25 @@ class Category {
     return $categories;
   }
 
-  public static function name(PDO $db, int $id): ?string {
+  public static function name(PDO $db, int $id): ?string
+  {
     $stmt = $db->prepare('SELECT name FROM CATEGORY WHERE id = ?');
     $stmt->execute([$id]);
     $row = $stmt->fetch();
 
     return $row ? $row['name'] : null;
   }
-  
-  public static function addCategory(PDO $db, string $category): string {
+
+  public static function addCategory(PDO $db, string $category): string
+  {
     $category = trim($category);
     if ($category === "") return "O nome da categoria não pode ser vazio.";
     $stmt = $db->prepare("INSERT INTO CATEGORY (name) VALUES (?)");
     try {
-        $stmt->execute([$category]);
-        return "Categoria adicionada!";
+      $stmt->execute([$category]);
+      return "Categoria adicionada!";
     } catch (PDOException $e) {
-        return "There was an error, please try again.";
+      return "There was an error, please try again.";
     }
-}
-
+  }
 }

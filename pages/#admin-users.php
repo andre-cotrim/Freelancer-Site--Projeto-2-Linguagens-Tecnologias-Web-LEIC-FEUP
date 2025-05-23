@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../templates/admin-pages.php');
@@ -10,7 +11,7 @@ session_start();
 $db = getDatabase();
 
 
-if (!isset($_SESSION['user_id']) && User::isAdmin()) {
+if (!isset($_SESSION['user_id']) && User::isAdmin($db, $_SESSION['user_id'])) {
     header('Location: login.php');
     exit();
 }
@@ -26,13 +27,13 @@ if ($currentUser->type != 2) {
 // Tornar user admin
 if (isset($_POST['make_admin'])) {
     $user = (int)$_POST['user_id'];
-   User::makeAdmin($db,$user);
+    User::makeAdmin($db, $user);
 }
 
 // Apagar utilizador
 if (isset($_POST['delete_user'])) {
     $user = (int)$_POST['user_id'];
-    User::deleteUser($db,$user);
+    User::deleteUser($db, $user);
 }
 
 // Pesquisa
@@ -47,8 +48,7 @@ if ($search !== '') {
 }
 $usersArray = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$users = User::arrayToUsers($usersArray);
-$currentUser = User::getUserById($db,$userId);
+$users = User::arrayToUsers($usersArray);       //isto nao existe?!?!
+$currentUser = User::getUserById($db, $userId);
 drawHeader("index");
-drawAdminUsersTable($users, $currentUser); 
-?>
+drawAdminUsersTable($users, $currentUser);

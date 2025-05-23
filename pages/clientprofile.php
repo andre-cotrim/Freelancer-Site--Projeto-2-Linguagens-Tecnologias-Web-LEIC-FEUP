@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
@@ -16,12 +17,11 @@ try {
 
     $userId = $_SESSION['user_id'];
 
-    $client = User::getUserById($pdo, $userId); 
+    $client = User::getUserById($pdo, $userId);
 
     if (!$client) {
         die("Error: Cliente not found.");
     }
-
 } catch (PDOException $e) {
     die("There was an error, please try again.");
 }

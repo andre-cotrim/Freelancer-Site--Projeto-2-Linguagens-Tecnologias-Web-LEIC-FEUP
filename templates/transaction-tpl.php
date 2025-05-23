@@ -39,7 +39,7 @@ function drawTransactionForm(): void
         </div>
         <form method="post" action="../api/create-order.php">
             <input type="hidden" name="service_id" value="<?= $service->id ?>">
-        
+
             <label for="service_language">Select Language:</label><br>
             <select id="service_language" name="service_language" required>
                 <?php foreach ($service->languageIds as $index => $langId): ?>
@@ -48,14 +48,14 @@ function drawTransactionForm(): void
                     </option>
                 <?php endforeach; ?>
             </select><br><br>
-                
+
             <label for="comment">Additional Comments (optional):</label><br>
             <textarea id="comment" name="comment" rows="4" cols="50"></textarea><br><br>
-                
+
             <label for="price_slider">Adjust Price (0 to <?= $service->price ?>):</label><br>
             <input type="range" id="price_slider" name="price_slider" min="0" max="<?= $service->price ?>" value="<?= $service->price ?>" oninput="document.getElementById('slider_value').innerText = this.value">
             <span id="slider_value"><?= $service->price ?></span><br><br>
-                
+
             <button type="submit" name="submit">Confirm Purchase</button>
         </form>
     </main>

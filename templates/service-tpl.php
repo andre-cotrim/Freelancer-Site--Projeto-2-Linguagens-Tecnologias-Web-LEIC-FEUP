@@ -1,61 +1,64 @@
 <?php
-    declare(strict_types = 1);
 
-    require_once(__DIR__ . '/../database/db-connection.php');
-    require_once(__DIR__ . '/../classes/user-class.php');
-    require_once(__DIR__ . '/../classes/service-class.php');
-    require_once(__DIR__ . '/../classes/language-class.php');
-    require_once(__DIR__ . '/../classes/review-class.php');
+declare(strict_types=1);
+
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/user-class.php');
+require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../classes/language-class.php');
+require_once(__DIR__ . '/../classes/review-class.php');
 ?>
 
-<?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void { ?>
-  <main>
-    <h2 class="services-title">Services</h2>
-    <!-- No results container (used for dynamic JS rendering too) -->
-    <?php if (empty($services)): ?>
-        <div class="no-results">
-            <h3>We couldn't find any services that match your search</h3>
-            <p>Try another keyword to optimize your search.</p>
-        </div>
-    <?php else: ?>
+<?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void
+{ ?>
+    <main>
+        <h2 class="services-title">Services</h2>
+        <!-- No results container (used for dynamic JS rendering too) -->
+        <?php if (empty($services)): ?>
+            <div class="no-results">
+                <h3>We couldn't find any services that match your search</h3>
+                <p>Try another keyword to optimize your search.</p>
+            </div>
+        <?php else: ?>
 
-    <!-- Services Grid -->
-    <section class="grid" id="services-section">
-        <?php foreach ($services as $service):
-            $defaultImage = '../uploads/default_service_pic.jpg';
-            $imagePath = $defaultImage;
+            <!-- Services Grid -->
+            <section class="grid" id="services-section">
+                <?php foreach ($services as $service):
+                    $defaultImage = '../uploads/default_service_pic.jpg';
+                    $imagePath = $defaultImage;
 
-            if (!empty($service->imagePath)) {
-                $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
-                if (file_exists($serverPath)) {
-                    $imagePath = htmlspecialchars($service->imagePath);
-                }
-            }
-        ?>
-          <article class="service-card">
-            <a href="../../pages/service.php?id=<?= $service->id ?>">
-              <figure>
-                <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
-                <figcaption>
-                  <h3><?= htmlspecialchars($service->description) ?></h3>
-                  <p><strong>Price:</strong> €<?= number_format($service->price, 2) ?></p>
-                  <p><strong>Provider:</strong> <?= htmlspecialchars($service->providerName) ?></p>
-                </figcaption>
-              </figure>
-            </a>
-          </article>
-        <?php endforeach; ?>
-    </section>
-    <div id="pagination-container">
-        <?php drawPagination($page, $limit, $totalPages); ?>
-    </div>
-    <?php endif; ?>
-  </main>
+                    if (!empty($service->imagePath)) {
+                        $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
+                        if (file_exists($serverPath)) {
+                            $imagePath = htmlspecialchars($service->imagePath);
+                        }
+                    }
+                ?>
+                    <article class="service-card">
+                        <a href="../../pages/service.php?id=<?= $service->id ?>">
+                            <figure>
+                                <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+                                <figcaption>
+                                    <h3><?= htmlspecialchars($service->description) ?></h3>
+                                    <p><strong>Price:</strong> €<?= number_format($service->price, 2) ?></p>
+                                    <p><strong>Provider:</strong> <?= htmlspecialchars($service->providerName) ?></p>
+                                </figcaption>
+                            </figure>
+                        </a>
+                    </article>
+                <?php endforeach; ?>
+            </section>
+            <div id="pagination-container">
+                <?php drawPagination($page, $limit, $totalPages); ?>
+            </div>
+        <?php endif; ?>
+    </main>
 <?php } ?>
 
 
-<?php function drawService(Service $service, User $provider, array $reviews, float $avgRating): void {
-    $numberOfReviews = count(Review::getAllForService(getDatabase(), $service->id));
+<?php function drawService(Service $service, User $provider, array $reviews, float $avgRating): void
+{
+    $numberOfReviews = count($reviews);
     $defaultImage = '../uploads/default_profile_pic.jpg';
     $imagePath = $defaultImage;
 
@@ -66,71 +69,72 @@
         }
     }
 ?>
-<link rel="stylesheet" href="../../css/service.css">
-<main class="service-page">
-    <div class="top-container">
-        <section class="provider-info">
-            <h3><?= htmlspecialchars($provider->name) ?></h3>
-            <div class="provider-profile">
-                <figure class="profile-pic-container">
-                    <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId))) ?>" class="profile-link">
-                        <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
-                    </a>
-                </figure>
-                <div class="profile-details">
-                    <p><strong>Username:</strong> <?= htmlspecialchars($provider->username) ?></p>
-                    <p><strong>Location:</strong> <?= htmlspecialchars($provider->location) ?></p>
-                    <p><strong>Bio:</strong> <?= nl2br(htmlspecialchars($provider->bio)) ?></p>
-                    <p><strong>Average Rating:</strong> <?= number_format($avgRating, 2) ?> / 5</p>
+    <link rel="stylesheet" href="../../css/service.css">
+    <main class="service-page">
+        <div class="top-container">
+            <section class="provider-info">
+                <h3><?= htmlspecialchars($provider->name) ?></h3>
+                <div class="provider-profile">
+                    <figure class="profile-pic-container">
+                        <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId))) ?>" class="profile-link">
+                            <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
+                        </a>
+                    </figure>
+                    <div class="profile-details">
+                        <p><strong>Username:</strong> <?= htmlspecialchars($provider->username) ?></p>
+                        <p><strong>Location:</strong> <?= htmlspecialchars($provider->location) ?></p>
+                        <p><strong>Bio:</strong> <?= nl2br(htmlspecialchars($provider->bio)) ?></p>
+                        <p><strong>Average Rating:</strong> <?= number_format($avgRating, 1) ?>⭐</p>
+                    </div>
                 </div>
-            </div>
-            <div class="provider-actions">
-                <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="contact-btn">Contact Me</a>
-                <form action="transaction.php" method="POST" style="display:inline;">
-                    <input type="hidden" name="service_id" value="<?= htmlspecialchars(strval($service->id)) ?>">
-                    <button type="submit" class="buy-btn">Buy Now</button>
-                </form>
-            </div>
-        </section>
-
-        <section class="service-details">
-            <h2><?= htmlspecialchars($service->description) ?></h2>
-            <div class="service-content">
-                <div class="service-info">
-                    <p><strong>Price:</strong> $<?= number_format($service->price, 2) ?></p>
-                    <p><strong>Delivery Time:</strong> <?= htmlspecialchars(strval($service->minDeliveryTimeDays)) ?> - <?= htmlspecialchars(strval($service->maxDeliveryTimeDays)) ?> days</p>
-                    <p><strong>Category:</strong> <?= htmlspecialchars($service->categoryName) ?></p>
-                    <p><strong>Languages:</strong> <?= htmlspecialchars(implode(', ', $service->languageNames)) ?></p>
-                    <?php if ($service->imagePath): ?>
-                        <p><strong>Preview:</strong><br>
-                            <img src="<?= htmlspecialchars($service->imagePath) ?>" alt="Service image" class="service-image" />
-                        </p>
-                    <?php endif; ?>
+                <div class="provider-actions">
+                    <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="contact-btn">Contact Me</a>
+                    <form action="transaction.php" method="POST" style="display:inline;">
+                        <input type="hidden" name="service_id" value="<?= htmlspecialchars(strval($service->id)) ?>">
+                        <button type="submit" class="buy-btn">Buy Now</button>
+                    </form>
                 </div>
-            </div>
-        </section>
-    </div>
+            </section>
 
-    <section class="reviews-section">
-        <h3>Reviews (<?= $numberOfReviews ?>)</h3>
-        <div class="reviews-container">
-            <?php
-            $toShow = array_slice($reviews, 0, 3); // show max 3 reviews
-            if (count($toShow) === 0): ?>
-                <p>No reviews yet.</p>
-            <?php else:
-                foreach ($toShow as $review): ?>
-                <article class="review-card">
-                    <p><strong>Rating:</strong> <?= htmlspecialchars(strval($review->rating)) ?> / 5</p>
-                    <p><?= nl2br(htmlspecialchars($review->comment)) ?></p>
-                    <small><?= htmlspecialchars($review->created_at) ?></small>
-                </article>
-            <?php endforeach; endif; ?>
+            <section class="service-details">
+                <h2><?= htmlspecialchars($service->description) ?></h2>
+                <div class="service-content">
+                    <div class="service-info">
+                        <p><strong>Price:</strong> $<?= number_format($service->price, 2) ?></p>
+                        <p><strong>Delivery Time:</strong> <?= htmlspecialchars(strval($service->minDeliveryTimeDays)) ?> - <?= htmlspecialchars(strval($service->maxDeliveryTimeDays)) ?> days</p>
+                        <p><strong>Category:</strong> <?= htmlspecialchars($service->categoryName) ?></p>
+                        <p><strong>Languages:</strong> <?= htmlspecialchars(implode(', ', $service->languageNames)) ?></p>
+                        <?php if ($service->imagePath): ?>
+                            <p><strong>Preview:</strong><br>
+                                <img src="<?= htmlspecialchars($service->imagePath) ?>" alt="Service image" class="service-image" />
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </section>
         </div>
-    </section>
-</main>
+
+        <section class="reviews-section">
+            <h3>Reviews (<?= $numberOfReviews ?>)</h3>
+            <div class="reviews-container">
+                <?php
+                $toShow = array_slice($reviews, 0, 3); // show max 3 reviews
+                if (count($toShow) === 0): ?>
+                    <p>No reviews yet.</p>
+                    <?php else:
+                    foreach ($toShow as $review): ?>
+                        <article class="review-card">
+                            <p><strong>Rating:</strong> <?= htmlspecialchars(strval($review->rating)) ?> / 5</p>
+                            <p><?= nl2br(htmlspecialchars($review->comment)) ?></p>
+                            <small><?= htmlspecialchars($review->created_at) ?></small>
+                        </article>
+                <?php endforeach;
+                endif; ?>
+            </div>
+        </section>
+    </main>
 <?php } ?>
-    
+
 
 <?php
 
@@ -140,7 +144,8 @@
  * @param Service $service
  * @return void
  */
-function drawEditableService(Service $service): void {
+function drawEditableService(Service $service): void
+{
     // Resolve image path
     $defaultImage = '../uploads/default_service_pic.jpg';
     $imagePath = $defaultImage;
@@ -153,7 +158,7 @@ function drawEditableService(Service $service): void {
             $imagePath = htmlspecialchars($service->imagePath);
         }
     }
-    ?>
+?>
     <article id="available-service-<?= htmlspecialchars(strval($service->id)) ?>">
         <figure>
             <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
@@ -182,7 +187,8 @@ function drawEditableService(Service $service): void {
  * @param Service[] $services
  * @return void
  */
-function drawEditableServices(array $services): void {
+function drawEditableServices(array $services): void
+{
     if (empty($services)) {
         echo '<div class="no-results"> <h3>We did not find any requests.</h3></div>';
         return;
@@ -205,7 +211,8 @@ require_once(__DIR__ . '/../classes/category-class.php');
  * @param array $languages All available languages
  * @param array $serviceLanguages Languages associated with this service
  */
-function drawEditServiceForm(PDO $db, Service $service): void {
+function drawEditServiceForm(PDO $db, Service $service): void
+{
     // Resolve image path
     $defaultImage = '../uploads/default_service_pic.jpg';
     $imagePath = $defaultImage;
@@ -221,168 +228,172 @@ function drawEditServiceForm(PDO $db, Service $service): void {
     $serviceLanguages = $service->languageIds;
     $languages = Language::getAllLanguages($db);
     $categories = Category::getCategories($db);
-    ?>
+?>
     <main>
-    <h1>Edit Service</h1>
-    <form class="service-form">
-      <div class="image-upload-group">
-        <!-- preview -->
-        <img id="servicePhotoPreview"
-             src="<?= $imagePath ?>"
-             alt="Service Photo">
+        <h1>Edit Service</h1>
+        <form class="service-form">
+            <div class="image-upload-group">
+                <!-- preview -->
+                <img id="servicePhotoPreview"
+                    src="<?= $imagePath ?>"
+                    alt="Service Photo">
 
-        <!-- controls -->
-        <div class="image-controls">
-          <!-- custom file-picker button -->
-          <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
+                <!-- controls -->
+                <div class="image-controls">
+                    <!-- custom file-picker button -->
+                    <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
 
-          <!-- delete button (original id kept) -->
-          <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
-        </div>
+                    <!-- delete button (original id kept) -->
+                    <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+                </div>
 
-        <!-- real file input (visually hidden, still fully accessible) -->
-        <input type="file" id="servicePhotoInput" accept="image/*">
-      </div>
-    </form>
+                <!-- real file input (visually hidden, still fully accessible) -->
+                <input type="file" id="servicePhotoInput" accept="image/*">
+            </div>
+        </form>
 
-    <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
-        <label for="description">Description:</label><br>
-        <textarea id="description" name="description" required><?= htmlspecialchars($service->description ?? '') ?></textarea><br><br>
+        <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
+            <label for="description">Description:</label><br>
+            <textarea id="description" name="description" required><?= htmlspecialchars($service->description ?? '') ?></textarea><br><br>
 
-        <label for="category">Category:</label><br>
-        <select id="category" name="category" required>
-        <?php foreach ($categories as $cat): ?>
-            <option value="<?= htmlspecialchars(strval($cat->id)) ?>" <?= ($service->category == $cat->id) ? 'selected' : '' ?>>
-                <?= htmlspecialchars($cat->name) ?>
-            </option>
-        <?php endforeach; ?>
-        </select><br><br>
+            <label for="category">Category:</label><br>
+            <select id="category" name="category" required>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= htmlspecialchars(strval($cat->id)) ?>" <?= ($service->category == $cat->id) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($cat->name) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select><br><br>
 
-        <label for="price">Price (EUR):</label><br>
-        <input type="number" step="0.01" id="price" name="price" min="0.01" 
-               value="<?= htmlspecialchars(strval($service->price) ?? '') ?>" required><br><br>
+            <label for="price">Price (EUR):</label><br>
+            <input type="number" step="0.01" id="price" name="price" min="0.01"
+                value="<?= htmlspecialchars(strval($service->price) ?? '') ?>" required><br><br>
 
-        <label for="min_delivery_time_days">Minimum Delivery Time (days):</label><br>
-        <input type="number" id="min_delivery_time_days" name="min_delivery_time_days" min="0" 
-               value="<?= htmlspecialchars(strval($service->minDeliveryTimeDays) ?? '') ?>"><br><br>
+            <label for="min_delivery_time_days">Minimum Delivery Time (days):</label><br>
+            <input type="number" id="min_delivery_time_days" name="min_delivery_time_days" min="0"
+                value="<?= htmlspecialchars(strval($service->minDeliveryTimeDays) ?? '') ?>"><br><br>
 
-        <label for="max_delivery_time_days">Maximum Delivery Time (days):</label><br>
-        <input type="number" id="max_delivery_time_days" name="max_delivery_time_days" min="0" 
-               value="<?= htmlspecialchars(strval($service->maxDeliveryTimeDays) ?? '') ?>"><br><br>
+            <label for="max_delivery_time_days">Maximum Delivery Time (days):</label><br>
+            <input type="number" id="max_delivery_time_days" name="max_delivery_time_days" min="0"
+                value="<?= htmlspecialchars(strval($service->maxDeliveryTimeDays) ?? '') ?>"><br><br>
 
-        <label for="language_input">Languages:</label><br>
-        <input type="text" id="language_input" placeholder="Type a language..."><br><br>
+            <label for="language_input">Languages:</label><br>
+            <input type="text" id="language_input" placeholder="Type a language..."><br><br>
 
-        <ul id="selected_languages_list"> 
-            <?php foreach ($service->languageIds as $i => $lang_id): ?>
-                <li data-id="<?= htmlspecialchars(strval($lang_id)) ?>">
-                    <?= htmlspecialchars($service->languageNames[$i]) ?>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+            <ul id="selected_languages_list">
+                <?php foreach ($service->languageIds as $i => $lang_id): ?>
+                    <li data-id="<?= htmlspecialchars(strval($lang_id)) ?>">
+                        <?= htmlspecialchars($service->languageNames[$i]) ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
 
-        <input type="hidden" name="selected_languages[]" id="selected_languages_ids">
-        <button type="submit">Save Service</button>
-    </form>
+            <input type="hidden" name="selected_languages[]" id="selected_languages_ids">
+            <button type="submit">Save Service</button>
+        </form>
     </main>
 
     <script>
         const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-     defer </script>
+        defer
+    </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/edit-service.js" defer></script>
-    <?php
-}?>
+<?php
+} ?>
 
 <?php
 /**
  * Renders the service creation form
  */
-function drawNewServiceForm(PDO $db): void {
+function drawNewServiceForm(PDO $db): void
+{
     $categories = Category::getCategories($db);
     $languages = Language::getAllLanguages($db);
-    ?>
+?>
     <main>
-    <h1>Create a New Service</h1>
+        <h1>Create a New Service</h1>
 
-    <form class="service-form">
-      <div class="image-upload-group">
-        <!-- preview -->
-        <img id="servicePhotoPreview"
-             src="../uploads/default_service_pic.jpg"
-             alt="Service Photo">
+        <form class="service-form">
+            <div class="image-upload-group">
+                <!-- preview -->
+                <img id="servicePhotoPreview"
+                    src="../uploads/default_service_pic.jpg"
+                    alt="Service Photo">
 
-        <!-- controls -->
-        <div class="image-controls">
-          <!-- custom file-picker button -->
-          <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
+                <!-- controls -->
+                <div class="image-controls">
+                    <!-- custom file-picker button -->
+                    <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
 
-          <!-- delete button (original id kept) -->
-          <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
-        </div>
+                    <!-- delete button (original id kept) -->
+                    <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+                </div>
 
-        <!-- real file input (visually hidden, still fully accessible) -->
-        <input type="file" id="servicePhotoInput" accept="image/*">
-      </div>
-    </form>
+                <!-- real file input (visually hidden, still fully accessible) -->
+                <input type="file" id="servicePhotoInput" accept="image/*">
+            </div>
+        </form>
 
-    <form method="POST" id="newServiceForm" class="service-form">
-        <label for="description">Description:</label><br>
-        <textarea id="description" name="description" required></textarea><br><br>
+        <form method="POST" id="newServiceForm" class="service-form">
+            <label for="description">Description:</label><br>
+            <textarea id="description" name="description" required></textarea><br><br>
 
-        <label for="category">Category:</label><br>
-        <select id="category" name="category" required>
-            <?php foreach ($categories as $cat): ?>
-                <option value="<?= htmlspecialchars(strval($cat->id)) ?>"><?= htmlspecialchars($cat->name) ?></option>
-            <?php endforeach; ?>
-        </select><br><br>
+            <label for="category">Category:</label><br>
+            <select id="category" name="category" required>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= htmlspecialchars(strval($cat->id)) ?>"><?= htmlspecialchars($cat->name) ?></option>
+                <?php endforeach; ?>
+            </select><br><br>
 
-        <label for="price">Price (EUR):</label><br>
-        <input type="number" step="0.01" id="price" name="price" min="0.01" required><br><br>
+            <label for="price">Price (EUR):</label><br>
+            <input type="number" step="0.01" id="price" name="price" min="0.01" required><br><br>
 
-        <label for="min_delivery_time_days">Minimum Delivery Time (days):</label><br>
-        <input type="number" id="min_delivery_time_days" name="min_delivery_time_days" min="0"><br><br>
+            <label for="min_delivery_time_days">Minimum Delivery Time (days):</label><br>
+            <input type="number" id="min_delivery_time_days" name="min_delivery_time_days" min="0"><br><br>
 
-        <label for="max_delivery_time_days">Maximum Delivery Time (days):</label><br>
-        <input type="number" id="max_delivery_time_days" name="max_delivery_time_days" min="0"><br><br>
+            <label for="max_delivery_time_days">Maximum Delivery Time (days):</label><br>
+            <input type="number" id="max_delivery_time_days" name="max_delivery_time_days" min="0"><br><br>
 
-        <label for="language_input">Languages:</label><br>
-        <input type="text" id="language_input" placeholder="Type a language..."><br><br>
+            <label for="language_input">Languages:</label><br>
+            <input type="text" id="language_input" placeholder="Type a language..."><br><br>
 
-        <ul id="selected_languages_list"></ul>
+            <ul id="selected_languages_list"></ul>
 
-        <input type="hidden" name="selected_languages[]" id="selected_languages_ids">
+            <input type="hidden" name="selected_languages[]" id="selected_languages_ids">
 
-        <button type="submit">Create Service</button>
-    </form>
+            <button type="submit">Create Service</button>
+        </form>
     </main>
     <?php $serviceLanguages = []; ?>
     <script>
         const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-    defer </script>
+        defer
+    </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/new-service.js" defer></script>
 <?php } ?>
 
 <?php
- function drawPagination(int $page, int $limit, int $totalPages): void {
+function drawPagination(int $page, int $limit, int $totalPages): void
+{
     if ($totalPages > 1): ?>
-    <nav class="pagination">
-      <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-        <?php
-          $params = $_GET;
-          $params['page'] = $i;
-          $url = '?' . http_build_query($params);
-        ?>
-        <?php if ($i == $page): ?>
-          <strong style="margin:0 4px;"><?= $i ?></strong>
-        <?php else: ?>
-          <a href="<?= htmlspecialchars($url) ?>" style="margin:0 4px;"><?= $i ?></a>
-        <?php endif; ?>
-      <?php endfor; ?>
-    </nav>
-  <?php endif;
- }
+        <nav class="pagination">
+            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                <?php
+                $params = $_GET;
+                $params['page'] = $i;
+                $url = '?' . http_build_query($params);
+                ?>
+                <?php if ($i == $page): ?>
+                    <strong style="margin:0 4px;"><?= $i ?></strong>
+                <?php else: ?>
+                    <a href="<?= htmlspecialchars($url) ?>" style="margin:0 4px;"><?= $i ?></a>
+                <?php endif; ?>
+            <?php endfor; ?>
+        </nav>
+<?php endif;
+}
 ?>

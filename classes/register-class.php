@@ -1,8 +1,10 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 
-class Register{
+class Register
+{
     public int $id;
     public string $name;
     public string $username;
@@ -10,7 +12,8 @@ class Register{
     public string $password;
     public string $confirmPassword;
 
-    public function __construct(string $name, string $username, string $email, string $password, string $confirmPassword) {
+    public function __construct(string $name, string $username, string $email, string $password, string $confirmPassword)
+    {
         $this->name = $name;
         $this->username = $username;
         $this->email = $email;
@@ -18,11 +21,13 @@ class Register{
         $this->confirmPassword = $confirmPassword;
     }
 
-    public static function getRegister(PDO $db, string $name, string $username, string $email, string $password, string $confirmPassword): ?Register {
+    public static function getRegister(PDO $db, string $name, string $username, string $email, string $password, string $confirmPassword): ?Register
+    {
         return new Register($name, $username, $email, $password, $confirmPassword);
     }
 
-    public static function validatePassword( Register $register): array {
+    public static function validatePassword(Register $register): array
+    {
         $errors = [];
 
         if (strlen($register->password) < 8) {
@@ -44,34 +49,37 @@ class Register{
         return $errors;
     }
 
-    public static function validateRegisterFields(PDO $db, string $name, string $username, string $email, string $password, string $confirmPassword, array $passwordErrors): ?string {
-    if (empty($name) || empty($username) || empty($email) || empty($password) || empty($confirmPassword)) {
-        return "✖ Todos os campos são obrigatórios.";
-    }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return "✖ Email inválido.";
-    }
-    if ($password !== $confirmPassword) {
-        return "✖ As passwords não coincidem.";
-    }
-    if (Register::checkUserExists($db,$username,$email)) {
-        return "✖ O username ou email já estão em uso.";
-    } 
-    if (!empty($passwordErrors)) {
-        return "✖<br>" . implode("<br>", $passwordErrors);
-    }
-    return null;
-}
-
-    public static function checkUserExists(PDO $db, string $username, string $email): bool {
-    $stmt = $db->prepare("SELECT COUNT(*) FROM USER WHERE email = :email OR username = :username");
-    $stmt->bindParam(':email', $email);
-    $stmt->bindParam(':username', $username); 
-    $stmt->execute();
-    return $stmt->fetchColumn() > 0;
+    public static function validateRegisterFields(PDO $db, string $name, string $username, string $email, string $password, string $confirmPassword, array $passwordErrors): ?string
+    {
+        if (empty($name) || empty($username) || empty($email) || empty($password) || empty($confirmPassword)) {
+            return "✖ Todos os campos são obrigatórios.";
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return "✖ Email inválido.";
+        }
+        if ($password !== $confirmPassword) {
+            return "✖ As passwords não coincidem.";
+        }
+        if (Register::checkUserExists($db, $username, $email)) {
+            return "✖ O username ou email já estão em uso.";
+        }
+        if (!empty($passwordErrors)) {
+            return "✖<br>" . implode("<br>", $passwordErrors);
+        }
+        return null;
     }
 
-    public static function getUserById(PDO $db, int $id): ?Register {
+    public static function checkUserExists(PDO $db, string $username, string $email): bool
+    {
+        $stmt = $db->prepare("SELECT COUNT(*) FROM USER WHERE email = :email OR username = :username");
+        $stmt->bindParam(':email', $email);
+        $stmt->bindParam(':username', $username);
+        $stmt->execute();
+        return $stmt->fetchColumn() > 0;
+    }
+
+    public static function getUserById(PDO $db, int $id): ?Register
+    {
         $stmt = $db->prepare("SELECT * FROM USER WHERE id = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
@@ -83,4 +91,3 @@ class Register{
         return null;
     }
 }
-?>

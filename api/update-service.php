@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
@@ -9,11 +10,12 @@ require_once(__DIR__ . '/../classes/service-class.php');
  * @param PDO $db Database connection
  * @return bool True on success, false on failure
  */
-function updateService(PDO $db): bool {
+function updateService(PDO $db): bool
+{
     $serviceId = isset($_POST['service_id']) ? (int)$_POST['service_id'] : null;
     $userId = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
     if (!$serviceId) {
-        echo json_encode(['success' => false, 'message' => 'Invalid service ID: ' . htmlspecialchars($serviceId)]);
+        echo json_encode(['success' => false, 'message' => 'Invalid service ID: ' . htmlspecialchars(strval($serviceId))]);
         exit();
     }
     $service = Service::getService($db, $serviceId);

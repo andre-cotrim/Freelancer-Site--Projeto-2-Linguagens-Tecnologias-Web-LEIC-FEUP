@@ -1,7 +1,9 @@
 <?php
-declare(strict_types = 1);
 
-class User {
+declare(strict_types=1);
+
+class User
+{
   public int $id;
   public string $name;
   public string $username;
@@ -16,10 +18,18 @@ class User {
   public int $rating;
 
   public function __construct(
-    int $id, string $name, string $username, string $email,
-    string $passwordHash, int $type, ?string $motivation,
-    string $profilePic, string $bio, string $location,
-    string $timezone, int $rating
+    int $id,
+    string $name,
+    string $username,
+    string $email,
+    string $passwordHash,
+    int $type,
+    ?string $motivation,
+    string $profilePic,
+    string $bio,
+    string $location,
+    string $timezone,
+    int $rating
   ) {
     $this->id = $id;
     $this->name = $name;
@@ -35,7 +45,8 @@ class User {
     $this->rating = $rating;
   }
 
-  public static function getUserById(PDO $db, int $id): ?User {
+  public static function getUserById(PDO $db, int $id): ?User
+  {
     $stmt = $db->prepare('SELECT * FROM USER WHERE id = ?');
     $stmt->execute([$id]);
 
@@ -43,14 +54,23 @@ class User {
     if (!$user) return null;
 
     return new User(
-      $user['id'], $user['name'], $user['username'], $user['email'],
-      $user['password_hash'], $user['type'], $user['motivation'],
-      $user['profile_pic'], $user['bio'], $user['location'],
-      $user['timezone'], $user['rating']
+      $user['id'],
+      $user['name'],
+      $user['username'],
+      $user['email'],
+      $user['password_hash'],
+      $user['type'],
+      $user['motivation'],
+      $user['profile_pic'],
+      $user['bio'],
+      $user['location'],
+      $user['timezone'],
+      $user['rating']
     );
   }
 
-  public static function getUserByCredentials(PDO $db, string $username, string $password): ?User {
+  public static function getUserByCredentials(PDO $db, string $username, string $password): ?User
+  {
     $stmt = $db->prepare('SELECT * FROM USER WHERE username = ? AND password_hash = ?');
     $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT)]); // Using password_hash() instead of sha1() for now (could change it in the future)
 
@@ -58,22 +78,32 @@ class User {
     if (!$user) return null;
 
     return new User(
-      $user['id'], $user['name'], $user['username'], $user['email'],
-      $user['password_hash'], $user['type'], $user['motivation'],
-      $user['profile_pic'], $user['bio'], $user['location'],
-      $user['timezone'], $user['rating']
+      $user['id'],
+      $user['name'],
+      $user['username'],
+      $user['email'],
+      $user['password_hash'],
+      $user['type'],
+      $user['motivation'],
+      $user['profile_pic'],
+      $user['bio'],
+      $user['location'],
+      $user['timezone'],
+      $user['rating']
     );
   }
 
-  public static function name(PDO $db, int $providerId): ?string {
+  public static function name(PDO $db, int $providerId): ?string
+  {
     $stmt = $db->prepare('SELECT name FROM USER WHERE id = ?');
     $stmt->execute([$providerId]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
-    
-    return $user ? $user['name'] : null;
-}
 
-  public static function isAdmin(PDO $db, int $userId): bool {
+    return $user ? $user['name'] : null;
+  }
+
+  public static function isAdmin(PDO $db, int $userId): bool
+  {
     $stmt = $db->prepare('SELECT type FROM USER WHERE id = ?');
     $stmt->execute([$userId]);
 
@@ -83,7 +113,8 @@ class User {
     return $user['type'] === 2;
   }
 
-  public static function isFreelancer(PDO $db, int $userId): bool {
+  public static function isFreelancer(PDO $db, int $userId): bool
+  {
     $stmt = $db->prepare('SELECT type FROM USER WHERE id = ?');
     $stmt->execute([$userId]);
 
@@ -93,85 +124,109 @@ class User {
     return $user['type'] === 1;
   }
 
-  public function save(PDO $db): bool {
-      try {
-          $stmt = $db->prepare('
+  public function save(PDO $db): bool
+  {
+    try {
+      $stmt = $db->prepare('
             UPDATE USER
             SET name = ?, username = ?, email = ?, password_hash = ?, type = ?, motivation = ?, 
                 profile_pic = ?, bio = ?, location = ?, timezone = ?, rating = ?
             WHERE id = ?
           ');
-      
-          $success = $stmt->execute([
-            $this->name, $this->username, $this->email, $this->passwordHash, $this->type,
-            $this->motivation, $this->profilePic, $this->bio, $this->location,
-            $this->timezone, $this->rating, $this->id
-          ]);
-        
-          return $success;
-      } catch (PDOException $e) {
-          // Optionally log $e->getMessage()
-          return false;
-      }
+
+      $success = $stmt->execute([
+        $this->name,
+        $this->username,
+        $this->email,
+        $this->passwordHash,
+        $this->type,
+        $this->motivation,
+        $this->profilePic,
+        $this->bio,
+        $this->location,
+        $this->timezone,
+        $this->rating,
+        $this->id
+      ]);
+
+      return $success;
+    } catch (PDOException $e) {
+      // Optionally log $e->getMessage()
+      return false;
+    }
   }
 
-  public function isAnAdmin(): bool {
+  public function isAnAdmin(): bool
+  {
     return $this->type === 2;
   }
-  public function isAFreelancer(): bool {
+  public function isAFreelancer(): bool
+  {
     return $this->type === 1;
   }
 
-  public static function updateMotivation(PDO $db, int $userId, string $motivation): void {
+  public static function updateMotivation(PDO $db, int $userId, string $motivation): void
+  {
     $stmt = $db->prepare("UPDATE USER SET motivation = :motivation WHERE id = :id");
     $stmt->bindParam(':motivation', $motivation, PDO::PARAM_STR);
     $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
     $stmt->execute();
   }
 
-  public static function createUser(PDO $db, string $name, string $username, string $email, string $passwordHash, int $type = 0, ?string $motivation = null, string $profilePic = '', string $bio = '', string $location = '', string $timezone = '', int $rating = 0): void {
-      $stmt = $db->prepare('
+  public static function createUser(PDO $db, string $name, string $username, string $email, string $passwordHash, int $type = 0, ?string $motivation = null, string $profilePic = '', string $bio = '', string $location = '', string $timezone = '', int $rating = 0): void
+  {
+    $stmt = $db->prepare('
           INSERT INTO USER (name, username, email, password_hash, type, motivation, profile_pic, bio, location, timezone, rating)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ');
-      $stmt->execute([
-          $name, $username, $email, $passwordHash, $type, $motivation, $profilePic, $bio, $location, $timezone, $rating
-      ]);
+    $stmt->execute([
+      $name,
+      $username,
+      $email,
+      $passwordHash,
+      $type,
+      $motivation,
+      $profilePic,
+      $bio,
+      $location,
+      $timezone,
+      $rating
+    ]);
   }
 
-  public static function deleteUser(PDO $db, int $userId){
+  public static function deleteUser(PDO $db, int $userId)
+  {
     $stmt = $db->prepare("DELETE FROM USER WHERE id = ?");
     $stmt->execute([$userId]);
-
   }
 
-  public static function makeAdmin(PDO $db, int $userId){
+  public static function makeAdmin(PDO $db, int $userId)
+  {
     $stmt = $db->prepare("UPDATE USER SET type = 2 WHERE id = ?");
     $stmt->execute([$userId]);
-
   }
 
-  public static function getAllUsers(PDO $db): array {
+  public static function getAllUsers(PDO $db): array
+  {
     $stmt = $db->query('SELECT * FROM USER');
     $usersArray = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $users = [];
     foreach ($usersArray as $user) {
-        $users[] = new User(
-            $user['id'],
-            $user['name'],
-            $user['username'],
-            $user['email'],
-            $user['password_hash'],
-            $user['type'],
-            $user['motivation'],
-            $user['profile_pic'],
-            $user['bio'],
-            $user['location'],
-            $user['timezone'],
-            $user['rating']
-        );
+      $users[] = new User(
+        $user['id'],
+        $user['name'],
+        $user['username'],
+        $user['email'],
+        $user['password_hash'],
+        $user['type'],
+        $user['motivation'],
+        $user['profile_pic'],
+        $user['bio'],
+        $user['location'],
+        $user['timezone'],
+        $user['rating']
+      );
     }
     return $users;
-}
-
+  }
 }

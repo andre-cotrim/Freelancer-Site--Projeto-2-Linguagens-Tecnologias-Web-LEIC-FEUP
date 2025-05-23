@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
@@ -32,4 +33,3 @@ $totalPages = (int)ceil($totalServices / $limit);
 drawHeader($filename);
 drawServices($services, $page, $limit, $totalPages);
 drawFooter();
-?>

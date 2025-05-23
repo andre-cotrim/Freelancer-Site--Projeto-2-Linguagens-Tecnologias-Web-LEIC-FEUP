@@ -1,36 +1,36 @@
 <?php
-  declare(strict_types = 1);
 
-  session_start();
+declare(strict_types=1);
 
-  require_once(__DIR__ . '/../database/db-connection.php');
-  require_once(__DIR__ . '/../templates/common-tpl.php');
-  require_once(__DIR__ . '/../templates/messages-tpl.php');
+session_start();
 
-  if (!isset($_SESSION['user_id'])) {
-    header('Location: login.php');
-    exit;
+require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../templates/common-tpl.php');
+require_once(__DIR__ . '/../templates/messages-tpl.php');
+
+if (!isset($_SESSION['user_id'])) {
+  header('Location: login.php');
+  exit;
+}
+
+$filename = pathinfo(__FILE__, PATHINFO_FILENAME);
+
+$db = getDatabase();
+
+$userId = $_SESSION['user_id'];
+$contactId = isset($_GET['contact_id']) ? (int)$_GET['contact_id'] : 0;
+$orderComment = $_GET['order_comment'] ?? '';
+
+if ($userId && $contactId && $orderComment !== '') {
+  $comment = trim($orderComment);
+  if ($comment !== '') {
+    Message::sendMessage($db, $userId, $contactId, $comment);
   }
+  $url = strtok($_SERVER['REQUEST_URI'], '?');
+  header("Location: $url?contact_id=$contactId");
+  exit;
+}
 
-  $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
-
-  $db = getDatabase();
-  
-  $userId = $_SESSION['user_id'];
-  $contactId = isset($_GET['contact_id']) ? (int)$_GET['contact_id'] : 0;
-  $orderComment = $_GET['order_comment'] ?? '';
-
-  if ($userId && $contactId && $orderComment !== '') {
-    $comment = trim($orderComment);
-    if ($comment !== '') {
-        Message::sendMessage($db, $userId, $contactId, $comment);
-    }
-    $url = strtok($_SERVER['REQUEST_URI'], '?');
-    header("Location: $url?contact_id=$contactId");
-    exit;
-  }
-
-  drawHeader($filename);
-  drawMessages($db, $userId, $contactId);
-  drawFooter();
-?>
+drawHeader($filename);
+drawMessages($db, $userId, $contactId);
+drawFooter();

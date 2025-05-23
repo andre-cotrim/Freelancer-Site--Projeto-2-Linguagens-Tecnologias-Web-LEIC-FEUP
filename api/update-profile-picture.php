@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -70,8 +71,6 @@ try {
     }
 
     echo json_encode(['success' => true, 'message' => 'Profile image updated.', 'imagePath' => $user->profilePic]);
-
 } catch (Exception $e) {
     echo json_encode(['success' => false, 'message' => 'Server error: ' . $e->getMessage()]);
 }
-?>
