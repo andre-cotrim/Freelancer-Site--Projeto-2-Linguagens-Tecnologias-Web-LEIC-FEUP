@@ -29,9 +29,9 @@ function drawOrder(Order $order): void
                 alt="Order Image">
             <figcaption><?php echo htmlspecialchars($order->serviceDescription ?? '', ENT_QUOTES, 'UTF-8'); ?></figcaption>
         </figure>
-        <p><strong>Language: <?php echo htmlspecialchars($order->languageName ?? '', ENT_QUOTES, 'UTF-8'); ?></strong></p>
-        <p><strong>Price: €<?php echo htmlspecialchars(strval($order->negotiatedPrice)); ?> (<?php echo htmlspecialchars(strval($service->price - $order->negotiatedPrice)); ?>€ below the normal price)</strong></p>
-
+        <p><strong>Language:</strong> <?php echo htmlspecialchars($order->languageName ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+        <p><strong>Price:</strong> €<?php echo htmlspecialchars(strval($order->negotiatedPrice)); ?> (<?php echo htmlspecialchars(strval($service->price - $order->negotiatedPrice)); ?>€ below the normal price)</p>
+        <p><strong>Placed by:</strong> <?= $order->buyerName ? htmlspecialchars($order->buyerName) : "Not available" ?></p>
         <?php if ($status === 2): // Completed
             if (!Review::hasReviewForOrder($db, $order->id)): ?>
                 <form method="get" action="../pages/review.php">
