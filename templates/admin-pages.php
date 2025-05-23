@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 function drawAdminUsersTable(array $users, User $currentUser)
 { ?>
+<input type="text" id="search-users" placeholder="Search users..." style="margin-bottom:10px;">
     <table>
         <tr>
             <th>ID</th>
@@ -16,10 +17,11 @@ function drawAdminUsersTable(array $users, User $currentUser)
         <?php foreach ($users as $user): ?>
             <tr>
                 <td>
-                    <?php if ($user->type == 1): ?>
+                    <?php if ($user->type == 2): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
                             <?= $user->id ?>
                         <?php else: ?>
+                            <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
                             <?= $user->id ?>
                         <?php endif; ?>
                 <td><?= $user->name ?></td>
@@ -65,7 +67,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
 <?php
 function drawAdminServicesTable(array $services)
 { ?>
-
+<input type="text" id="search-services" placeholder="Search services...">
     <table>
         <tr>
             <th>ID</th>

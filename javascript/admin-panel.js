@@ -183,3 +183,33 @@ document.querySelectorAll('form button[name="delete_language"]').forEach(btn => 
     }
   });
 });
+
+const userSearch = document.getElementById('search-users');
+if (userSearch) {
+  userSearch.addEventListener('input', function () {
+    const filter = userSearch.value.toLowerCase();
+    document.querySelectorAll('.panel table').forEach(table => {
+      if (table.previousElementSibling === userSearch) {
+        Array.from(table.tBodies[0].rows).forEach(row => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(filter) ? '' : 'none';
+        });
+      }
+    });
+  });
+}
+
+const serviceSearch = document.getElementById('search-services');
+if (serviceSearch) {
+  serviceSearch.addEventListener('input', function () {
+    const filter = serviceSearch.value.toLowerCase();
+    document.querySelectorAll('.panel table').forEach(table => {
+      if (table.previousElementSibling === serviceSearch) {
+        Array.from(table.tBodies[0].rows).forEach(row => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(filter) ? '' : 'none';
+        });
+      }
+    });
+  });
+}
