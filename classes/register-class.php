@@ -31,19 +31,19 @@ class Register
         $errors = [];
 
         if (strlen($register->password) < 8) {
-            $errors[] = "✖ A password deve ter pelo menos 8 caracteres.";
+            $errors[] = "✖ Password must be at least 8 characters long.";
         }
         if (!preg_match('/[A-Z]/', $register->password)) {
-            $errors[] = "✖ A password deve conter pelo menos uma letra maiúscula.";
+            $errors[] = "✖ Password must contain at least one uppercase letter.";
         }
         if (!preg_match('/[a-z]/', $register->password)) {
-            $errors[] = "✖ A password deve conter pelo menos uma letra minúscula.";
+            $errors[] = "✖ Password must contain at least one lowercase letter.";
         }
         if (!preg_match('/[0-9]/', $register->password)) {
-            $errors[] = "✖ A password deve conter pelo menos um número.";
+            $errors[] = "✖ Password must contain at least one number.";
         }
         if (!preg_match('/[\W_]/', $register->password)) {
-            $errors[] = "✖ A password deve conter pelo menos um símbolo.";
+            $errors[] = "✖ Password must contain at least one symbol.";
         }
 
         return $errors;
@@ -52,16 +52,16 @@ class Register
     public static function validateRegisterFields(PDO $db, string $name, string $username, string $email, string $password, string $confirmPassword, array $passwordErrors): ?string
     {
         if (empty($name) || empty($username) || empty($email) || empty($password) || empty($confirmPassword)) {
-            return "✖ Todos os campos são obrigatórios.";
+            return "✖ All fields are required.";
         }
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return "✖ Email inválido.";
+            return "✖ Invalid email.";
         }
         if (Register::checkUserExists($db, $username, $email)) {
-            return "✖ O username ou email já estão em uso.";
+            return "✖ Username or email already in use.";
         }
         if ($password !== $confirmPassword) {
-            return "✖ As passwords não coincidem.";
+            return "✖ Passwords do not match.";
         }
         if (!empty($passwordErrors)) {
             return "✖<br>" . implode("<br>", $passwordErrors);

@@ -29,12 +29,14 @@ document.getElementById('editpassword-form').addEventListener('submit', async fu
             const result = await response.json();
 
             if (result.success) {
+                 messageDiv.className = 'password-errors success';
                 messageDiv.innerHTML = result.message;
                 setTimeout(() => {
                     modal.style.display = 'none';
                     e.target.reset();
                 }, 1500);
             } else {
+                messageDiv.className = 'password-errors error';
                 if (Array.isArray(result.errors)) {
                     result.errors.forEach(msg => {
                         messageDiv.innerHTML += `<div>${msg}</div>`;

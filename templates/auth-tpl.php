@@ -25,7 +25,6 @@ function drawLogin(): void
  function drawRegister(): void { ?>
     <h1>Welcome! Create your account to get started</h1>
 
-  <div class="form-wrapper">
     <form method="POST" class="auth-form">
       <fieldset>
         <legend>Register</legend>
@@ -47,7 +46,6 @@ function drawLogin(): void
         <button type="submit" class="submit-auth">Register</button>
         <a href="../pages/login.php" class="link">I have account already</a>
       </fieldset>
-    </form>
       <div class="message"></div>
-  </div>
+    </form>
 <?php } ?>

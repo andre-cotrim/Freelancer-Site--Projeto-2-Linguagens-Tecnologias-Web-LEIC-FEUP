@@ -42,9 +42,5 @@ drawEditClientProfile($client, $error);
 drawFooter();
 ?>
 <script src="../javascript/edit-profile.js" defer></script>
-
-<script>
-
-</script>
 <link rel="stylesheet" href="../css/edit-profile.css">
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

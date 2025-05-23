@@ -13,8 +13,9 @@
     .map(td => td.textContent.trim().toLowerCase());
 
       if (existingCategories.includes(newCategory)) {
-    messageDiv.textContent = "Esta categoria já existe!";
+    messageDiv.textContent = "This category already exists!";;
     messageDiv.style.color = "red";
+    messageDiv.style.backgroundColor = "#ffeaea";
     return;
   }
 
@@ -31,10 +32,11 @@
     if (result.success) {
     messageDiv.textContent = result.message;
     messageDiv.style.color = "green";
+    messageDiv.style.backgroundColor = "#e6ffed"; 
     addCategoryForm.reset();
     setTimeout(() => window.location.reload(), 1000);
   } else {
-    messageDiv.textContent = result.error || "Erro ao adicionar categoria.";
+    messageDiv.textContent = result.error || "Error adding category.";
     messageDiv.style.color = "red";
   }
     });
@@ -138,6 +140,7 @@ if (addLanguageForm) {
 
     if (existingLanguages.includes(newLanguage)) {
       messageDiv.textContent = "This language already exists!";
+        messageDiv.style.backgroundColor = "#ffeaea";
       messageDiv.style.color = "red";
       return;
     }
@@ -153,11 +156,13 @@ if (addLanguageForm) {
 
     if (result.success) {
       messageDiv.textContent = result.message;
+      messageDiv.style.backgroundColor = "#e6ffed"; 
       messageDiv.style.color = "green";
       addLanguageForm.reset();
-      window.location.reload();
+      setTimeout(() => window.location.reload(), 1000);
     } else {
       messageDiv.textContent = result.error || "Error adding language.";
+      messageDiv.style.backgroundColor = "#ffeaea";
       messageDiv.style.color = "red";
     }
   });
