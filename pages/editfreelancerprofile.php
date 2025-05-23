@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 session_start();
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
@@ -17,9 +18,9 @@ if (!isset($_SESSION['user_id']) && User::isFreelancer($db,$userId)) {
     exit();
 }
 
-$userIsLoggedIn = true;
-$userIsFreelancer = true;
+
 $passwordErrors = [];
+ $error = "";
 
 try {
 
@@ -38,24 +39,27 @@ try {
         $username = trim($_POST['username']);
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
-        // $profilePic = $freelancer['profile_pic']; 
-
         updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location);
 
-        header("Location: freelancerprofile.php");
+        $error = updateFreelancerProfile($db,$freelancer->id,$name,$username,$bio,$location);
+
+        if($error === ""){
+        header("Location: freelancerprofile.php?id=" . $freelancer->id);
+
         exit();
+        }
     }
 
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
+    die("There was an error, please try again.");
 }
 
 drawHeader("index");
-drawEditFreelancerProfile($freelancer,$passwordErrors);
+drawEditFreelancerProfile($freelancer,$passwordErrors, $error);
 drawFooter();
 ?>
 
-<script src="../javascript/edit-profile.js"></script>
+<script src="../javascript/edit-profile.js" defer></script>
 <!-- falta editar fuso horario -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -63,4 +67,5 @@ document.addEventListener('DOMContentLoaded', function() {
     openPasswordModal();
   <?php endif; ?>
 });
-</script>
+defer</script>
+<link rel="stylesheet" href="../css/edit-profile.css">

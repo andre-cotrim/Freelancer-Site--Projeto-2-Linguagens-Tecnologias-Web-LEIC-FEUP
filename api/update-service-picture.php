@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -26,7 +27,7 @@ try {
         exit;
     }
 
-    $service = Service::getService($db, $_POST['service_id']);
+    $service = Service::getService($db, intval($_POST['service_id']));
 
     if (!$service || $service->providerId !== $user->id) {
         echo json_encode(['success' => false, 'message' => 'Not your service!']);

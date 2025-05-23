@@ -6,14 +6,14 @@ require_once(__DIR__ . '/../classes/freelancer-request-class.php');
 <?php
 function drawFreelancerRequest(FreelancerRequest $request): void {
     ?>
-    <article id="freelancer-request" data-request-id="<?php echo htmlspecialchars((string)$request->id, ENT_QUOTES, 'UTF-8'); ?>">
+    <article id="freelancer-request" data-request-id="<?php echo htmlspecialchars(strval($request->id), ENT_QUOTES, 'UTF-8'); ?>">
         <h3>Requested by: <?php echo htmlspecialchars($request->name, ENT_QUOTES, 'UTF-8'); ?></h3>
         <p>Username: <?php echo htmlspecialchars($request->username, ENT_QUOTES, 'UTF-8'); ?></p>
         <p>Email: <?php echo htmlspecialchars($request->email, ENT_QUOTES, 'UTF-8'); ?></p>
         <p>Motivation: <?php echo htmlspecialchars($request->motivation, ENT_QUOTES, 'UTF-8'); ?></p>
         <p>Request Date: <?php echo htmlspecialchars($request->request_date, ENT_QUOTES, 'UTF-8'); ?></p>
-        <button type="button" class="accept-request" data-action="acceptRequest" data-request-id="<?php echo htmlspecialchars((string)$request->id, ENT_QUOTES, 'UTF-8'); ?>">Accept</button>
-        <button type="button" class="reject-request" data-action="rejectRequest" data-request-id="<?php echo htmlspecialchars((string)$request->id, ENT_QUOTES, 'UTF-8'); ?>">Reject</button>
+        <button type="button" class="accept-request" data-action="acceptRequest" data-request-id="<?php echo htmlspecialchars(strval($request->id), ENT_QUOTES, 'UTF-8'); ?>">Accept</button>
+        <button type="button" class="reject-request" data-action="rejectRequest" data-request-id="<?php echo htmlspecialchars(strval($request->id), ENT_QUOTES, 'UTF-8'); ?>">Reject</button>
     </article>
 <?php } ?>
 

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/auth-tpl.php');
@@ -36,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         }
     } catch (PDOException $e) {
-        $message = "✖ Erro ao conectar ao banco de dados: " . htmlspecialchars($e->getMessage());
+        $message = "There was an error, please try again.";
     }
 }
 

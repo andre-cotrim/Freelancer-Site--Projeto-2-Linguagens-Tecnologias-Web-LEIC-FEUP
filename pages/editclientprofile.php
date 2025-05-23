@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 session_start();
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
@@ -12,7 +13,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$userIsLoggedIn = true;
 $passwordErrors = [];
 $error = "";
 
@@ -37,8 +37,6 @@ try {
         $username = trim($_POST['username']);
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
-        //$profilePic = $freelancer['profile_pic']; 
-
         $error = updateClientProfile($db,$userId,$name,$username,$bio,$location);
 
         if($error === ""){
@@ -48,18 +46,20 @@ try {
     }
 
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
+    die("There was an error, please try again.");
 }
 drawHeader("index");
 drawEditClientProfile($client,$passwordErrors, $error);
 drawFooter();
 ?>
 
-<script src="../javascript/edit-profile.js"></script>
+<script src="../javascript/edit-profile.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   <?php if (!empty($passwordErrors)): ?>
     openPasswordModal();
   <?php endif; ?>
 });
+defer
 </script>
+<link rel="stylesheet" href="../css/edit-profile.css">

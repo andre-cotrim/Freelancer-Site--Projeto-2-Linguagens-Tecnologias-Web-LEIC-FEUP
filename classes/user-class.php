@@ -151,25 +151,27 @@ class User {
 
   }
 
-  public static function arrayToUsers(array $usersArray): array {
-      $users = [];
-      foreach ($usersArray as $userData) {
-          $users[] = new User(
-              $userData['id'],
-              $userData['name'],
-              $userData['username'],
-              $userData['email'],
-              $userData['password_hash'],
-              isset($userData['type']) ? (int)$userData['type'] : 0, 
-              $userData['motivation'],
-              $userData['profile_pic'],
-              $userData['bio'],
-              $userData['location'],
-              $userData['timezone'],
-              $userData['rating']
-          );
-      }
-      return $users;
-  }
+  public static function getAllUsers(PDO $db): array {
+    $stmt = $db->query('SELECT * FROM USER');
+    $usersArray = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $users = [];
+    foreach ($usersArray as $user) {
+        $users[] = new User(
+            $user['id'],
+            $user['name'],
+            $user['username'],
+            $user['email'],
+            $user['password_hash'],
+            $user['type'],
+            $user['motivation'],
+            $user['profile_pic'],
+            $user['bio'],
+            $user['location'],
+            $user['timezone'],
+            $user['rating']
+        );
+    }
+    return $users;
+}
 
 }

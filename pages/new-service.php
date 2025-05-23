@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -16,8 +17,8 @@ if (!(User::isFreelancer($db, $_SESSION['user_id']) || User::isAdmin($db, $_SESS
     header("Location: client.php");
     exit();
 }
-
 drawHeader("index");
 drawNewServiceForm($db);
 drawFooter();
 ?>
+<link rel="stylesheet" href="../css/service-form.css">

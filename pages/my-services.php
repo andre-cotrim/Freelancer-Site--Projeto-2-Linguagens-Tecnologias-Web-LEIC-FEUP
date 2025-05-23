@@ -22,22 +22,23 @@ try {
     }
     $services = Service::getServicesByProviderId($db, $_SESSION['user_id']);
   } catch (PDOException $e) {
-      echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+      echo "<p>There was an error, please try again.</p>";
       exit;
   }
 
   drawHeader('index');
 ?>
 
-<form action="new-service.php" method="get" style="margin-bottom: 1em;">
-    <button type="submit">Create a new service</button>
-</form>
+<link rel="stylesheet" href="../css/my-services.css">
 
+
+<h2 class="services-title">My Available Services</h2>
 <main>
-  <h2>My Available Services</h2>
   <?php drawEditableServices($services);?>
 </main>
-
+<form action="new-service.php" method="get">
+    <button type="submit">Create a new service</button>
+</form>
 <?php
 drawFooter();
 ?>

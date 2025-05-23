@@ -1,0 +1,75 @@
+/* Button container for editable service */
+.service-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 1em;
+}
+
+/* Optional: style buttons consistently */
+.service-buttons button {
+  padding: 0.5em 1em;
+  font-size: 1em;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.25rem;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+/* Match layout of inline form */
+.service-buttons form {
+  margin: 0;
+}
+
+/* Center the form and make it compact */
+form[action="new-service.php"] {
+  display: flex;
+  justify-content: center;
+  margin: 0.5em 0 0.5em 0;
+}
+
+/* Style the create button to stand out */
+form[action="new-service.php"] button {
+  background: #444;
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: 600;
+  padding: 0.75em 2em;
+  border: none;
+  border-radius: 2em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  letter-spacing: 0.03em;
+}
+
+form[action="new-service.php"] button:hover,
+form[action="new-service.php"] button:focus {
+  background: #444;
+  transform: translateY(-2px) scale(1.03);
+  outline: none;
+}
+
+.services-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #444;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.01em;
+  position: relative;
+}
+
+.services-title::after {
+  content: "";
+  display: block;
+  margin: 0.5em auto 0 auto;
+  width: 3.5em;
+  height: 0.18em;
+  background: linear-gradient(90deg, #a259fa 60%, #7c3aed 100%);
+  border-radius: 1em;
+  opacity: 0.7;
+}

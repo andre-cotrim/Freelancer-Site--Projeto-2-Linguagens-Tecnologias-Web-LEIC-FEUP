@@ -149,8 +149,7 @@
 <?php } ?>
 
 <?php function drawAdminNav(): void { ?>
-    <a href="../pages/admin-users.php">Admin Users</a>
-    <a href="../pages/admin-services.php">Admin Services</a>
+    <a href="../pages/admin-panel.php">Admin Panel</a>
     <a href="../pages/become-freelancer-request.php">Freelancer Requests</a>
     <a href="../pages/my-orders-clients.php">My Orders</a>
     <a href="../pages/messages.php">Messages</a>

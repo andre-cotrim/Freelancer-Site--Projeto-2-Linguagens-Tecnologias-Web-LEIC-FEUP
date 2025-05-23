@@ -37,19 +37,8 @@ class Category {
         $stmt->execute([$category]);
         return "Categoria adicionada!";
     } catch (PDOException $e) {
-        return "Erro: " . $e->getMessage();
+        return "There was an error, please try again.";
     }
-}
-
-  public static function arrayToCategories(array $categoriesArray): array {
-    $categories = [];
-    foreach ($categoriesArray as $catData) {
-        $categories[] = new Category(
-            (int)$catData['id'],
-            (string)$catData['name']
-        );
-    }
-    return $categories;
 }
 
 }

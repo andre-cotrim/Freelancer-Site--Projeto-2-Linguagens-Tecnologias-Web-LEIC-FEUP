@@ -72,7 +72,7 @@
           <h3><?= htmlspecialchars($provider->name) ?></h3>
           <div class="provider-profile">
               <figure class="profile-pic-container">
-                  <a href="../pages/freelancerprofile.php?id=<?= $provider->id ?>" class="profile-link">
+                  <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->id))) ?>" class="profile-link">
                     <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic" />
                   </a>
               </figure>
@@ -80,11 +80,11 @@
                   <p><strong>Username:</strong> <?= htmlspecialchars($provider->username) ?></p>
                   <p><strong>Location:</strong> <?= htmlspecialchars($provider->location) ?></p>
                   <p><strong>Bio:</strong> <?= nl2br(htmlspecialchars($provider->bio)) ?></p>
-                  <p><strong>Rating:</strong> <?= htmlspecialchars((string)$provider->rating) ?> / 5</p>
+                  <p><strong>Rating:</strong> <?= htmlspecialchars(strval($provider->rating)) ?> / 5</p>
               </div>
           </div>
           <div class="provider-actions">
-              <a href="messages.php?contact_id=<?= $provider->id ?>" class="contact-btn">Contact Me</a>
+              <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="contact-btn">Contact Me</a>
           </div>
       </section>
       <section class="service-details">
@@ -92,8 +92,8 @@
           <div class="service-content">
               <div class="service-info">
                   <p><strong>Price:</strong> $<?= number_format($service->price, 2) ?></p>
-                  <p><strong>Delivery Time:</strong> <?= $service->minDeliveryTimeDays ?> - <?= $service->maxDeliveryTimeDays ?> days</p>
-                  <p><strong>Category:</strong> <?= htmlspecialchars((string)$service->categoryName) ?></p>
+                  <p><strong>Delivery Time:</strong> <?= htmlspecialchars(strval($service->minDeliveryTimeDays)) ?> - <?= htmlspecialchars(strval($service->maxDeliveryTimeDays)) ?> days</p>
+                  <p><strong>Category:</strong> <?= htmlspecialchars(strval($service->categoryName)) ?></p>
               </div>
           </div>
       </section>
@@ -123,22 +123,24 @@ function drawEditableService(Service $service): void {
         }
     }
     ?>
-    <article id="available-service-<?= (int)$service->id ?>">
+    <article id="available-service-<?= htmlspecialchars(strval($service->id)) ?>">
         <figure>
             <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
             <figcaption><?= htmlspecialchars($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
         </figure>
-        <p>Price: <?= htmlspecialchars((string)$service->price, ENT_QUOTES, 'UTF-8') ?></p>
+        <p>Price: <?= htmlspecialchars(strval($service->price), ENT_QUOTES, 'UTF-8') ?></p>
         <p>Languages:
             <?php foreach ($service->languageNames as $language): ?>
                 <?= htmlspecialchars($language, ENT_QUOTES, 'UTF-8') ?>
             <?php endforeach; ?>
         </p>
-        <form action="edit-service.php" method="get" style="margin-bottom: 1em;">
-            <input type="hidden" name="id" value="<?= (int)$service->id ?>">
-            <button type="submit">Edit</button>
-        </form>
-        <button class="delete-service-btn" data-service-id="<?= (int)$service->id ?>" style="margin-left: 1em;">Delete</button>
+        <div class="service-buttons">
+            <form action="edit-service.php" method="get">
+                <input type="hidden" name="id" value="<?= htmlspecialchars(strval($service->id)) ?>">
+                <button type="submit">Edit</button>
+            </form>
+            <button class="delete-service-btn" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>">Delete</button>
+        </div>
     </article>
 <?php } ?>
 
@@ -192,10 +194,24 @@ function drawEditServiceForm(PDO $db, Service $service): void {
     <main>
     <h1>Edit Service</h1>
     <form class="service-form">
-        <h2>Service Image</h2>
-        <img id="servicePhotoPreview" src="<?= $imagePath ?>" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
+      <div class="image-upload-group">
+        <!-- preview -->
+        <img id="servicePhotoPreview"
+             src="<?= $imagePath ?>"
+             alt="Service Photo">
+
+        <!-- controls -->
+        <div class="image-controls">
+          <!-- custom file-picker button -->
+          <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
+
+          <!-- delete button (original id kept) -->
+          <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+        </div>
+
+        <!-- real file input (visually hidden, still fully accessible) -->
         <input type="file" id="servicePhotoInput" accept="image/*">
-        <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+      </div>
     </form>
 
     <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
@@ -240,9 +256,9 @@ function drawEditServiceForm(PDO $db, Service $service): void {
     </main>
 
     <script>
-        const availableLanguages = <?= json_encode($languages) ?>;
-        const initialLanguages = <?= json_encode($serviceLanguages) ?>;
-    </script>
+        const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+     defer </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/edit-service.js" defer></script>
     <?php
@@ -260,10 +276,24 @@ function drawNewServiceForm(PDO $db): void {
     <h1>Create a New Service</h1>
 
     <form class="service-form">
-        <h2>Service Image</h2>
-        <img id="servicePhotoPreview" src="../uploads/default_service_pic.jpg" alt="Service Photo" style="max-width: 200px; display: block; margin-bottom: 1rem;">
+      <div class="image-upload-group">
+        <!-- preview -->
+        <img id="servicePhotoPreview"
+             src="../uploads/default_service_pic.jpg"
+             alt="Service Photo">
+
+        <!-- controls -->
+        <div class="image-controls">
+          <!-- custom file-picker button -->
+          <label for="servicePhotoInput" class="file-upload-btn" id="chooseServiceImage">Choose Image</label>
+
+          <!-- delete button (original id kept) -->
+          <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+        </div>
+
+        <!-- real file input (visually hidden, still fully accessible) -->
         <input type="file" id="servicePhotoInput" accept="image/*">
-        <button type="button" id="deleteServicePhotoBtn">Delete Image</button>
+      </div>
     </form>
 
     <form method="POST" id="newServiceForm" class="service-form">
@@ -298,9 +328,9 @@ function drawNewServiceForm(PDO $db): void {
     </main>
     <?php $serviceLanguages = []; ?>
     <script>
-        const availableLanguages = <?= json_encode($languages) ?>;
-        const initialLanguages = <?= json_encode($serviceLanguages) ?>;
-    </script>
+        const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    defer </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/new-service.js" defer></script>
 <?php } ?>
@@ -318,7 +348,7 @@ function drawNewServiceForm(PDO $db): void {
         <?php if ($i == $page): ?>
           <strong style="margin:0 4px;"><?= $i ?></strong>
         <?php else: ?>
-          <a href="<?= $url ?>" style="margin:0 4px;"><?= $i ?></a>
+          <a href="<?= htmlspecialchars($url) ?>" style="margin:0 4px;"><?= $i ?></a>
         <?php endif; ?>
       <?php endfor; ?>
     </nav>

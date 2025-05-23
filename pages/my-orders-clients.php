@@ -28,7 +28,7 @@ try {
     $completedOrders = $categorizedOrders['completed'];
 
 } catch (PDOException $e) {
-    echo "<p>Connection failed: " . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<p>There was an error, please try again.</p>";
     exit();
 }
 
@@ -36,9 +36,10 @@ drawHeader('index');
 ?>
 
 <script src="/../javascript/my-orders-clients.js" defer></script>
+<link rel="stylesheet" href="../css/my-orders-clients.css">
 
-<form action="index.php" method="get">
-    <button type="submit">Make a new Order</button>
+<form action="index.php" method="get" class="new-order-container">
+    <button type="submit">New Order</button>
 </form>
 
 <main>

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../templates/admin-pages.php');
@@ -63,5 +64,7 @@ $services = Service::arrayToServices($db,$servicesArray);
 $categoriesArray = $db->query("SELECT * FROM CATEGORY ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
 $categories = Category::arrayToCategories($categoriesArray);
 drawHeader("index");
-drawAdminServicesTable($services,$categories,$addCategoryMsg,$search);
+drawAdminServicesTable($services,$search);
+drawAdminCategoriesTable($categories,$addCategoryMsg);
+
 ?>

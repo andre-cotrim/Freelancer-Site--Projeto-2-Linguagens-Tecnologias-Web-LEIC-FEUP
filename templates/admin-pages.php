@@ -2,11 +2,6 @@
 declare(strict_types = 1); 
 
 function drawAdminUsersTable(array $users, User $currentUser) { ?>
-    <h1>Admin Panel - Users</h1>
-    <form class="search-bar" method="get">
-        <input type="text" name="search" placeholder="Search for user..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
-        <button type="submit">Search</button>
-    </form>
     <table>
         <tr>
             <th>ID</th>
@@ -20,9 +15,8 @@ function drawAdminUsersTable(array $users, User $currentUser) { ?>
         <tr>
             <td>
                 <?php if ($user->type == 1):?>
-                    <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
-                    <?= $user->id ?>
-                    </a>
+                   <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
+                <?= $user->id ?>
                 <?php else: ?>
                     <?= $user->id ?>
                 <?php endif; ?>
@@ -53,7 +47,7 @@ function drawAdminUsersTable(array $users, User $currentUser) { ?>
                         <button type="submit" name="delete_user" class="delete-btn">Delete</button>
                     </form>
                 <?php else: ?>
-                    <span style="color:gray;">(You)</span>
+                    <span>(You)</span>
                 <?php endif; ?>
             </td>
         </tr>
@@ -62,13 +56,7 @@ function drawAdminUsersTable(array $users, User $currentUser) { ?>
 <?php } ?>
 
 <?php
-function drawAdminServicesTable(array $services, array $categories, string $addCategoryMsg = '', string $search = '') { ?>
-    <h1>Admin Panel - Services and Categories</h1>
-
-    <form class="search-bar" method="get">
-        <input type="text" name="search" placeholder="Search for user or category..." value="<?= $search ?>">
-        <button type="submit">Search</button>
-    </form>
+function drawAdminServicesTable(array $services) { ?>
 
     <table>
         <tr>
@@ -103,11 +91,14 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
         </tr>
         <?php endforeach; ?>
     </table>
+<?php }
+?>
 
-    <div class="add-category">
+<?php
+function drawAdminCategoriesTable(array $categories, string $addCategoryMsg = '') { ?>
     <h2>Add category</h2>
     <?php if ($addCategoryMsg): ?>
-        <div style="color: green;"><?= $addCategoryMsg ?></div>
+        <div><?= $addCategoryMsg ?></div>
     <?php endif; ?>
     <form method="post">
         <input type="text" name="category" placeholder="New Category" required>
@@ -126,6 +117,58 @@ function drawAdminServicesTable(array $services, array $categories, string $addC
             </tr>
         <?php endforeach; ?>
     </table>
+<?php }
+?>
+<?php
+function drawAdminLanguagesTable(array $languages, string $addLanguageMsg = '') { ?>
+    <h2>Add Language</h2>
+    <?php if ($addLanguageMsg): ?>
+        <div><?= $addLanguageMsg ?></div>
+    <?php endif; ?>
+    <form method="post">
+        <input type="text" name="language" placeholder="New Language" required>
+        <button type="submit" name="add_language">Add</button>
+    </form>
+    <h3>Languages:</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+        </tr>
+        <?php foreach ($languages as $lang): ?>
+            <tr>
+                <td><?= $lang->id ?></td>
+                <td><?= $lang->name ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+<?php }
+?>
+
+<?php
+function drawAdminPanel(User $currentUser, array $users, array $services, array $categories, array $languages, string $addCategoryMsg = '', string $addLanguageMsg = '') { ?>
+
+<h1>Admin Panel</h1>
+
+<button class="accordion">Users</button>
+<div class="panel">
+    <?php drawAdminUsersTable($users, $currentUser); ?>
 </div>
+
+<button class="accordion">Services</button>
+<div class="panel">
+    <?php drawAdminServicesTable($services); ?>
+</div>
+
+<button class="accordion">Categories</button>
+<div class="panel">
+    <?php drawAdminCategoriesTable($categories, $addCategoryMsg); ?>
+</div>
+
+<button class="accordion">Languages</button>
+<div class="panel">
+    <?php drawAdminLanguagesTable($languages, $addLanguageMsg); ?>
+</div>
+
 <?php }
 ?>

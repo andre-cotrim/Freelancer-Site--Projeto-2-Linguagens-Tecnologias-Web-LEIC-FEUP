@@ -28,7 +28,7 @@ try {
         die("Freelancer não encontrado.");
     }
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
+    die("There was an error, please try again.");
 }
 
 drawHeader("index");
@@ -36,4 +36,4 @@ $services = Service::getServicesByProviderId($db, $freelancerId);
 drawFreelancerProfile($freelancer, $services, $currentUser);
 drawFooter();
 ?>
-<script src="../javascript/profile-tab.js"></script>
+<script src="../javascript/profile-tab.js" defer></script>

@@ -1,0 +1,57 @@
+#profile-picture-section {
+  text-align: center;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Style for the image */
+#profile-picture-section .profile-picture-preview {
+  display: block;
+  margin: 1rem auto;
+  max-width: 150px;
+  height: auto;
+  border-radius: 50%;
+  border: 2px solid #444;
+}
+
+/* New container to align buttons side-by-side */
+#profile-picture-section .profile-button-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Upload button styling */
+#profile-picture-section .profile-upload-label {
+  font-weight: bold;
+  background-color: #444;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  margin: 0.5em 0;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: inline-block;
+}
+
+#profile-picture-section .profile-upload-label input[type="file"] {
+  display: none;
+}
+
+/* Delete button styling */
+#profile-picture-section #deleteProfilePicBtn {
+  background-color: #b44343;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#profile-picture-section #deleteProfilePicBtn:hover {
+  background-color: #922e2e;
+}

@@ -100,128 +100,26 @@ article strong {
     font-size: 1rem;
 }
 
-button,
-.button {
-    display: inline-block;
-    padding: 0.75em 2em;
-    font-size: 1rem;
-    font-weight: bold;
-    color: #fff;
-    background-color: #444;
-    border: none;
-    border-radius: 0.5em;
-    box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.08); /* 2px 8px */
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-    margin: 0.5em 0;
-    text-align: center;
-    text-decoration: none;
+button {
+  display: inline-block;
+  padding: 0.75em 2em;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #444;
+  border: none;
+  border-radius: 0.5em;
+  box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.08); /* 2px 8px */
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  margin: 0.5em 0;
+  text-align: center;
+  text-decoration: none;
 }
 
-button:hover,
-.button:hover {
-    background-color: #666;
-    transform: translateY(-0.125rem) scale(1.04); /* 2px */
+button:active {
+  transform: scale(0.98);
 }
-
-button:active,
-.button:active {
-    background-color: #666;
-    transform: scale(0.98);
-}
-
-.service-form {
-    width: 100%;
-    max-width: 82rem;
-    margin: 3rem auto;
-    padding: 2.5rem;
-    background-color: #ffffff;
-    border-radius: 0.75rem;
-    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.06);
-    font-family: sans-serif;
-}
-
-.service-form label {
-    display: block;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 0.5rem;
-}
-
-.service-form textarea,
-.service-form select,
-.service-form input[type="number"],
-.service-form input[type="text"] {
-    width: 100%;
-    padding: 0.875em 1em;
-    font-size: 1rem;
-    border: 0.0625rem solid #ccc;
-    border-radius: 0.5rem;
-    background-color: #fafafa;
-    margin-bottom: 1.5rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.service-form textarea:focus,
-.service-form select:focus,
-.service-form input[type="number"]:focus,
-.service-form input[type="text"]:focus {
-    border-color: #ff6600;
-    box-shadow: 0 0 0 0.125rem rgba(255, 102, 0, 0.2);
-    background-color: #fff;
-    outline: none;
-}
-
-.service-form ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    margin-bottom: 1.5rem;
-    padding-left: 0;
-}
-
-.service-form ul li {
-    background-color: #ff6600;
-    color: #fff;
-    padding: 0.5em 1em;
-    border-radius: 1.5rem;
-    font-size: 0.875rem;
-    position: relative;
-}
-
-.service-form ul li::after {
-    content: "×";
-    font-weight: bold;
-    margin-left: 0.5rem;
-    cursor: pointer;
-    opacity: 0.8;
-}
-
-.service-form button {
-    width: 100%;
-    padding: 0.75em;
-    font-size: 1.125rem;
-    font-weight: bold;
-    background-color: #ff6600;
-    color: white;
-    border: none;
-    border-radius: 0.5em;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.service-form button:hover {
-    background-color: #333;
-    transform: translateY(-0.125rem) scale(1.02);
-}
-
-.service-form button:active {
-    background-color: #333;
-    transform: scale(0.98);
-}
-
 
 /* Responsive Layout */
 @media (max-width: 48rem) { /* 768px */
@@ -242,6 +140,11 @@ button:active,
     .grid {
         grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); /* 200px */
     }
+}
+
+main {
+  margin-left: 4rem;
+  margin-right: 4rem;
 }
 
 /* login e register */
@@ -628,4 +531,40 @@ profile-card a:hover {
 
 .pagination a:hover {
   background: #ccc;
+}
+
+.accordion {
+  cursor: pointer;
+  padding: 2rem;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 2rem;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+  background: #f1f1f1;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.accordion:hover {
+  background-color: #e0e0e0;
+  transform: scale(1.01);
+}
+
+.accordion.active {
+  background-color: #d0d0d0;
+  color: #000;
+}
+
+.panel {
+  padding: 2rem;
+  display: none;
+  background-color: #fff;
+  overflow: hidden;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  animation: fadeIn 0.3s ease-in-out;
 }

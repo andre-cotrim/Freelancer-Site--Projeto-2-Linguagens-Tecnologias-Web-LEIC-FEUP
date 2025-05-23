@@ -69,4 +69,31 @@ cancelButtons.forEach(button => {
       alert('Network error. Please try again.');
     });
   }
+
+
+function accordion() {
+  const headers = document.querySelectorAll('.accordion-header');
   
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isOpen = content.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.accordion-content').forEach(c => {
+        c.style.maxHeight = null;
+        c.classList.remove('open');
+      });
+      document.querySelectorAll('.accordion-header').forEach(h => {
+        h.classList.remove('active');
+      });
+      // Toggle this one
+      if (!isOpen) {
+        header.classList.add('active');
+        content.classList.add('open');
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    });
+  });
+}
+
+accordion();

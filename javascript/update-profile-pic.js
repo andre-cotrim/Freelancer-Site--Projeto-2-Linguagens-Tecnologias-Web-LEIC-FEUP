@@ -22,7 +22,7 @@ document.getElementById('profile_picture').addEventListener('change', function()
       const profileImage = document.getElementById('profilePicturePreview');
       
       // To avoid cached image, add a timestamp param
-      profileImage.src = data.imagePath + '?' + new Date().getTime();
+      profileImage.src = data.imagePath;
       uploadMessage.style.color = 'green';
       uploadMessage.textContent = 'Profile picture updated!';
     } else {
@@ -37,6 +37,8 @@ document.getElementById('profile_picture').addEventListener('change', function()
 });
 
 document.getElementById('deleteProfilePicBtn').addEventListener('click', function () {
+    const uploadMessage = document.getElementById('uploadMessage');
+    uploadMessage.textContent = ''; // clear old messages
     fetch('../api/update-profile-picture.php', {
         method: 'POST',
         credentials: 'include' // include session cookie
@@ -48,8 +50,11 @@ document.getElementById('deleteProfilePicBtn').addEventListener('click', functio
             // Optionally update the <img> element
             const profileImg = document.getElementById('profilePicturePreview');
             profileImg.src = data.imagePath;
+            uploadMessage.style.color = 'green';
+            uploadMessage.textContent = 'Profile picture set to default!';
         } else {
-            alert('Error: ' + data.message);
+          uploadMessage.style.color = 'red';
+          uploadMessage.textContent = 'Failed to delete image.';
         }
     })
     .catch(error => {

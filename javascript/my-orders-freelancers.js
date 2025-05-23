@@ -4,6 +4,9 @@ function attachAcceptRejectButtons() {
   
     const orders = pendingOrdersSection.querySelectorAll('article');
     orders.forEach(order => {
+      const buttonContainer = document.createElement('div');
+      buttonContainer.id = 'order-buttons'; // Add class for styling
+
       const acceptButton = document.createElement('button');
       acceptButton.textContent = 'Accept';
       acceptButton.type = 'button';
@@ -16,8 +19,9 @@ function attachAcceptRejectButtons() {
       rejectButton.dataset.action = 'rejectOrder';
       rejectButton.dataset.orderId = order.dataset.orderId || '';
   
-      order.appendChild(acceptButton);
-      order.appendChild(rejectButton);
+      buttonContainer.appendChild(acceptButton);
+      buttonContainer.appendChild(rejectButton);
+      order.appendChild(buttonContainer);
     });
 }
 
@@ -36,20 +40,22 @@ function attachCancelButtons() {
     });
 }
 
+function attachCompleteButton(order) {
+  const button = document.createElement('button');
+  button.textContent = 'Complete Order';
+  button.type = 'button';
+  button.dataset.action = 'completeOrder';
+  button.dataset.orderId = order.dataset.orderId || '';
+  button.dataset.clientId = order.dataset.clientId || '';
+  order.appendChild(button);
+}
+
 function attachCompleteButtons() {
     const openOrdersSection = document.querySelector('#open-orders');
     if (!openOrdersSection) return;
   
     const orders = openOrdersSection.querySelectorAll('article');
-    orders.forEach(order => {
-      const button = document.createElement('button');
-      button.textContent = 'Complete Order';
-      button.type = 'button';
-      button.dataset.action = 'completeOrder';
-      button.dataset.orderId = order.dataset.orderId || '';
-      button.dataset.clientId = order.dataset.clientId || '';
-      order.appendChild(button);
-    });
+    orders.forEach(order => attachCompleteButton(order));
 }
 
 function handleCancel(button) {
@@ -219,32 +225,53 @@ async function handleComplete(event) {
     const completeData = await completeRes.json();
 
     if (completeData.success) {
-        document.body.removeChild(modalOverlay);
-        const article = document.querySelector(`#open-orders article[data-order-id="${orderId}"]`);
-        article.querySelectorAll('button').forEach(btn => btn.remove());
-        let openSection = document.getElementById('open-orders');
-        let completedSection = document.getElementById('completed-orders');
-        if (!completedSection) {
-          const header = document.createElement('h2');
-          header.textContent = 'My Completed Orders';
-          document.querySelector('main').appendChild(header);
-
-          completedSection = document.createElement('section');
-          completedSection.id = 'completed-orders';
-          document.querySelector('main').appendChild(completedSection);
-        }
+      document.body.removeChild(modalOverlay);
+    
+      const article = document.querySelector(`#open-orders article[data-order-id="${orderId}"]`);
+      if (!article) return;
+    
+      // Remove buttons (assumes all action buttons should go away)
+      article.querySelectorAll('button').forEach(btn => btn.remove());
+    
+      // Find open/completed sections
+      const openSection = document.getElementById('open-orders');
+      let completedSection = document.getElementById('completed-orders');
+      let completedAccordion = completedSection?.closest('.accordion-item');
+    
+      // Create completed section if it doesn't exist
+      if (!completedSection) {
+        // Accordion item
+        completedAccordion = document.createElement('div');
+        completedAccordion.className = 'accordion-item';
+      
+        // Accordion header
+        const completedHeader = document.createElement('button');
+        completedHeader.className = 'accordion-header';
+        completedHeader.textContent = 'My Completed Orders';
+      
+        // Accordion content section
+        completedSection = document.createElement('section');
+        completedSection.className = 'accordion-content grid';
+        completedSection.id = 'completed-orders';
+      
+        completedAccordion.appendChild(completedHeader);
+        completedAccordion.appendChild(completedSection);
+      
+        document.querySelector('main').appendChild(completedAccordion);
         completedSection.appendChild(article);
-        if (openSection && openSection.children.length === 0) {
-          const openHeader = openSection.previousElementSibling;
-          if (openHeader && openHeader.tagName.toLowerCase() === 'h2') {
-            openHeader.remove();
-          }
-          openSection.remove();
-        }
-      } else {
-        warningMessage.textContent = data.message || 'Something went wrong.';
-        warningMessage.style.display = 'block';
+        oneAccordion(completedHeader);
       }
+    
+      // Check if open section is now empty
+      if (openSection && openSection.children.length === 0) {
+        const openAccordion = openSection.closest('.accordion-item');
+        if (openAccordion) openAccordion.remove();
+      }
+    } else {
+      warningMessage.textContent = data.message || 'Something went wrong.';
+      warningMessage.style.display = 'block';
+    }
+
   });
 
 
@@ -257,28 +284,6 @@ async function handleComplete(event) {
   modalOverlay.appendChild(modalBox);
   document.body.appendChild(modalOverlay);
 }
-
-
-attachAcceptRejectButtons();
-attachCompleteButtons();
-
-let acceptButtons = document.querySelectorAll('button[data-action="acceptOrder"]');
-let rejectButtons = document.querySelectorAll('button[data-action="rejectOrder"]');
-let completeButtons = document.querySelectorAll('button[data-action="completeOrder"]');
-
-acceptButtons.forEach(button => {
-  button.addEventListener('click', () => handleAccept(button));
-});
-
-rejectButtons.forEach(button => {
-  button.addEventListener('click', () => handleReject(button));
-});
-
-completeButtons.forEach(button => {
-  button.addEventListener('click', (event) => { handleComplete(event); });
-});
-  
-
 
 function handleAccept(button) {
     const orderId = button.dataset.orderId; // Get the order ID from button attribute
@@ -315,7 +320,11 @@ function handleAccept(button) {
 
         // Move article
         openOrdersSection.appendChild(article);
-
+        attachCompleteButton(article);
+        let completeButton = article.querySelectorAll('button[data-action="completeOrder"]');
+        completeButton.forEach(button => {
+          button.addEventListener('click', (event) => { handleComplete(event); });
+        });
         // Check if pending-orders is empty now
         if (pendingSection && pendingSection.children.length === 0) {
           const pendingHeader = pendingSection.previousElementSibling;
@@ -325,11 +334,7 @@ function handleAccept(button) {
           pendingSection.remove();
         }
         }
-        attachCompleteButtons();
-        completeButtons = document.querySelectorAll('button[data-action="completeOrder"]');
-        completeButtons.forEach(button => {
-          button.addEventListener('click', (event) => { handleComplete(event); });
-        });
+
       } else {
         alert(json.error || 'Failed to accept order');
       }
@@ -337,7 +342,7 @@ function handleAccept(button) {
     .catch(() => {
       alert('Network error. Please try again.');
     });
-  }
+}
 
 function handleReject(button) {
     const orderId = button.dataset.orderId; // Get the order ID from button attribute
@@ -379,17 +384,36 @@ function handleReject(button) {
     .catch(() => {
       alert('Network error. Please try again.');
     });
-  }
+}
 
-const sentBtn = document.getElementById('view-sent');
-const receivedBtn = document.getElementById('view-received');
-const ordersContainer = document.getElementById('orders-container');
+function oneAccordion(header) {
+  header.addEventListener('click', () => {
+    const content = header.nextElementSibling;
+    const isOpen = content.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.accordion-content').forEach(c => {
+      c.style.maxHeight = null;
+      c.classList.remove('open');
+    });
+    document.querySelectorAll('.accordion-header').forEach(h => {
+      h.classList.remove('active');
+    });
+    // Toggle this one
+    if (!isOpen) {
+      header.classList.add('active');
+      content.classList.add('open');
+      content.style.maxHeight = content.scrollHeight + "px";
+    }
+  });
+}
 
-const statusMap = {
-    0: { title: 'My Pending Orders', sectionId: 'pending-orders' },
-    1: { title: 'My Open Orders', sectionId: 'open-orders' },
-    2: { title: 'My Completed Orders', sectionId: 'completed-orders' }
-};
+function accordion() {
+  const headers = document.querySelectorAll('.accordion-header');
+  
+  headers.forEach(header => {
+    oneAccordion(header);
+  });
+}
 
 function createOrderArticle(order) {
     const article = document.createElement('article');
@@ -398,6 +422,7 @@ function createOrderArticle(order) {
     const articleId = statusMap[order.status]?.sectionId || 'order';
     article.id = articleId;
     article.dataset.orderId = order.id;
+    article.dataset.clientId = order.buyerId;
 
     const figure = document.createElement('figure');
     const img = document.createElement('img');
@@ -412,13 +437,13 @@ function createOrderArticle(order) {
     article.appendChild(figure);
 
     const lang = document.createElement('p');
-    lang.innerHTML = `Language: ${order.languageName || ''}`;
+    lang.textContent = `Language: ${order.languageName || ''}`;
     article.appendChild(lang);
 
     return article;
 }
 
-function renderOrders(orders) {
+function renderOrders(orders, ordersContainer) {
     ordersContainer.innerHTML = '';
 
     const grouped = {
@@ -435,25 +460,31 @@ function renderOrders(orders) {
 
     let anyOrders = false;
 
-    for (const [status, { title, sectionId }] of Object.entries(statusMap)) {
-        const orderList = grouped[status];
-        if (orderList.length === 0) continue;
+    for (const [statusKey, ordersList] of Object.entries(grouped)) {
+        if (ordersList.length === 0) continue;
 
         anyOrders = true;
 
-        const heading = document.createElement('h2');
-        heading.textContent = title;
-        ordersContainer.appendChild(heading);
+        const { title, sectionId } = statusMap[statusKey];
+
+        const accordionItem = document.createElement('div');
+        accordionItem.className = 'accordion-item';
+
+        const headerButton = document.createElement('button');
+        headerButton.className = 'accordion-header';
+        headerButton.textContent = title;
 
         const section = document.createElement('section');
-        section.className = 'grid';
+        section.className = 'accordion-content grid';
         section.id = sectionId;
 
-        for (const order of orderList) {
+        for (const order of ordersList) {
             section.appendChild(createOrderArticle(order));
         }
 
-        ordersContainer.appendChild(section);
+        accordionItem.appendChild(headerButton);
+        accordionItem.appendChild(section);
+        ordersContainer.appendChild(accordionItem);
     }
 
     if (!anyOrders) {
@@ -466,6 +497,7 @@ function renderOrders(orders) {
 
         ordersContainer.appendChild(noOrders);
     }
+    accordion();
 }
 
 function fetchOrders(type) {
@@ -475,7 +507,7 @@ function fetchOrders(type) {
             if (!data.success || !Array.isArray(data.orders)) {
                 throw new Error(data.error || 'Failed to fetch orders.');
             }
-            renderOrders(data.orders);
+            renderOrders(data.orders , ordersContainer);
             if (type === 'sent') {
                 attachCancelButtons();
                 const cancelButtons = document.querySelectorAll('button[data-action="cancelOrder"]');
@@ -491,7 +523,12 @@ function fetchOrders(type) {
               });
               rejectButtons.forEach(button => {
                 button.addEventListener('click', () => handleReject(button));
-              });              
+              });
+              attachCompleteButtons();
+              completeButtons = document.querySelectorAll('button[data-action="completeOrder"]');
+              completeButtons.forEach(button => {
+                button.addEventListener('click', (event) => { handleComplete(event); });
+              });
             }
         })
         .catch(err => {
@@ -499,6 +536,45 @@ function fetchOrders(type) {
         });
 }
 
+attachAcceptRejectButtons();
+attachCompleteButtons();
+
+let acceptButtons = document.querySelectorAll('button[data-action="acceptOrder"]');
+let rejectButtons = document.querySelectorAll('button[data-action="rejectOrder"]');
+let completeButtons = document.querySelectorAll('button[data-action="completeOrder"]');
+
+acceptButtons.forEach(button => {
+  button.addEventListener('click', () => handleAccept(button));
+});
+
+rejectButtons.forEach(button => {
+  button.addEventListener('click', () => handleReject(button));
+});
+
+completeButtons.forEach(button => {
+  button.addEventListener('click', (event) => { handleComplete(event); });
+});
+  
+
+const sentBtn = document.getElementById('view-sent');
+const receivedBtn = document.getElementById('view-received');
+const ordersContainer = document.getElementById('orders-container');
+
+const statusMap = {
+    0: { title: 'My Pending Orders', sectionId: 'pending-orders' },
+    1: { title: 'My Open Orders', sectionId: 'open-orders' },
+    2: { title: 'My Completed Orders', sectionId: 'completed-orders' }
+};
+
 sentBtn.addEventListener('click', () => fetchOrders('sent'));
 receivedBtn.addEventListener('click', () => fetchOrders('received'));
 
+accordion();
+
+document.querySelectorAll('.toggle-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    // Add your logic here to show/hide the correct orders
+  });
+});

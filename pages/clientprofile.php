@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/profile-tpl.php');
@@ -11,8 +12,6 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$userIsLoggedIn = true;
-
 try {
 
     $userId = $_SESSION['user_id'];
@@ -20,15 +19,15 @@ try {
     $client = User::getUserById($pdo, $userId); 
 
     if (!$client) {
-        die("Erro: Cliente não encontrado.");
+        die("Error: Cliente not found.");
     }
 
 } catch (PDOException $e) {
-    die("Erro ao conectar ao banco de dados: " . $e->getMessage());
+    die("There was an error, please try again.");
 }
 
 drawHeader("index");
 drawClientProfile($client);
 drawFooter();
 ?>
-<script src="../javascript/profile-tab.js"></script>
+<script src="../javascript/profile-tab.js" defer></script>
