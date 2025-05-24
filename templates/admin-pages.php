@@ -105,8 +105,7 @@ function drawAdminServicesTable(array $services)
 ?>
 
 <?php
-function drawAdminCategoriesTable(array $categories)
-{ ?>
+function drawAdminCategoriesTable(array $categories){ ?>
     <h2>Add category</h2>
     <form method="post" id="add-category">
         <input type="text" name="category" placeholder="New Category" required>
@@ -114,12 +113,13 @@ function drawAdminCategoriesTable(array $categories)
     </form>
     <div class= "message"></div>
     <h3>Categories:</h3>
-    <table>
+    <table id="categories-table">
         <tr>
             <th>ID</th>
             <th>Name</th>
             <th>Action</th>
         </tr>
+        <tbody>
         <?php foreach ($categories as $cat): ?>
             <tr>
                 <td><?= $cat->id ?></td>
@@ -132,6 +132,7 @@ function drawAdminCategoriesTable(array $categories)
                 </td>
             </tr>
         <?php endforeach; ?>
+        </tbody>
     </table>
 <?php }
 ?>
@@ -146,12 +147,15 @@ function drawAdminLanguagesTable(array $languages)
     </form>
     <div class="message"></div>
     <h3>Languages:</h3>
-    <table>
+    <table id="languages-table">
+        <thead>
         <tr>
             <th>ID</th>
             <th>Name</th>
             <th>Action</th>
         </tr>
+        </thead>
+        <tbody>
         <?php foreach ($languages as $lang): ?>
             <tr>
                 <td><?= $lang->id ?></td>
@@ -164,6 +168,7 @@ function drawAdminLanguagesTable(array $languages)
                 </td>
             </tr>
         <?php endforeach; ?>
+        </tbody>
     </table>
 <?php }
 ?>

@@ -173,7 +173,7 @@ class User
     $stmt->execute();
   }
 
-  public static function createUser(PDO $db, string $name, string $username, string $email, string $passwordHash, int $type = 0, ?string $motivation = null, string $profilePic = '', string $bio = '', string $location = '', string $timezone = '', int $rating = 0): void
+  public static function createUser(PDO $db, string $name, string $username, string $email, string $passwordHash, int $type = 0, ?string $motivation = null, string $profilePic = '../uploads/default_profile_pic.jpg', string $bio = '', string $location = 'Not specified', string $timezone = 'Not specified', int $rating = 0): void
   {
     $stmt = $db->prepare('
           INSERT INTO USER (name, username, email, password_hash, type, motivation, profile_pic, bio, location, timezone, rating)

@@ -18,8 +18,6 @@
     messageDiv.style.backgroundColor = "#ffeaea";
     return;
   }
-
-
       const formData = new FormData(addCategoryForm);
       formData.append('add_category', '1');
       const response = await fetch("/api/admin-actions.php", {
@@ -30,11 +28,25 @@
     const result = await response.json();
 
     if (result.success) {
-    messageDiv.textContent = result.message;
-    messageDiv.style.color = "green";
-    messageDiv.style.backgroundColor = "#e6ffed"; 
-    addCategoryForm.reset();
-    setTimeout(() => window.location.reload(), 1000);
+   messageDiv.textContent = result.message;
+  messageDiv.style.color = "green";
+  messageDiv.style.backgroundColor = "#e6ffed";
+  addCategoryForm.reset();
+
+  const categoriesTable = document.getElementById('categories-table');
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+      <td>${result.category.id}</td>
+      <td>${result.category.name}</td>
+      <td>
+        <form method="post" class="inline" onsubmit="return confirm('Tens a certeza que queres apagar esta categoria?');">
+          <input type="hidden" name="category_id" value="${result.category.id}">
+          <button type="submit" name="delete_category" class="delete-btn">Delete</button>
+        </form>
+      </td>
+    `;
+    categoriesTable.querySelector('categories-table')?.appendChild(newRow) || categoriesTable.appendChild(newRow);
+  
   } else {
     messageDiv.textContent = result.error || "Error adding category.";
     messageDiv.style.color = "red";
@@ -140,7 +152,7 @@ if (addLanguageForm) {
 
     if (existingLanguages.includes(newLanguage)) {
       messageDiv.textContent = "This language already exists!";
-        messageDiv.style.backgroundColor = "#ffeaea";
+      messageDiv.style.backgroundColor = "#ffeaea";
       messageDiv.style.color = "red";
       return;
     }
@@ -159,7 +171,20 @@ if (addLanguageForm) {
       messageDiv.style.backgroundColor = "#e6ffed"; 
       messageDiv.style.color = "green";
       addLanguageForm.reset();
-      setTimeout(() => window.location.reload(), 1000);
+      
+  const lTable = document.getElementById('languages-table');
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+      <td>${result.language.id}</td>
+      <td>${result.language.name}</td>
+      <td>
+        <form method="post" class="inline" onsubmit="return confirm('Tens a certeza que queres apagar esta linguagem?');">
+          <input type="hidden" name="language_id" value="${result.language.id}">
+          <button type="submit" name="delete_language" class="delete-btn">Delete</button>
+        </form>
+      </td>
+    `;
+  lTable.querySelector('tbody').appendChild(newRow);  
     } else {
       messageDiv.textContent = result.error || "Error adding language.";
       messageDiv.style.backgroundColor = "#ffeaea";

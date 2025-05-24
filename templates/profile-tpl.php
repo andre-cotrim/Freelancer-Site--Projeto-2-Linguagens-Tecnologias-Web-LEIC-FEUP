@@ -10,12 +10,16 @@ require_once(__DIR__ . '/../classes/user-class.php')
 function drawClientProfile(User $client, ?User $currentUser = null): void
 { ?>
   <div class="profile-card">
+<<<<<<< HEAD
     <?php if ($currentUser && $currentUser->id === $client->id): ?>
       <a href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
     <?php endif; ?>
 
+=======
+    <a href="editclientprofile.php" title="Editar perfil">✏️</a>
+>>>>>>> 6a2333a5fa33c26b03ec748a135e143ea465a214
     <div class="profile-image">
-      <img src="<?= $client->profilePic ?? '../uploads/default_profile_pic.jpg' ?>">
+      <img src="<?= $client->profilePic ? htmlspecialchars($client->profilePic ) : '../uploads/default_profile_pic.jpg' ?>">
     </div>
 
     <div class="tabs">

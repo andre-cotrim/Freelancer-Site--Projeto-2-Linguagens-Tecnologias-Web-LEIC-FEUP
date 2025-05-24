@@ -25,10 +25,12 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 
 $client = User::getUserById($db, $clientId);
 
+
 // Obter o utilizador autenticado (pode ser null)
 $currentUser = null;
 if (isset($_SESSION['user_id'])) {
     $currentUser = User::getUserById($db, (int)$_SESSION['user_id']);
+
 }
 
 if (!$client) {

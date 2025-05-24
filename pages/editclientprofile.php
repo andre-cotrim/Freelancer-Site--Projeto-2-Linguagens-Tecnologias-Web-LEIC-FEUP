@@ -21,7 +21,7 @@ if (!isset($_SESSION['user_id'])) {
     $client = User::getUserById($db, $userId);
 
     if (!$client) {
-        die("Cliente não encontrado.");
+        die("Client not found.");
     }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {

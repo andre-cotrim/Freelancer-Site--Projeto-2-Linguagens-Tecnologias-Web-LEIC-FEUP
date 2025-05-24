@@ -55,7 +55,8 @@ $user = $_SESSION['user_id'] ?? null;
 
     header('Content-Type: application/json');
     if ($success) {
-        echo json_encode(['success' => true,'message' => 'Category added successfully!']);
+        $id = $db->lastInsertId();
+        echo json_encode(['success' => true,'message' => 'Category added successfully!','category' => ['id' => $id, 'name' => $category]]);
     } else {
         echo json_encode(['success' => false, 'error' => 'Error adding category.']);
     }
@@ -81,7 +82,8 @@ $user = $_SESSION['user_id'] ?? null;
 
     header('Content-Type: application/json');
     if ($success) {
-        echo json_encode(['success' => true, 'message' => 'Language added successfully!']);
+        $id = $db->lastInsertId();
+        echo json_encode(['success' => true, 'message' => 'Language added successfully!', 'language' => ['id' => $id, 'name' => $language]]);
     } else {
         echo json_encode(['success' => false, 'error' => 'Error adding language.']);
     }
