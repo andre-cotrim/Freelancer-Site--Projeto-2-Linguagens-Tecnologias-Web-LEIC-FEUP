@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 function drawAdminUsersTable(array $users, User $currentUser)
 { ?>
-<input type="text" id="search-users" placeholder="Search users..." style="margin-bottom:10px;">
+<input type="text" id="search-users" placeholder="Search users...">
     <table>
         <tr>
             <th>ID</th>

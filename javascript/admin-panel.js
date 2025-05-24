@@ -171,7 +171,7 @@ if (addLanguageForm) {
       messageDiv.style.backgroundColor = "#e6ffed"; 
       messageDiv.style.color = "green";
       addLanguageForm.reset();
-      
+
   const lTable = document.getElementById('languages-table');
     const newRow = document.createElement('tr');
     newRow.innerHTML = `
