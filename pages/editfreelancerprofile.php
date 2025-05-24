@@ -7,7 +7,6 @@ require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/editprofile-tpl.php');
 require_once(__DIR__ . '/../api/update-password.php');
-require_once(__DIR__ . '/../api/edit-profile.php');
 
 $db = getDatabase();
 
@@ -36,7 +35,7 @@ try {
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
 
-        $error = updateFreelancerProfile($db, $freelancer->id, $name, $username, $bio, $location);
+        $error = User::updateFreelancerProfile($db, $freelancer->id, $name, $username, $bio, $location);
 
         if ($error === "") {
             header("Location: freelancerprofile.php?id=" . $freelancer->id);
@@ -48,7 +47,7 @@ try {
 }
 
 drawHeader("index",["edit-profile"],["edit-profile"]);
-drawEditFreelancerProfile($freelancer, $passwordErrors, $error);
+drawEditFreelancerProfile($freelancer, $error);
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
