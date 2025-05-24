@@ -67,7 +67,7 @@ class Service
 
     public static function getServicesByProviderId(PDO $db, int $providerId): array
     {
-        $stmt = $db->query('SELECT * FROM SERVICE WHERE provider_id = ?');
+        $stmt = $db->prepare('SELECT * FROM SERVICE WHERE provider_id = ?');
         $stmt->execute([$providerId]);
         $services = array();
 
@@ -340,7 +340,8 @@ class Service
 
     public static function getAllServices(PDO $db): array
     {
-        $stmt = $db->query('SELECT * FROM SERVICE');
+        $stmt = $db->prepare('SELECT * FROM SERVICE');
+        $stmt->execute();
         $services = [];
         while ($row = $stmt->fetch()) {
             $providerName = User::name($db, (int) $row['provider_id']);

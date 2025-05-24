@@ -15,7 +15,8 @@ class Category
 
   public static function getCategories(PDO $db): array
   {
-    $stmt = $db->query('SELECT * FROM CATEGORY ORDER BY id ASC');
+    $stmt = $db->prepare('SELECT * FROM CATEGORY ORDER BY id ASC');
+    $stmt->execute();
     $categories = array();
 
     while ($row = $stmt->fetch()) {

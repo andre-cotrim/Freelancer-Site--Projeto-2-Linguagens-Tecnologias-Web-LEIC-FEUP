@@ -54,7 +54,9 @@ class Order
 
     public static function getOrders(PDO $db): array
     {
-        $stmt = $db->query('SELECT * FROM ORDERS');
+        $stmt = $db->prepare('SELECT * FROM ORDERS');
+        $stmt->execute();
+        
         $orders = [];
 
         while ($row = $stmt->fetch()) {

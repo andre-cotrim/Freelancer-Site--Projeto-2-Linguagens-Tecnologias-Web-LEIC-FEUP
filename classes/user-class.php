@@ -207,7 +207,8 @@ class User
 
   public static function getAllUsers(PDO $db): array
   {
-    $stmt = $db->query('SELECT * FROM USER');
+    $stmt = $db->prepare('SELECT * FROM USER');
+    $stmt->execute();
     $usersArray = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $users = [];
     foreach ($usersArray as $user) {
