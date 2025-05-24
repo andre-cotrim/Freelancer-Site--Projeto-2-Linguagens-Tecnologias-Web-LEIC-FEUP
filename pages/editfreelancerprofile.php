@@ -51,5 +51,4 @@ drawHeader("index",["edit-profile"],["edit-profile"]);
 drawEditFreelancerProfile($freelancer, $passwordErrors, $error);
 drawFooter();
 ?>
-<!-- falta editar fuso horario -->
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

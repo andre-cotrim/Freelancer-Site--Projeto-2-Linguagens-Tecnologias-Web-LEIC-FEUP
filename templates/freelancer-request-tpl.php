@@ -51,7 +51,7 @@ function drawBecomeFreelancerForm(): void
       <textarea id="motivation" name="motivation" rows="6" required></textarea>
       <button type="submit" class="submit-auth">Apply!</button>
       <?php if (!empty($message)): ?>
-        <div class="message"><?= $message ?></div> 
+        <div class="message"><?= htmlspecialchars($message) ?></div> 
       <?php endif; ?>
     </fieldset>
   </form>

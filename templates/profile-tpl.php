@@ -24,15 +24,15 @@ function drawClientProfile(User $client, ?User $currentUser = null): void
     </div>
 
     <div id="profile" class="tab-content active">
-      <h2 class="profile-name"><?= $client->name ?></h2>
-      <h3 class="profile-username">@<?= $client->username ?></h3>
+      <h2 class="profile-name"><?= htmlspecialchars($client->name) ?></h2>
+      <h3 class="profile-username">@<?= htmlspecialchars($client->username) ?></h3>
       <h4>Bio:</h4>
-      <p class="bio"><?= $client->bio ?></p>
+      <p class="bio"><?= htmlspecialchars($client->bio) ?></p>
     </div>
 
     <div id="details" class="tab-content">
       <h4>Location:</h4>
-      <p id="location"><?= $client->location ?></p>
+      <p id="location"><?= htmlspecialchars($client->location) ?></p>
       <h4>Type of account:</h4>
       <p id="type">
         <?php
@@ -74,18 +74,18 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
     </div>
 
     <div id="profile" class="tab-content active">
-      <h2 class="profile-name"><?= $freelancer->name ?></h2>
-      <h3 class="profile-username">@<?= $freelancer->username ?></h3>
+      <h2 class="profile-name"><?= htmlspecialchars($freelancer->name) ?></h2>
+      <h3 class="profile-username">@<?= htmlspecialchars($freelancer->username) ?></h3>
       <h4>Bio:</h4>
-      <p id="bio"><?= $freelancer->bio ?></p>
+      <p id="bio"><?= htmlspecialchars($freelancer->bio) ?></p>
     </div>
 
     <div id="details" class="tab-content">
       <h4>Location:</h4>
-      <p><?= $freelancer->location ?></p>
+      <p><?= htmlspecialchars($freelancer->location) ?></p>
 
       <h4>Timezone:</h4>
-      <p><?= $freelancer->timezone ?></p>
+      <p><?= htmlspecialchars($freelancer->timezone) ?></p>
 
       <h4>Rating:</h4>
       <p>
@@ -125,7 +125,7 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
           <?php foreach ($services as $service): ?>
             <li class="service-card-profile">
               <a href="/pages/service.php?id=<?= $service->id ?>">
-                <?= $service->description ?>
+                <?= htmlspecialchars($service->description) ?>
               </a>
               <p class="price"><?= $service->price ?>€</p>
             </li>

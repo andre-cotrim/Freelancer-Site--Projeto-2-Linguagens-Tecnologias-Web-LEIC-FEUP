@@ -24,7 +24,7 @@ try {
   echo "There was an error, please try again.";
   exit;
 }
-drawHeader("index",["freelancer-requests.js"]);
+drawHeader("index",["freelancer-requests"], [freelancer-requests]);
 ?>
 <main>
   <h2  class="freelancer-title">Freelancer Requests</h2>
@@ -35,4 +35,3 @@ drawHeader("index",["freelancer-requests.js"]);
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
-<link rel="stylesheet" href="../css/freelancer-requests.css">

@@ -28,22 +28,22 @@ function drawAdminUsersTable(array $users, User $currentUser)
                 <td>
                     <?php if ($user->type == 1 || $user->type==2 ): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
-                            <?= $user->name ?>
+                            <?= htmlspecialchars($user->name) ?>
                         <?php else: ?>
                             <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
-                            <?= $user->name ?>
+                            <?= htmlspecialchars($user->name) ?>
                     <?php endif; ?>
                 </td>
                 <td>
                     <?php if ($user->type == 1 || $user->type==2 ): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
-                            <?= $user->username ?>
+                            <?= htmlspecialchars($user->username) ?>
                         <?php else: ?>
                             <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
-                            <?= $user->username ?>
+                            <?= htmlspecialchars($user->username) ?>
                     <?php endif; ?>
                 </td>
-                <td><?= $user->email ?></td>
+                <td><?= htmlspecialchars($user->email) ?></td>
                 <td>
                     <?php
                     switch ($user->type) {
@@ -99,14 +99,14 @@ function drawAdminServicesTable(array $services)
                 <td><?= $service->id ?></td>
                 <td>
                     <a href="/pages/service.php?id=<?= $service->id ?>">
-                        <?= $service->description ?>
+                        <?= htmlspecialchars($service->description) ?>
                     </a>
                 </td>
-                <td><?= $service->categoryName ?? 'Sem categoria' ?></td>
+                <td><?= htmlspecialchars($service->categoryName ?? 'Sem categoria') ?></td>
                 <td><?= $service->price ?> €</td>
                 <td>
                     <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
-                        <?= $service->providerName ?>
+                        <?= htmlspecialchars($service->providerName) ?>
                     </a>
                 </td>
                 <td>
@@ -140,7 +140,7 @@ function drawAdminCategoriesTable(array $categories){ ?>
         <?php foreach ($categories as $cat): ?>
             <tr>
                 <td><?= $cat->id ?></td>
-                <td><?= $cat->name ?></td>
+                <td><?= htmlspecialchars($cat->name) ?></td>
                 <td>
                     <form method="post" class="inline" onsubmit="return confirm('Tens a certeza que queres apagar esta categoria?');">
                         <input type="hidden" name="category_id" value="<?= $cat->id ?>">
@@ -176,7 +176,7 @@ function drawAdminLanguagesTable(array $languages)
         <?php foreach ($languages as $lang): ?>
             <tr>
                 <td><?= $lang->id ?></td>
-                <td><?= $lang->name ?></td>
+                <td><?= htmlspecialchars($lang->name) ?></td>
                 <td>
                     <form method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this language?');">
                         <input type="hidden" name="language_id" value="<?= $lang->id ?>">

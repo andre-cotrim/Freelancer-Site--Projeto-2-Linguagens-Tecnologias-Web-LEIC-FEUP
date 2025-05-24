@@ -34,5 +34,4 @@ drawHeader($filename);
 drawServices($services, $page, $limit, $totalPages);
 drawFooter();
 ?>
-
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

@@ -29,16 +29,16 @@ function drawEditClientProfile(User $client, string $error): void
     </div>
     <form method="POST" id= 'editprofile-form'>
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= $client->name ?>" required>
+      <input type="text" id="name" name="name" value="<?= htmlspecialchars($client->name) ?>" required>
 
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= $client->username ?>" required>
+      <input type="text" id="username" name="username" value="<?= htmlspecialchars($client->username) ?>" required>
 
       <label for="bio" class="edit-profile">Bio:</label>
-      <textarea id="bio" name="bio" rows="5"><?= $client->bio ?></textarea>
+      <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($client->bio) ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
-      <input type="text" id="location" name="location" value="<?= $client->location ?>">
+      <input type="text" id="location" name="location" value="<?= htmlspecialchars($client->location) ?>">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>
@@ -89,17 +89,17 @@ function drawEditFreelancerProfile(User $freelancer, $error): void
     </div>
     <form action="../pages/editfreelancerprofile.php" method="POST" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= $freelancer->name ?>" required>
+      <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer->name) ?>" required>
 
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= $freelancer->username ?>" required>
+      <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer->username) ?>" required>
 
       <label for="bio" class="edit-profile">Bio:</label>
-      <textarea id="bio" name="bio" rows="5"><?= $freelancer->bio ?></textarea>
+      <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($freelancer->bio) ?></textarea>
 
 
       <label for="location" class="edit-profile">Location:</label>
-      <input type="text" id="location" name="location" value="<?= $freelancer->location ?>">
+      <input type="text" id="location" name="location" value="<?= htmlspecialchars($freelancer->location) ?>">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>

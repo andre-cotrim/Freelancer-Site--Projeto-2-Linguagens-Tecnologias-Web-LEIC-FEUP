@@ -18,8 +18,7 @@ Admin:
 - [x] Introduce new service categories and ->other pertinent entities.<-
 - [x] admin profile
 
-despromover admins?
-nao poder apagar admins?
+
 definir variaveis para css?
 repopular totalmente base de dados e finalizar database.sql
 ver se nos serviços, orders, ... aparecem detalhes que queremos
