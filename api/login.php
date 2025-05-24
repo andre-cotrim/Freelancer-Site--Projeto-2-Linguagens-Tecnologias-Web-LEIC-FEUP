@@ -15,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($user && password_verify($password, $user['password_hash'])) {
         $_SESSION['user_id'] = (int)$user['id'];
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         header('Content-Type: application/json');
         echo json_encode([
             "success" => true,
