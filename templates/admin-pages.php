@@ -23,9 +23,26 @@ function drawAdminUsersTable(array $users, User $currentUser)
                         <?php else: ?>
                             <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
                             <?= $user->id ?>
-                        <?php endif; ?>
-                <td><?= $user->name ?></td>
-                <td><?= $user->username ?></td>
+                    <?php endif; ?>
+                </td>
+                <td>
+                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                        <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
+                            <?= $user->name ?>
+                        <?php else: ?>
+                            <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
+                            <?= $user->name ?>
+                    <?php endif; ?>
+                </td>
+                <td>
+                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                        <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
+                            <?= $user->username ?>
+                        <?php else: ?>
+                            <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
+                            <?= $user->username ?>
+                    <?php endif; ?>
+                </td>
                 <td><?= $user->email ?></td>
                 <td>
                     <?php

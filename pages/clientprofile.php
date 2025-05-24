@@ -37,7 +37,7 @@ if (!$client) {
     die("Error: Client not found.");
 }
 
-drawHeader("index",["rofile-tab"]);
+drawHeader("index",["profile-tab"]);
 drawClientProfile($client, $currentUser);
 drawFooter();
 ?>
