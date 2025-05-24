@@ -6,7 +6,6 @@ session_start();
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/editprofile-tpl.php');
-require_once(__DIR__ . '/../api/update-password.php');
 
 $db = getDatabase();
 
@@ -19,7 +18,7 @@ if (!isset($_SESSION['user_id']) && User::isFreelancer($db, $userId)) {
 }
 
 
-$error = "";
+$error = [];
 
 try {
 
@@ -34,10 +33,12 @@ try {
         $username = trim($_POST['username']);
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
+        $email = trim($_POST['email']);
+        $timezone = trim($_POST['timezone']);
 
-        $error = User::updateFreelancerProfile($db, $freelancer->id, $name, $username, $bio, $location);
+        $error = User::updateFreelancerProfile($db, $freelancer->id, $name, $username, $bio, $location,$email,$timezone);
 
-        if ($error === "") {
+        if (empty($error)) {
             header("Location: freelancerprofile.php?id=" . $freelancer->id);
             exit();
         }

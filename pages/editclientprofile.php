@@ -6,10 +6,9 @@ session_start();
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../templates/editprofile-tpl.php');
-require_once(__DIR__ . '/../api/update-password.php');
 
 
-$error="";
+$error=[];
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
@@ -29,9 +28,11 @@ if (!isset($_SESSION['user_id'])) {
         $username = trim($_POST['username']);
         $bio = trim($_POST['bio']);
         $location = trim($_POST['location']);
-        $error = User::updateClientProfile($db, $userId, $name, $username, $bio, $location);
+        $email = trim($_POST['email']);
+        $timezone = trim($_POST['timezone']);
+        $error = User::updateClientProfile($db, $userId, $name, $username, $bio, $location,$email,$timezone);
 
-        if ($error === "") {
+        if (empty($error)) {
             header("Location: clientprofile.php");
             exit();
         }

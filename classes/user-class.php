@@ -266,8 +266,8 @@ class User
       return $rating;
   }
 
-  public static function updateFreelancerProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location): string{
-    $error = "";
+  public static function updateFreelancerProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location, string $email, string $timezone): array{
+    $error = [];
 
     // Verificar se o novo username já existe na base de dados (exceto o próprio user)
     $stmt = $db->prepare("SELECT id FROM USER WHERE username = :username AND id != :id");
@@ -276,25 +276,41 @@ class User
     $stmt->execute();
     $existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    $stmt = $db->prepare("SELECT id FROM USER WHERE email = :email AND id != :id");
+    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+    $stmt->execute();
+    $existingEmail = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($existingEmail) {
+        $error[] = "Error: O email is already used. Please choose another one.";
+    }
     if ($existingUser) {
-        $error = "Erro: O nome de usuário já está em uso. Escolha outro.";
+        $error[] = "Error: The username is already taken. Please choose another one.";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error[] = "Error: The email is not in a valid format.";
     }
 
+    
     if (empty($error)) {
-        $stmt = $db->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location WHERE id = :id");
-        $stmt->bindParam(':name', $name, PDO::PARAM_STR);
-        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
-        $stmt->bindParam(':bio', $bio, PDO::PARAM_STR);
-        $stmt->bindParam(':location', $location, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
-        $stmt->execute();
-    }
+    $stmt = $db->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location, email = :email, timezone = :timezone WHERE id = :id");
+    $stmt->bindParam(':name', $name, PDO::PARAM_STR);
+    $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+    $stmt->bindParam(':bio', $bio, PDO::PARAM_STR);
+    $stmt->bindParam(':location', $location, PDO::PARAM_STR);
+    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+    $stmt->bindParam(':timezone', $timezone, PDO::PARAM_STR);
+    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+    $stmt->execute();
+}
 
     return $error;
 }
 
-public static function updateClientProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location): string{
-    $error = "";
+public static function updateClientProfile(PDO $db, int $userId, string $name, string $username, string $bio, string $location, string $email, string $timezone): array {
+    $error = [];
+
     // Verificar se o novo username já existe na base de dados (exceto o próprio user)
     $stmt = $db->prepare("SELECT id FROM USER WHERE username = :username AND id != :id");
     $stmt->bindParam(':username', $username, PDO::PARAM_STR);
@@ -302,19 +318,34 @@ public static function updateClientProfile(PDO $db, int $userId, string $name, s
     $stmt->execute();
     $existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    $stmt = $db->prepare("SELECT id FROM USER WHERE email = :email AND id != :id");
+    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+    $stmt->execute();
+    $existingEmail = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($existingEmail) {
+        $error[] = "Error: O email is already used. Please choose another one.";
+    }
+
     if ($existingUser) {
-        $error = "Error: The username is already taken. Please choose another one.";
+        $error[] = "Error: The username is already taken. Please choose another one.";
+    }
+     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error[] = "Error: The email is not in a valid format.";
     }
 
     if (empty($error)) {
-        $stmt = $db->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location WHERE id = :id");
-        $stmt->bindParam(':name', $name, PDO::PARAM_STR);
-        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
-        $stmt->bindParam(':bio', $bio, PDO::PARAM_STR);
-        $stmt->bindParam(':location', $location, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
-        $stmt->execute();
-    }
+    $stmt = $db->prepare("UPDATE USER SET name = :name, username = :username, bio = :bio, location = :location, email = :email, timezone = :timezone WHERE id = :id");
+    $stmt->bindParam(':name', $name, PDO::PARAM_STR);
+    $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+    $stmt->bindParam(':bio', $bio, PDO::PARAM_STR);
+    $stmt->bindParam(':location', $location, PDO::PARAM_STR);
+    $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+    $stmt->bindParam(':timezone', $timezone, PDO::PARAM_STR);
+    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
+    $stmt->execute();
+}
     return $error;
   }
 }

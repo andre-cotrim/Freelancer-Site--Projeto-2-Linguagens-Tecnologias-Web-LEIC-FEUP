@@ -2,14 +2,21 @@
 
 declare(strict_types=1);
 
-// TEM VULNERABILIDADES XSS
-function drawEditClientProfile(User $client, string $error): void
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+function drawEditClientProfile(User $client, array $error = null): void
 { ?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
       <?php if (!empty($error)): ?>
-      <div class="message"><?= htmlspecialchars($error) ?></div>
-    <?php endif; ?>
+  <div class="message">
+    <?php foreach ($error as $err): ?>
+      <div><?= htmlspecialchars($err) ?></div>
+    <?php endforeach; ?>
+  </div>
+<?php endif; ?>
 
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
@@ -34,11 +41,17 @@ function drawEditClientProfile(User $client, string $error): void
       <label for="username" class="edit-profile">Username:</label>
       <input type="text" id="username" name="username" value="<?= htmlspecialchars($client->username) ?>" required>
 
+      <label for="email" class="edit-profile">Email:</label>
+      <input type="text" id="email" name="email" value="<?= htmlspecialchars($client->email) ?>">
+
       <label for="bio" class="edit-profile">Bio:</label>
       <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($client->bio) ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= htmlspecialchars($client->location) ?>">
+
+      <label for="timezone" class="edit-profile">Timezone:</label>
+      <input type="text" id="timezone" name="timezone" value="<?= htmlspecialchars($client->timezone) ?>">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>
@@ -64,13 +77,17 @@ function drawEditClientProfile(User $client, string $error): void
   <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 
-function drawEditFreelancerProfile(User $freelancer, $error): void
+function drawEditFreelancerProfile(User $freelancer,array $error = null): void
 { ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
       <?php if (!empty($error)): ?>
-      <div class="message"><?= htmlspecialchars($error) ?></div>
-    <?php endif; ?>
+  <div class="message">
+    <?php foreach ($error as $err): ?>
+      <div><?= htmlspecialchars($err) ?></div>
+    <?php endforeach; ?>
+  </div>
+<?php endif; ?>
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
         src="<?= $freelancer->profilePic ? htmlspecialchars($freelancer->profilePic) : "../uploads/default_profile_pic.jpg" ?>"
@@ -94,12 +111,17 @@ function drawEditFreelancerProfile(User $freelancer, $error): void
       <label for="username" class="edit-profile">Username:</label>
       <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer->username) ?>" required>
 
+      <label for="email" class="edit-profile">Email:</label>
+      <input type="text" id="email" name="email" value="<?= htmlspecialchars($freelancer->email) ?>">
+
       <label for="bio" class="edit-profile">Bio:</label>
       <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($freelancer->bio) ?></textarea>
 
-
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= htmlspecialchars($freelancer->location) ?>">
+
+       <label for="timezone" class="edit-profile">Timezone:</label>
+      <input type="text" id="timezone" name="timezone" value="<?= htmlspecialchars($freelancer->timezone) ?>">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>

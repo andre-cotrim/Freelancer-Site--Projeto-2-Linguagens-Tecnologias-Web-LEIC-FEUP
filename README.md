@@ -5,7 +5,7 @@
 **User:**
 - [x] Register a new account.
 - [x] Log in and out.
-- [ ] Edit their profile, including their name, username, password, and email.
+- [x] Edit their profile, including their name, username, password, and email.
 
 **Freelancers:**
 - [ ] List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.

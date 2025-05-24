@@ -11,7 +11,7 @@ function drawClientProfile(User $client, ?User $currentUser = null): void
 { ?>
   <div class="profile-card">
     <?php if ($currentUser && $currentUser->id === $client->id): ?>
-      <a id="edit" href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
+      <a id="edit" href="editclientprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
     <?php endif; ?>
 
     <div class="profile-image">
@@ -33,6 +33,10 @@ function drawClientProfile(User $client, ?User $currentUser = null): void
     <div id="details" class="tab-content">
       <h4>Location:</h4>
       <p id="location"><?= htmlspecialchars($client->location) ?></p>
+
+      <h4>Timezone:</h4>
+      <p><?= htmlspecialchars($client->timezone) ?></p>
+
       <h4>Type of account:</h4>
       <p id="type">
         <?php
