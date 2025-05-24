@@ -19,6 +19,15 @@ if (!$userId) {
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_password']) && isset($_POST['confirm_new_password'])) {
     
+         if (!isset($_SESSION['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        header('Content-Type: application/json');
+        echo json_encode([
+            "success" => false,
+            "errors" => ["Invalid CSRF token."]
+        ]);
+        exit();
+    }
+    
         $newPassword = $_POST['new_password'];
         $confirmPassword = $_POST['confirm_new_password'];
 

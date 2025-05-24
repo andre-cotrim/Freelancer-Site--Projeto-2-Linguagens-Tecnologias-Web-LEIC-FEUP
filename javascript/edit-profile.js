@@ -18,6 +18,7 @@ document.getElementById('editpassword-form').addEventListener('submit', async fu
         const modal = document.getElementById('passwordModal');
 
         const formData = new FormData(e.target);
+        formData.append('csrf_token', document.getElementById('csrf-token').value);
         const messageDiv = document.getElementById('passwordModal').querySelector('.password-errors');
         messageDiv.className = 'password-errors';
         messageDiv.innerHTML = '';
