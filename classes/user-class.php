@@ -337,7 +337,6 @@ public static function updateClientProfile(PDO $db, int $userId, string $name, s
     if ($existingEmail) {
         $error[] = "Error: O email is already used. Please choose another one.";
     }
-
     if ($existingUser) {
         $error[] = "Error: The username is already taken. Please choose another one.";
     }

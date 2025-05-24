@@ -36,7 +36,7 @@ drawHeader("index");
 if ($alreadySet) {
     echo '<div class="message">You have already submitted your motivation to become a freelancer.</div>';
 } else {
-    drawBecomeFreelancerForm($message);
+    drawBecomeFreelancerForm();
 }
 drawFooter();
 ?>
