@@ -21,6 +21,7 @@ $freelancerId = (int)$_GET['id'];
 $currentUser = null;
 if (isset($_SESSION['user_id'])) {
     $currentUser = User::getUserById($db, (int)$_SESSION['user_id']);
+    User::calculateUserRating($db, $freelancerId);
 }
 
 $freelancer = User::getUserById($db, $freelancerId);

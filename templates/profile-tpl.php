@@ -56,7 +56,6 @@ function drawClientProfile(User $client, ?User $currentUser = null): void
 <?php }
 ?>
 
-<!-- skills  -->
 <?php
 function drawFreelancerProfile(User $freelancer, array $services = [], ?User $currentUser = null): void
 { ?>

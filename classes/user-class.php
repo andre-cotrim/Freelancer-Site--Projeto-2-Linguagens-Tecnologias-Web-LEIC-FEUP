@@ -229,4 +229,40 @@ class User
     }
     return $users;
   }
+
+  public static function calculateUserRating(PDO $db, int $userId): float
+  {
+      // 1. Buscar todos os serviços do user
+      $stmt = $db->prepare('SELECT id FROM SERVICE WHERE provider_id = ?');
+      $stmt->execute([$userId]);
+      $serviceIds = $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+      if (empty($serviceIds)) {
+          // Atualiza rating para 0 se não houver serviços
+          $stmt = $db->prepare('UPDATE USER SET rating = ? WHERE id = ?');
+          $stmt->execute([0, $userId]);
+          return 0.0;
+      }
+
+      $total = 0.0;
+      $count = 0;
+
+      // 2. Para cada serviço, buscar o rating médio
+      foreach ($serviceIds as $serviceId) {
+          $avg = Review::getAverageRating($db, (int)$serviceId);
+          if ($avg > 0) {
+              $total += $avg;
+              $count++;
+          }
+      }
+
+      // 3. Calcular a média dos ratings dos serviços
+      $rating = $count > 0 ? round($total / $count, 2) : 0.0;
+
+      // 4. Atualizar o campo rating do user
+      $stmt = $db->prepare('UPDATE USER SET rating = ? WHERE id = ?');
+      $stmt->execute([$rating, $userId]);
+
+      return $rating;
+  }
 }

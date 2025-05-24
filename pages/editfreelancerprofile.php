@@ -13,7 +13,7 @@ $db = getDatabase();
 
 $userId = $_SESSION['user_id'];
 
-//confirmar isto
+
 if (!isset($_SESSION['user_id']) && User::isFreelancer($db, $userId)) {
     header("Location: ../login.php");
     exit();
@@ -30,7 +30,6 @@ try {
         die("Freelancer não encontrado.");
     }
 
-    // Atualizar dados do perfil (POST do formulário principal)
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {
         $name = trim($_POST['name']);
         $username = trim($_POST['username']);
