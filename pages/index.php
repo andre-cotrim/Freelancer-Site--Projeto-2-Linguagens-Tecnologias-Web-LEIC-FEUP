@@ -14,8 +14,8 @@ require_once(__DIR__ . '/../templates/service-tpl.php');
 
 $db = getDatabase();
 
-$orderBy = $_GET['orderBy'] ?? null;
-$orderDir = $_GET['orderDir'] ?? 'asc';
+$orderBy = $_GET['orderBy'] ?? 'relevancy';
+$orderDir = $_GET['orderDir'] ?? 'desc';
 
 $categoryIds = isset($_GET['category']) ? array_map('intval', $_GET['category']) : [];
 $languageIds = isset($_GET['language']) ? array_map('intval', $_GET['language']) : [];
@@ -23,7 +23,7 @@ $languageIds = isset($_GET['language']) ? array_map('intval', $_GET['language'])
 $searchText = $_GET['search'] ?? null;
 
 $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
-$limit = 16;
+$limit = 15;
 $offset = ($page - 1) * $limit;
 
 $totalServices = Service::countFilteredServices($db, $categoryIds, $languageIds, $searchText);
@@ -34,4 +34,5 @@ drawHeader($filename);
 drawServices($services, $page, $limit, $totalPages);
 drawFooter();
 ?>
+
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

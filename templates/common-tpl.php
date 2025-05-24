@@ -36,17 +36,21 @@ if ($userIsLoggedIn) {
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/footer.css">
 
+
     <?php if ($styles): ?>
     <?php foreach ($styles as $style): ?>
       <link rel="stylesheet" href="<?= '../css/' . trim($style) . '.css' ?>">
     <?php endforeach; ?>
     <?php endif; ?>
 
+    <link rel="stylesheet" href="../../css/style.css">
+
     <?php if ($scripts): ?>
     <?php foreach ($scripts as $script): ?>
       <script src="<?= '../javascript/' . trim($script) . '.js' ?>" defer></script>
     <?php endforeach; ?>
     <?php endif; ?>
+
     <script src="../../javascript/search-filter-results.js" defer></script>
     <script src="../../javascript/interactive-filters.js" defer></script>
 
@@ -121,7 +125,7 @@ if ($userIsLoggedIn) {
           <div class="filter-wrapper">
             <button type="button" class="filter-dropdown-btn" data-target="orderby-options">Order By</button>
             <div class="filter-options" id="orderby-options">
-              <label><input type="radio" name="orderBy" value="relevancy"> Relevancy</label>
+              <label><input type="radio" name="orderBy" value="relevancy" checked> Relevancy</label>
               <label><input type="radio" name="orderBy" value="rating"> Rating</label>
               <label><input type="radio" name="orderBy" value="price"> Price</label>
             </div>
@@ -130,8 +134,8 @@ if ($userIsLoggedIn) {
           <div class="filter-wrapper">
             <button type="button" class="filter-dropdown-btn" data-target="direction-options">Direction</button>
             <div class="filter-options" id="direction-options">
-              <label><input type="radio" name="orderDir" value="asc"> Ascending</label>
-              <label><input type="radio" name="orderDir" value="desc"> Descending</label>
+              <label><input type="radio" name="orderDir" value="asc" > Ascending</label>
+              <label><input type="radio" name="orderDir" value="desc" checked> Descending</label>
             </div>
           </div>
         </div>
