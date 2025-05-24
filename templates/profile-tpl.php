@@ -11,9 +11,8 @@ function drawClientProfile(User $client, ?User $currentUser = null): void
 { ?>
   <div class="profile-card">
     <a href="editclientprofile.php" title="Editar perfil">✏️</a>
-
     <div class="profile-image">
-      <img src="<?= $client->profilePic ?? '../uploads/default_profile_pic.jpg' ?>">
+      <img src="<?= $client->profilePic ? htmlspecialchars($client->profilePic ) : '../uploads/default_profile_pic.jpg' ?>">
     </div>
 
     <div class="tabs">

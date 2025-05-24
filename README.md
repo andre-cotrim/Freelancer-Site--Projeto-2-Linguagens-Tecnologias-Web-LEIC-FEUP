@@ -10,7 +10,6 @@ kiko:
 - [x] pesquisa e filtros com ajax/json chinock - For asynchronous web page updates.  
 - [x] Browse services using filters like category, price, and rating - substituir botões debaixo do header  
 - [x] novas navbar - sem categorias e pesquisa; sem categorias  
-- [ ] corrigir pixeis para rem e ems 
 - [x] corrigir navbars certas nas paginas 
   
 
@@ -20,7 +19,6 @@ Admin:
 - [ ] admin profile
 
 
-- [ ] security
 - [ ] definir variaveis para css?
 
 - [ ] delete user?
@@ -28,15 +26,11 @@ Admin:
 - [ ] uniformizar css
 - [ ] index to style (f2)
 
-- [ ] despromover admins?
-- [ ] nao poder apagar admins?
 - [ ] admin esta a desenhar perfil user...
 - [ ] definir imagens de fundo e imagens overall site
-- [ ] apagar categorias-> usar on cascade delete
-- [ ] on delete cascade a apagar users?
 - [ ] client public?
-- [ ] repopular totalmente base de dados e finalizar database.sql
 - [ ] ver se nos serviços, orders, ... aparecem detalhes que queremos
 - [ ] retirar todos as unidades px
-- [ ] meter o desconto, ou seja "x€ below normal price", só se x>0
 - [ ] Na order meter tipo "negociar" em vez de ser só confirm purchase
+- [ ] Sempre que se dá draw de uma imagem verificar se o ficheiro existe, senão usar default
+- [ ] Trocar todos os emojis por carachter entities
