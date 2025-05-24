@@ -21,43 +21,45 @@ require_once(__DIR__ . '/../classes/review-class.php');
         <?php else: ?>
 
             <!-- Services Grid -->
-            <section class="grid" id="services-section">
+            <section class="grid" id="services-section" max-col-count="5">
                 <?php foreach ($services as $service):
-                    $defaultImage = '../uploads/default_service_pic.jpg';
-                    $imagePath = $defaultImage;
-
-                    if (!empty($service->imagePath)) {
-                        $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
-                        if (file_exists($serverPath)) {
-                            $imagePath = htmlspecialchars($service->imagePath);
-                        }
-                    }
+                    $imagePath = getImagePath($service);
+                    $user = User::getUserById(getDatabase(), $service->providerId)
                 ?>
-                    <article class="service-card">
-                        <a href="../../pages/service.php?id=<?= $service->id ?>">
-                            <figure>
-                                <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
-                                <figcaption>
-                                    <h3><?= htmlspecialchars($service->description) ?></h3>
-                                    <p><strong>Price:</strong> €<?= number_format($service->price, 2) ?></p>
-                                    <p><strong>Provider:</strong> <?= htmlspecialchars($service->providerName) ?></p>
-                                </figcaption>
-                            </figure>
+                    <article class="service-card" max_col_count="5">
+                      <a href="../../pages/service.php?id=<?= $service->id ?>" class="service-link">
+                        <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>" class="service-image">
+                      </a>
+                                    
+                      <div class="profile-row">
+                        <a href="../../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId)))?>" class="user-profile">
+                          <img src="<?= $user->profilePic ?>" alt="Image for <?= htmlspecialchars($user->bio) ?>" class="profile-pic">
+                          <p class="profile-name"><strong><?= htmlspecialchars($user->name) ?></strong></p>
                         </a>
+                      </div>
+                                    
+                      <a href="../../pages/service.php?id=<?= $service->id ?>" class="service-link">
+                        <p class="service-description"><?= htmlspecialchars($service->description) ?></p>
+                      </a>
+                                    
+                      <p>⭐ <?= number_format(Review::getAverageRating(getDatabase(), $service->id), 1) ?> (<?= count(Review::getAllForService(getDatabase(), $service->id)) ?>)</p>
+                      <p><strong>Price €<?= number_format($service->price, 2) ?></strong></p>
                     </article>
                 <?php endforeach; ?>
             </section>
             <div id="pagination-container">
-                <?php drawPagination($page, $limit, $totalPages); ?>
+                <?php drawPagination($page, $totalPages); ?>
             </div>
         <?php endif; ?>
     </main>
 <?php } ?>
 
 
-<?php function drawService(Service $service, User $provider, array $reviews, float $avgRating): void
+<?php function drawService(Service $service): void
 {
-    $numberOfReviews = count($reviews);
+    $provider = User::getUserById(getDatabase(), $service->providerId);
+    $reviews = Review::getAllForService(getDatabase(), $service->id);
+
     $defaultImage = '../uploads/default_profile_pic.jpg';
     $imagePath = $defaultImage;
 
@@ -83,7 +85,7 @@ require_once(__DIR__ . '/../classes/review-class.php');
                         <p><strong>Username:</strong> <?= htmlspecialchars($provider->username) ?></p>
                         <p><strong>Location:</strong> <?= htmlspecialchars($provider->location) ?></p>
                         <p><strong>Bio:</strong> <?= nl2br(htmlspecialchars($provider->bio)) ?></p>
-                        <p><strong>Average Rating:</strong> <?= number_format($avgRating, 1) ?>⭐</p>
+                        <p><strong>Average Rating:</strong> <?= number_format($service->avgRating, 1) ?>⭐</p>
                     </div>
                 </div>
                 <div class="provider-actions">
@@ -114,7 +116,7 @@ require_once(__DIR__ . '/../classes/review-class.php');
         </div>
 
         <section class="reviews-section">
-            <h3>Reviews (<?= $numberOfReviews ?>)</h3>
+            <h3>Reviews (<?= $service->reviewCount ?>)</h3>
             <div class="reviews-container">
                 <?php
                 $toShow = array_slice($reviews, 0, 3); // show max 3 reviews
@@ -295,6 +297,7 @@ function drawEditServiceForm(PDO $db, Service $service): void
     <script>
         const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        defer
     </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/edit-service.js" defer></script>
@@ -368,29 +371,29 @@ function drawNewServiceForm(PDO $db): void
     <script>
         const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        defer
     </script>
     <script src="../javascript/language_select.js" defer></script>
     <script src="../javascript/new-service.js" defer></script>
 <?php } ?>
 
 <?php
-function drawPagination(int $page, int $limit, int $totalPages): void
+function drawPagination(int $page, int $totalPages): void
 {
     if ($totalPages > 1): ?>
         <nav class="pagination">
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                <?php
-                $params = $_GET;
-                $params['page'] = $i;
-                $url = '?' . http_build_query($params);
-                ?>
-                <?php if ($i == $page): ?>
-                    <strong style="margin:0 4px;"><?= $i ?></strong>
-                <?php else: ?>
-                    <a href="<?= htmlspecialchars($url) ?>" style="margin:0 4px;"><?= $i ?></a>
-                <?php endif; ?>
+                <button
+                    type="button"
+                    class="pagination-button<?= $i === $page ? ' active' : '' ?>"
+                    data-page="<?= $i ?>"
+                    style="margin: 0 4px;"
+                >
+                    <?= $i ?>
+                </button>
             <?php endfor; ?>
         </nav>
-<?php endif;
+<?php
+    endif;
 }
 ?>

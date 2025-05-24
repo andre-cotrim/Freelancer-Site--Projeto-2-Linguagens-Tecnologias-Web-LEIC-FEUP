@@ -14,24 +14,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function renderPagination(currentPage, totalPages) {
     if (!paginationContainer) return;
+    paginationContainer.innerHTML = '';
 
-    if (totalPages <= 1) {
-      paginationContainer.innerHTML = '';
-      return;
-    }
+    if (totalPages <= 1) return;
 
-    let html = '<div class="pagination">';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'pagination';
+
     for (let i = 1; i <= totalPages; i++) {
-      html += `<a href="?page=${i}" class="${i === currentPage ? 'active' : ''}">${i}</a>`;
+      const button = document.createElement('button');
+      button.textContent = i;
+      button.className = i === currentPage ? 'active' : '';
+      button.addEventListener('click', () => fetchAndRenderServices(i));
+      wrapper.appendChild(button);
     }
-    html += '</div>';
-    paginationContainer.innerHTML = html;
+
+    paginationContainer.appendChild(wrapper);
   }
 
-  async function fetchAndRenderServices() {
+  async function fetchAndRenderServices(page = 1) {
     const formData = new FormData(filterForm);
     const search = searchInput.value.trim();
     if (search) formData.append('search', search);
+
+    formData.append('page', page); // explicitly pass page
 
     const url = new URL('../api/get-services.php', window.location.origin);
     const params = new URLSearchParams();
@@ -66,32 +72,66 @@ document.addEventListener('DOMContentLoaded', function () {
         const article = document.createElement('article');
         article.className = 'service-card';
 
-        const link = document.createElement('a');
-        link.href = `../../pages/service.php?id=${service.id}`;
+        // Top image link
+        const topLink = document.createElement('a');
+        topLink.href = `../../pages/service.php?id=${service.id}`;
+        topLink.className = 'service-link';
 
-        const figure = document.createElement('figure');
+        const serviceImg = document.createElement('img');
+        serviceImg.src = service.imagePath || '../uploads/default_service_pic.jpg';
+        serviceImg.alt = 'Image for ' + service.description;
+        serviceImg.className = 'service-image';
 
-        const img = document.createElement('img');
-        const isValidImage = service.imagePath;
-        img.src = isValidImage
-          ? service.imagePath
-          : '../uploads/default_service_pic.jpg';
-        img.alt = 'Image for ' + service.description;
+        topLink.appendChild(serviceImg);
+        article.appendChild(topLink);
 
-        const figcaption = document.createElement('figcaption');
-        figcaption.innerHTML = `
-          <h4>${service.description}</h4>
-          <p><strong>Price:</strong> €${parseFloat(service.price).toFixed(2)}</p>
-          <p><strong>Provider:</strong> ${service.providerName}</p>
-        `;
+        // Profile section
+        const profileRow = document.createElement('div');
+        profileRow.className = 'profile-row';
 
-        figure.appendChild(img);
-        figure.appendChild(figcaption);
-        link.appendChild(figure);
-        article.appendChild(link);
+        const profileLink = document.createElement('a');
+        profileLink.href = '../../pages/clientprofile.php';
+        profileLink.className = 'user-profile';
+
+        const profilePic = document.createElement('img');
+        profilePic.src = service.providerProfilePic || '../uploads/default_profile_pic.jpg';
+        profilePic.alt = 'Image for ' + service.providerBio;
+        profilePic.className = 'profile-pic';
+
+        const profileName = document.createElement('p');
+        profileName.className = 'profile-name';
+        profileName.innerHTML = `<strong>${service.providerName}</strong>`;
+
+        profileLink.appendChild(profilePic);
+        profileLink.appendChild(profileName);
+        profileRow.appendChild(profileLink);
+        article.appendChild(profileRow);
+
+        // Description link
+        const descLink = document.createElement('a');
+        descLink.href = `../../pages/service.php?id=${service.id}`;
+        descLink.className = 'service-link';
+
+        const descPara = document.createElement('p');
+        descPara.className = 'service-description';
+        descPara.textContent = service.description;
+
+        descLink.appendChild(descPara);
+        article.appendChild(descLink);
+
+        // Rating and Price
+        const rating = document.createElement('p');
+        rating.innerHTML = `⭐ ${parseFloat(service.avgRating || 0).toFixed(1)} (${parseInt(service.reviewCount || 0)})`;
+        article.appendChild(rating);
+
+        const price = document.createElement('p');
+        price.innerHTML = `<strong>Price €${parseFloat(service.price).toFixed(2)}</strong>`;
+        article.appendChild(price);
+
+        // Append article
         servicesSection.appendChild(article);
       }
-
+      
       renderPagination(currentPage, totalPages);
     } catch (err) {
       console.error('Error fetching filtered services:', err);
@@ -104,7 +144,16 @@ document.addEventListener('DOMContentLoaded', function () {
   // Any filter change
   filterForm.addEventListener('change', fetchAndRenderServices);
 
-  // Reset
+  // Change Page Button
+  paginationContainer.addEventListener('click', function (e) {
+    if (e.target.matches('button[data-page]')) {
+      const page = parseInt(e.target.getAttribute('data-page'), 10);
+      if (!isNaN(page)) {
+        fetchAndRenderServices(page);
+      }
+    }
+  });
+
   if (resetButton) {
     resetButton.addEventListener('click', function () {
       const urlParams = new URLSearchParams(window.location.search);
@@ -116,7 +165,16 @@ document.addEventListener('DOMContentLoaded', function () {
       } else {
         filterForm.reset();
         searchInput.value = '';
-        fetchAndRenderServices();
+
+        // Wait for reset to complete, then re-check defaults
+        setTimeout(() => {
+          const defaultOrderBy = document.querySelector('input[name="orderBy"][value="relevancy"]');
+          const defaultOrderDir = document.querySelector('input[name="orderDir"][value="desc"]');
+          if (defaultOrderBy) defaultOrderBy.checked = true;
+          if (defaultOrderDir) defaultOrderDir.checked = true;
+
+          fetchAndRenderServices();
+        }, 0);
       }
     });
   }

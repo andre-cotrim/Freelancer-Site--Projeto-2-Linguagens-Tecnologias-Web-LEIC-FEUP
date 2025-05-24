@@ -1,0 +1,161 @@
+/* General Html Syntax Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Lucida Handwritting', cursive;
+}
+
+main {
+  padding: 0 4rem;
+}
+
+body {
+}
+
+article {
+    background-color: #f4f4f4;
+    border: 0.0625rem solid #ddd;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    padding: 1.25rem;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a p:hover {
+    text-decoration: underline;
+}
+
+a img:hover {
+    transform: scale(1.05);
+}
+
+img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+figure img {
+  height: 150px;
+  border-radius: 5%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-align: center;
+  font-size: 2rem;
+  margin: 0.8em 0;
+  color: #333;
+}
+
+button {
+
+}
+
+/* Services Grid */
+.grid {
+    --grid-max-col-count: attr(max-col-count type(<number>), 4);
+    --grid-min-col-count: 225px;
+    --grid-gap: 1.5rem;
+
+    /* Calculations, DO NOT CHANGE */
+    --grid-col-size-calc: calc((100% - var(--grid-gap) * var(--grid-max-col-count)) / var(--grid-max-col-count));
+    --grid-col-min-size-calc: min(max(var(--grid-min-col-count), var(--grid-col-size-calc)));
+
+    display: grid;
+    gap: var(--grid-gap);
+
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        var(--grid-col-min-size-calc), 
+        1fr
+      )
+    ); 
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.service-image {
+  height: 150px;
+  border-radius: 5%;
+}
+
+.service-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 3em;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+.profile-pic {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Pagination */
+
+.pagination {
+  margin: 0.5em 0 !important;
+  padding: 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.pagination button {
+  padding: 0.2em 0.6em;
+  font-size: 0.95rem;
+  border-radius: 0.3em;
+  margin: 0 2px;
+}
+
+.pagination button.active {
+  background: #e0e0e0;
+  color: #222;
+  font-weight: bold;
+  border: 1px solid #bdbdbd;
+}
+
+.pagination button {
+  background: #f5f5f5;
+  color: #444;
+  text-decoration: none;
+  border: 1px solid #e0e0e0;
+  transition: background 0.2s, border 0.2s;
+}
+
+.pagination button:hover {
+  background: #e0e0e0;
+  border: 1px solid #bdbdbd;
+  color: #222;
+}
+

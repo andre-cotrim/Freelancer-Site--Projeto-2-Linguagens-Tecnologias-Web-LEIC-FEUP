@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+session_start();
+
 require_once(__DIR__ . '/../classes/order-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../classes/review-class.php');
@@ -32,7 +34,7 @@ function drawOrder(Order $order): void
         <p><strong>Language:</strong> <?php echo htmlspecialchars($order->languageName ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
         <p><strong>Price:</strong> €<?php echo htmlspecialchars(strval($order->negotiatedPrice)); ?> (<?php echo htmlspecialchars(strval($service->price - $order->negotiatedPrice)); ?>€ below the normal price)</p>
         <p><strong>Placed by:</strong> <?= $order->buyerName ? htmlspecialchars($order->buyerName) : "Not available" ?></p>
-        <?php if ($status === 2): // Completed
+        <?php if ($status === 2 && !(User::isFreelancer($db, $_SESSION['user_id']))): // Completed
             if (!Review::hasReviewForOrder($db, $order->id)): ?>
                 <form method="get" action="../pages/review.php">
                     <input type="hidden" name="order_id" value="<?= $order->id ?>">

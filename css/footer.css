@@ -48,3 +48,43 @@ main {
     flex: 1;
     text-align: right;
 }
+/*
+div {
+  border-style: solid;
+  color: #00ff55;
+}
+
+section {
+    border-style: solid;
+    color: #ff4800;
+}
+
+aside {
+    border-style: solid;
+    color: #0062ff;
+}
+
+article {
+    border-style: solid;
+    color: #7300ff;
+}
+
+nav {
+    border-style: solid;
+    color: #edf500;
+}
+
+button {
+    border-style: solid;
+    color: #ff8000;
+}
+
+figure {
+    border-style: solid;
+    color: #000000;
+}
+
+img {
+    border-style: solid;
+    color: #ff00aa;
+} */
