@@ -165,6 +165,16 @@ class User
     return $this->type === 1;
   }
 
+  public static function hasMotivation(PDO $db, int $userId): bool
+{
+    $stmt = $db->prepare("SELECT motivation FROM USER WHERE id = ?");
+    $stmt->execute([$userId]);
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    // Considera "set" se não for null e não for string vazia
+    return isset($result['motivation']) && trim($result['motivation']) !== '';
+}
+
   public static function updateMotivation(PDO $db, int $userId, string $motivation): void
   {
     $stmt = $db->prepare("UPDATE USER SET motivation = :motivation WHERE id = :id");

@@ -44,7 +44,6 @@ function drawBecomeFreelancerForm(): void
 { ?>
   <h1>Welcome to the world of freelancing — where your skills meet freedom, and every project is a new adventure</h1>
   <form action="becomefreelancer.php" class="becomefreelancerform" method="POST">
-    <fieldset>
       <legend>Become a Freelancer!</legend>
       <label for="motivation">Motivation</label>
       <p>Write a short motivation text explaining why you want to become a freelancer and what you plan to do as one</p>
@@ -53,7 +52,6 @@ function drawBecomeFreelancerForm(): void
       <?php if (!empty($message)): ?>
         <div class="message"><?= htmlspecialchars($message) ?></div> 
       <?php endif; ?>
-    </fieldset>
   </form>
 <?php }
 ?>
