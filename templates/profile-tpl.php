@@ -11,7 +11,7 @@ function drawClientProfile(User $client, ?User $currentUser = null): void
 { ?>
   <div class="profile-card">
     <?php if ($currentUser && $currentUser->id === $client->id): ?>
-      <a href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
+      <a id="edit" href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
     <?php endif; ?>
 
     <div class="profile-image">
@@ -62,7 +62,7 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
 { ?>
   <div class="profile-card">
     <?php if ($currentUser && $currentUser->id === $freelancer->id): ?>
-      <a href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
+      <a id="edit" href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
     <?php endif; ?>
     <div class="profile-image">
       <img src="<?= $freelancer->profilePic ?? '../uploads/default_profile_pic.jpg' ?>">

@@ -445,7 +445,7 @@ form.inline {
   margin-bottom: 1rem;
 }
 
-.profile-card a {
+.profile-card #edit {
   position: absolute;
   top: 1rem;
   right: 1rem;
@@ -455,7 +455,7 @@ form.inline {
   transition: transform 0.2s ease;
 }
 
-profile-card a:hover {
+.profile-card #edit:hover {
   transform: scale(1.2);
 }
 
