@@ -39,10 +39,12 @@ require_once(__DIR__ . '/../classes/review-class.php');
         <aside class="service-details">
             <p>Get your personalized <?=$service->categoryName?> for <strong>€<?= number_format($service->price, 2) ?></strong></p>
             <p>🕒<?= htmlspecialchars(strval($service->minDeliveryTimeDays))?>-day delivery time</p>
+            <?php if($_SESSION['user_id'] !== $service->providerId): ?>
             <form action="transaction.php" method="POST">
                 <input type="hidden" name="service_id" value="<?= htmlspecialchars(strval($service->id)) ?>">
-                <button type="submit" class="buy-btn">Buy Now</button>
+                <button type="submit" class="buy-btn">Buy Now</button> 
             </form>
+            <?php endif; ?>
         </aside>
         <div class="service-layout">
             <section class="provider-info">
@@ -85,7 +87,9 @@ function drawEditableService(Service $service): void
 ?>
     <article id="available-service-<?= htmlspecialchars(strval($service->id)) ?>">
         <figure>
-            <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+            <a href="service.php?id=<?= htmlspecialchars(strval($service->id)) ?>">
+                <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+            </a>
             <figcaption><?= htmlspecialchars($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
         </figure>
         <p>Price: <?= htmlspecialchars(strval($service->price), ENT_QUOTES, 'UTF-8') ?></p>
