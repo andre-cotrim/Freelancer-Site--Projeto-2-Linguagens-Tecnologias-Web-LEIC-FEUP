@@ -56,7 +56,7 @@ require_once(__DIR__ . '/../classes/review-class.php');
                     <div class="profile-details">
                         <h2><?= htmlspecialchars($provider->username) ?></h2>
                         <p><strong><?= renderStarRating($service->avgRating)?> (<?=$service->reviewCount?>)</strong></p>
-                        <em>📍<?= htmlspecialchars($provider->location) ?> 💬<?= $languages?></em>
+                        <em>📍<?= htmlspecialchars($provider->location) ?> 💬 <?= $languages?></em>
                         <em><?= $service->servicesDone?> orders completed</em>
                         <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="button">Contact Me</a>
                     </div>
@@ -92,8 +92,8 @@ function drawEditableService(Service $service): void
             </a>
             <figcaption><?= htmlspecialchars($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
         </figure>
-        <p>Price: <?= htmlspecialchars(strval($service->price), ENT_QUOTES, 'UTF-8') ?></p>
-        <p>Languages:
+        <p><strong>Price:</strong> <?= htmlspecialchars(strval($service->price), ENT_QUOTES, 'UTF-8') ?></p>
+        <p><strong>Languages:</strong>
             <?php foreach ($service->languageNames as $language): ?>
                 <?= htmlspecialchars($language, ENT_QUOTES, 'UTF-8') ?>
             <?php endforeach; ?>
@@ -393,16 +393,16 @@ function drawPagination(int $page, int $totalPages): void
 <?php function formatLanguages(array $languages, int $maxToShow = 4): string {
     $count = count($languages);
     if ($count === 0) {
-        return 'I speak no languages.';
+        return 'No language available.';
     }
     
     $toShow = array_slice($languages, 0, $maxToShow);
     
     if (count($toShow) > 1) {
         $last = array_pop($toShow);
-        $result = 'I speak ' . htmlspecialchars(implode(', ', $toShow)) . ' and ' . htmlspecialchars($last);
+        $result = 'Available in ' . htmlspecialchars(implode(', ', $toShow)) . ' and ' . htmlspecialchars($last);
     } else {
-        $result = 'I speak ' . htmlspecialchars($toShow[0]);
+        $result = 'Available in ' . htmlspecialchars($toShow[0]);
     }
     
     if ($count > $maxToShow) {

@@ -11,8 +11,9 @@ class Message
     public ?string $file_path;
     public ?string $file_name;
     public string $date;
+    public ?int $service_id = null;
 
-    public function __construct(int $id, int $sender_id, int $receiver_id, string $content, ?string $file_path, ?string $file_name,  string $date)
+    public function __construct(int $id, int $sender_id, int $receiver_id, string $content, ?string $file_path, ?string $file_name,  string $date, ?int $service_id = null)
     {
         $this->id = $id;
         $this->sender_id = $sender_id;
@@ -21,6 +22,7 @@ class Message
         $this->file_path = $file_path;
         $this->file_name = $file_name;
         $this->date = $date;
+        $this->service_id = $service_id;
     }
 
     public static function getRecentContacts(PDO $db, int $user_id): array
@@ -64,19 +66,20 @@ class Message
                 $row['content'],
                 $row['file_path'],
                 $row['file_name'],
-                $row['date']
+                $row['date'],
+                $row['service_id']
             ),
             $rawResults
         );
         return $results;
     }
 
-    public static function sendMessage(PDO $db, int $senderId, int $receiverId, string $content): bool
+    public static function sendMessage(PDO $db, int $senderId, int $receiverId, string $content, ?string $fileName, ?string $filePath, ?int $serviceId): bool
     {
         if (strlen($content) > 200) {
             throw new InvalidArgumentException("Message content is too long. Maximum 200 characters allowed.");
         }
-        $stmt = $db->prepare('INSERT INTO message (sender_id, receiver_id, content, file_path, file_name, date) VALUES (?, ?, ?, NULL, NULL, ?)');
-        return $stmt->execute([$senderId, $receiverId, $content, date('Y-m-d H:i:s')]);
+        $stmt = $db->prepare('INSERT INTO message (sender_id, receiver_id, content, file_path, file_name, date, service_id) VALUES (?, ?, ?, ?, ?, ?, ?)');
+        return $stmt->execute([$senderId, $receiverId, $content, $filePath, $fileName, date('Y-m-d H:i:s'), $serviceId]);
     }
 }

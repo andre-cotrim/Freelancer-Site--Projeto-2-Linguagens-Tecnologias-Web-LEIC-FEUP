@@ -47,6 +47,7 @@ function attachCompleteButton(order) {
   button.dataset.action = 'completeOrder';
   button.dataset.orderId = order.dataset.orderId || '';
   button.dataset.clientId = order.dataset.clientId || '';
+  button.dataset.service = order.dataset.service || '';
   order.appendChild(button);
 }
 
@@ -139,6 +140,7 @@ function handleCancel(button) {
 async function handleComplete(event) {
   const orderId = event.currentTarget.dataset.orderId;
   const clientId = event.currentTarget.dataset.clientId;
+  const serviceId = event.currentTarget.dataset.service;
 
   // Create the modal background
   const modalOverlay = document.createElement('div');
@@ -235,6 +237,7 @@ async function handleComplete(event) {
     messageFormData.append('receiver_id', clientId);
     messageFormData.append('file', file);
     messageFormData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
+    messageFormData.append('service_id', serviceId);
 
     const messageRes = await fetch('../api/send-message.php', {
       method: 'POST',
@@ -490,7 +493,7 @@ function createOrderArticle(order) {
   placer.innerHTML = `<strong>Placed by:</strong> ${order.buyerName || ''}`;
   article.appendChild(placer);
   const comment = document.createElement('p');
-  comment.innerHTML = `<strong>Comment:</strong> ${order.comment || 'No comment'}`;
+  comment.innerHTML = `<strong>Comment:</strong> ${order.comment}`;
   article.appendChild(comment);
 
   return article;

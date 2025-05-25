@@ -40,7 +40,7 @@ class Order
         ?string $filePath = null,
         float $negotiatedPrice,
         bool $hasReview = false,
-        float $originalPrice
+        ?float $originalPrice = null
     ) {
         $this->id = $id;
         $this->buyerId = $buyerId;

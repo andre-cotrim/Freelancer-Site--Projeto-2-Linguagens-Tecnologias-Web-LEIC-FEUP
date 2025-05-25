@@ -37,9 +37,13 @@ if (strlen($comment) > 100) {
 
 // 1) Validate service
 $service = Service::getService($db, $serviceId);
-$price          = (int)$_POST['price_slider'] ?? $service->price;
+$price = (int)$_POST['price_slider'] ?? $service->price;
 if (!$service) {
-    header("Location: index.php?error=ServiceNotFound");
+    header("Location: index.php");
+    exit;
+}
+if ($price > $service->price || $price <= 0) {
+    header("Location: index.php");
     exit;
 }
 
@@ -68,7 +72,9 @@ $order = new Order(
     $comment,
     0,                         // status = pending
     null,
-    $price
+    $price,
+    false,
+    $service->price          // original price
 );
 
 $ok = $order->createOrder($db);
@@ -80,14 +86,9 @@ if (!$ok) {
 }
 
 // 4) Redirect on success
-if ($comment !== '') {
-    $providerId = $service->providerId;
-    $commentEncoded = urlencode($comment);
-    header("Location: ../pages/messages.php?contact_id={$providerId}&order_comment={$commentEncoded}");
-    exit;
-} else if (User::isFreelancer($db, $buyerId)) {
-    header("Location: ../pages/my-orders-freelancers.php");
-} else {
-    header("Location: ../pages/my-orders-clients.php");
-}
+// if (User::isFreelancer($db, $buyerId)) {
+//     header("Location: ../pages/my-orders-freelancers.php");
+// } else {
+//     header("Location: ../pages/my-orders-clients.php");
+// }
 exit;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/messages-class.php');
+require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../functions/image-handler.php');
 ?>
 
@@ -62,6 +63,13 @@ require_once(__DIR__ . '/../functions/image-handler.php');
                                     </p>
                                 <?php endif; ?>
 
+                                <?php if ($message->service_id ): ?>
+                                    <p class="service-link">
+                                        <a href="../pages/service.php?id=<?= htmlspecialchars((string)$message->service_id) ?>">
+                                            <strong>Related to an order on this service.</strong>
+                                        </a>
+                                    </p>
+                                <?php endif; ?>
                                 <small><?= htmlspecialchars($message->date) ?></small>
                             </div>
                         <?php endforeach; ?>

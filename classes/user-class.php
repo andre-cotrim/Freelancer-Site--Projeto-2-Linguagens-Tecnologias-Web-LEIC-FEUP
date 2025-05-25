@@ -194,11 +194,19 @@ class User
 
   public static function deleteUser(PDO $db, int $userId) : bool
   {
+    $user = getUserById($db, $userId); // Ensure user exists
+    if (!$user) {
+      return false;
+    }
     $stmt = $db->prepare("DELETE FROM USER WHERE id = ?");
     return $stmt->execute([$userId]);
   }
 
   public static function makeAdmin(PDO $db, int $userId) : bool{
+    $user = getUserById($db, $userId); // Ensure user exists
+    if (!$user) {
+      return false;
+    }
     $stmt = $db->prepare("UPDATE USER SET type = 2 WHERE id = ?");
     return $stmt->execute([$userId]);
   }

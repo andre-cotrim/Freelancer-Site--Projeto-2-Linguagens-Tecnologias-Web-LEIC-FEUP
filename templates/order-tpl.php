@@ -24,7 +24,7 @@ function drawOrder(Order $order): void
         default => 'order'
     };
 ?>
-    <article class="order" id="<?php echo htmlspecialchars(strval($articleId)); ?>" data-order-id="<?= htmlspecialchars(strval($order->id)) ?>" data-client-id="<?= htmlspecialchars(strval($order->buyerId)) ?>" data-reviewed=<?=$order->hasReview ? 'true' : 'false' ?>>
+    <article class="order" id="<?php echo htmlspecialchars(strval($articleId)); ?>" data-order-id="<?= htmlspecialchars(strval($order->id)) ?>" data-client-id="<?= htmlspecialchars(strval($order->buyerId)) ?>" data-service=<?=$service->id?> data-reviewed=<?=$order->hasReview ? 'true' : 'false' ?>>
         <figure>
             <img
                 src="<?= $order->imagePath ? htmlspecialchars($order->imagePath) : '../uploads/default_service_pic.jpg' ?>"
