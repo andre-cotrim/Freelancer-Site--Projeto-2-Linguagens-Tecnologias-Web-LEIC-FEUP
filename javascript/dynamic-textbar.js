@@ -1,11 +1,8 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const textarea = document.querySelector('.send-message-form textarea');
-    if (!textarea) return;
-
-    textarea.addEventListener('input', () => {
-        textarea.style.height = 'auto';
-        textarea.style.height = Math.min(textarea.scrollHeight, window.innerHeight * 0.4) + 'px';
+const dinamicTextArea = document.querySelector('.send-message-form dinamicTextArea');
+if (dinamicTextArea) {
+    dinamicTextArea.addEventListener('input', () => {
+        dinamicTextArea.style.height = 'auto';
+        dinamicTextArea.style.height = Math.min(dinamicTextArea.scrollHeight, window.innerHeight * 0.4) + 'px';
     });
-
-    textarea.dispatchEvent(new Event('input'));
-});
+    dinamicTextArea.dispatchEvent(new Event('input'));
+}

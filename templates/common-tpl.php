@@ -130,8 +130,10 @@ if ($userIsLoggedIn) {
             </div>
           </div>
         </div>
-        <button type="submit" class="apply-filters">Apply Filters</button>
-        <button type="button" class="reset-filters">Reset Filters</button>
+        <div class="filter-actions">
+          <button type="submit" class="apply-filters">Apply Filters</button>
+          <button type="button" class="reset-filters">Reset Filters</button>
+        </div>
       </form>
     </div>
   <?php } ?>

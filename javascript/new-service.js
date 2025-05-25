@@ -1,46 +1,37 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('newServiceForm');
-
-    if (form) {
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-
-            const src = document.getElementById('servicePhotoPreview').src;
-            const match = src.match(/\/uploads\/[^\/]+\.(png|jpg|jpeg|gif|webp|bmp|svg)/i);
-            let uploadPath = match ? match[0] : '';
-            uploadPath = '..' + uploadPath;
-
-            // Get selected languages from the UI
-            const selectedLanguages = Array.from(
-                document.querySelectorAll('#selected_languages_list li[data-id]')
-            ).map(li => parseInt(li.dataset.id));
-
-            // Create form data
-            const formData = new FormData(form);
-            formData.append('selected_languages', JSON.stringify(selectedLanguages));
-            formData.append('image', uploadPath);
-            formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
-
-            try {
-                const response = await fetch('../api/add-service.php', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                const result = await response.json();
-
-                if (result.success) {
-                    window.location.href = result.redirect;
-                } else {
-                    alert(result.message); // Replace with better error display
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('An error occurred. Please try again.');
+const form = document.getElementById('newServiceForm');
+if (form) {
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const src = document.getElementById('servicePhotoPreview').src;
+        const match = src.match(/\/uploads\/[^\/]+\.(png|jpg|jpeg|gif|webp|bmp|svg)/i);
+        let uploadPath = match ? match[0] : '';
+        uploadPath = '..' + uploadPath;
+        // Get selected languages from the UI
+        const selectedLanguages = Array.from(
+            document.querySelectorAll('#selected_languages_list li[data-id]')
+        ).map(li => parseInt(li.dataset.id));
+        // Create form data
+        const formData = new FormData(form);
+        formData.append('selected_languages', JSON.stringify(selectedLanguages));
+        formData.append('image', uploadPath);
+        formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
+        try {
+            const response = await fetch('../api/add-service.php', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            if (result.success) {
+                window.location.href = result.redirect;
+            } else {
+                alert(result.message); // Replace with better error display
             }
-        });
-    }
-});
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    });
+}
 
 document.getElementById('servicePhotoInput').addEventListener('change', function () {
     const fileInput = this;

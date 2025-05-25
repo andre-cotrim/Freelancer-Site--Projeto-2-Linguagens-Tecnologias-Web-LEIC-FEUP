@@ -5,23 +5,37 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Lucida Handwritting', cursive;
+  font-family: sans-serif;
+}
+@media (min-width: 1400px) {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  main {
+    flex: 1;
+    padding: 0 4rem;
+    margin: 0;
+    overflow-x: hidden;
+  }
 }
 
-html,
-body {
-  height: 100%;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-}
+@media (max-width: 1400px) {
+  html, body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
 
-main {
-  flex: 1;
-  padding: 0 4rem;
-  margin: 0;
-  overflow-x: hidden;
+  main {
+    flex: 1;
+    padding: 0 4rem;
+  }
 }
 
 article {
@@ -59,7 +73,7 @@ img {
 }
 
 figure img {
-  height: 150px;
+  height: 9.375rem;
   border-radius: 5%;
 }
 
@@ -130,7 +144,7 @@ button:hover,
   align-items: center;
   justify-content: space-between;
   background-color: #333;
-  padding: 15px;
+  padding: 0.9375rem;
   z-index: 1;
 }
 
@@ -149,13 +163,13 @@ button:hover,
 }
 
 .logo {
-  max-width: 100px;
+  max-width: 6.25rem;
   height: auto;
-  margin-right: 15px;
+  margin-right: 0.9375rem;
 }
 
 .logo-title {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-family: 'Special Elite', cursive;
   color: #ffffff;
 }
@@ -168,34 +182,39 @@ button:hover,
   justify-content: center;
 }
 
-.search-input {
-  padding: 8px;
+body form .search-input {
+  padding: 0.5rem;
   margin-left: 5rem;
+  margin-bottom: 0;
   width: 40%;
-  border: 1px solid #ccc;
+  border: 0.0625rem solid #ccc;
 }
 
 .search-button {
-  padding: 8px;
+  padding: 0.5rem;
   background-color: #444;
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   cursor: pointer;
-  margin-left: 10px;
+  margin-left: 0.625rem;
 }
 
 .nav-buttons {
   flex: 2;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 10em;
 }
 
 .nav-buttons a {
   padding: 0.33rem;
   background-color: #444;
   color: #fff;
+  border-radius: 0.5rem;
+  text-align: center;
 }
 
 .nav-buttons a:hover {
@@ -211,7 +230,7 @@ button:hover,
   background-color: #444;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   cursor: pointer;
 }
 
@@ -219,14 +238,17 @@ button:hover,
   display: flex;
   gap: 0.2rem;
   margin: 1rem 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
 }
 
 .filter-dropdown-btn {
-  margin-left: 7px;
+  margin-left: 0.4375rem;
   padding: 0.5rem 1rem;
   background-color: #222;
-  border: 1px solid #aaa;
-  border-radius: 5px;
+  border: 0.0625rem solid #aaa;
+  border-radius: 0.3125rem;
   cursor: pointer;
 }
 
@@ -237,11 +259,11 @@ button:hover,
   display: none;
   margin: 0;
   padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border: 0.0625rem solid #ccc;
+  border-radius: 0.3125rem;
   background-color: #fafafa;
-  width: 250px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 15.625rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
 }
 
 .filter-options {
@@ -253,23 +275,28 @@ button:hover,
 
 .apply-filters {
   margin-top: 0.1rem;
-  margin-left: 130px;
   padding: 0.5rem 1rem;
   background-color: #222;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   cursor: pointer;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;;
 }
 
 .reset-filters {
   margin-top: 0.1rem;
-  margin-left: 10px;
+  margin-left: 0.625rem;
   padding: 0.5rem 1rem;
   background-color: #222;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   cursor: pointer;
 }
 
@@ -316,7 +343,7 @@ button:hover,
 }
 
 .search-input {
-  flex: 1 1 150px;
+  flex: 1 1 9.375rem;
   min-width: 0;
 }
 
@@ -348,8 +375,10 @@ button:hover,
     justify-content: center;
   }
 
-  .search-input {
+  body form .search-input {
     width: 80%;
+    min-width: 10em;
+    margin-left: 0.5rem;
   }
 
   .nav.buttons {
@@ -375,7 +404,7 @@ button:hover,
 
 .grid {
   --grid-max-col-count: 5;
-  --grid-min-col-count: 225px;
+  --grid-min-col-count: 14.0625rem;
   --grid-gap: 1.5rem;
 
   /* Calculations, DO NOT CHANGE */
@@ -397,7 +426,7 @@ button:hover,
 }
 
 .service-image {
-  height: 150px;
+  height: 9.375rem;
   border-radius: 5%;
 }
 
@@ -420,12 +449,12 @@ button:hover,
 .user-profile {
   display: flex;
   align-items: center;
-  gap: 8px
+  gap: 0.5rem;
 }
 
 .profile-pic {
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -466,27 +495,27 @@ button:hover,
   padding: 0.2em 0.6em;
   font-size: 0.95rem;
   border-radius: 0.3em;
-  margin: 0 2px;
+  margin: 0 0.125rem;
 }
 
 .pagination button.active {
   background: #e0e0e0;
   color: #222;
   font-weight: bold;
-  border: 1px solid #bdbdbd;
+  border: 0.0625rem solid #bdbdbd;
 }
 
 .pagination button {
   background: #f5f5f5;
   color: #444;
   text-decoration: none;
-  border: 1px solid #e0e0e0;
+  border: 0.0625rem solid #e0e0e0;
   transition: background 0.2s, border 0.2s;
 }
 
 .pagination button:hover {
   background: #e0e0e0;
-  border: 1px solid #bdbdbd;
+  border: 0.0625rem solid #bdbdbd;
   color: #222;
 }
 
@@ -556,7 +585,7 @@ button:hover,
   margin-top: 2rem;
   font-size: 0.9375rem;
   line-height: 1.6;
-  border: 2px solid #222;
+  border: 0.125rem solid #222;
   border-radius: 1rem;
   padding: 1rem;
   background: #fff;
@@ -577,7 +606,7 @@ button:hover,
 }
 
 .review-card {
-  border: 1px solid #e5e7eb;
+  border: 0.0625rem solid #e5e7eb;
   border-radius: 0.75rem;
   padding: 1rem;
   margin-bottom: 1rem;
@@ -686,10 +715,10 @@ button:hover,
 
 .message-bar {
   background-color: #f9f9f9;
-  padding: 12px 16px;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem 1rem;
+  border-top: 0.0625rem solid #ddd;
+  border-bottom: 0.0625rem solid #ddd;
+  box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
 }
 
 .no-contact-selected {
@@ -816,9 +845,9 @@ button:hover,
 .requests-container {
   padding: 1rem;
   background-color: #f9f9f9;
-  border-left: 4px solid #333;
+  border-left: 0.25rem solid #333;
   margin: 1rem auto;
-  max-width: 400px;
+  max-width: 25rem;
   text-align: center;
 }
 
@@ -830,6 +859,9 @@ button:hover,
 }
 
 @media (max-width: 600px) {
+  main  {
+    padding: 0 1em;
+  }
   .messages-main {
     padding: 0;
   }
@@ -886,7 +918,7 @@ button:hover,
   font-weight: bold;
   font-size: 1rem;
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   text-align: center;
 }
 
@@ -1053,7 +1085,7 @@ form fieldset a:active {
 }
 
 .bio {
-  border: 2px solid black;
+  border: 0.125rem solid black;
   border-radius: 1rem;
   padding: 1rem;
   font-size: 1rem;
@@ -1073,7 +1105,7 @@ form fieldset a:active {
 .password-errors {
   margin-top: 1em;
   padding: 0.75em 1em;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   font-size: 1em;
   transition: background 0.3s;
 }
@@ -1081,13 +1113,13 @@ form fieldset a:active {
 .password-errors.success {
   background: #e6ffed;
   color: #207245;
-  border: 1px solid #b6e2c6;
+  border: 0.0625rem solid #b6e2c6;
 }
 
 .password-errors.error {
   background: #ffeaea;
   color: #a94442;
-  border: 1px solid #f5c6cb;
+  border: 0.0625rem solid #f5c6cb;
 }
 
 .password-errors div {
@@ -1115,7 +1147,7 @@ form fieldset a:active {
   }
 
   .services-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
     gap: 1rem;
   }
 
@@ -1385,7 +1417,7 @@ table {
 
 th,
 td {
-  border: 1px solid #ccc;
+  border: 0.0625rem solid #ccc;
   padding: 0.5rem;
   text-align: left;
 }
@@ -1446,7 +1478,7 @@ form.inline {
 
   tr {
     margin-bottom: 1rem;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 0.0625rem solid #ccc;
     background: #fff;
     border-radius: 0.5rem;
     box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.04);
@@ -1484,7 +1516,7 @@ form.inline {
 }
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
   gap: 1.5rem;
   list-style: none;
   padding: 0;
@@ -1513,7 +1545,7 @@ form.inline {
 }
 
 .service-card-profile:hover {
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem);
 }
 
 .accordion {
@@ -1554,7 +1586,7 @@ form.inline {
 .password-errors {
   margin-top: 1em;
   padding: 0.75em 1em;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   font-size: 1em;
   transition: background 0.3s;
 }
@@ -1562,13 +1594,13 @@ form.inline {
 .password-errors.success {
   background: #e6ffed;
   color: #207245;
-  border: 1px solid #b6e2c6;
+  border: 0.0625rem solid #b6e2c6;
 }
 
 .password-errors.error {
   background: #ffeaea;
   color: #a94442;
-  border: 1px solid #f5c6cb;
+  border: 0.0625rem solid #f5c6cb;
 }
 
 .password-errors div {
@@ -1664,7 +1696,7 @@ body.bg {
 
 .toggle-password {
   position: absolute;
-  right: 10px;
+  right: 0.625rem;
   background: none;
   border: none;
   cursor: pointer;

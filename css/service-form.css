@@ -6,7 +6,6 @@
   background-color: #ffffff;
   border-radius: 0.75rem;
   box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.06);
-  font-family: sans-serif;
 }
 
 
@@ -151,16 +150,15 @@
     flex-direction: column;
   }
   .service-form button, .service-form label {
-    width: 80%;
+    width: 95%;
   }
   .service-form label {
     display: block;
     text-align: center;
-    width: 100%;
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 550px) {
   .service-form {
     margin-left: 0.1rem;
     margin-right: 0.1rem;
