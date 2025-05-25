@@ -31,7 +31,7 @@ if ($userId && $contactId && $orderComment !== '') {
   exit;
 }
 
-drawHeader($filename);
+drawHeader($filename, ['messages-handler', 'dynamic-textbar'], []);
 drawMessages($db, $userId, $contactId);
 drawFooter();
 ?>

@@ -25,10 +25,9 @@ if (isset($_SESSION['user_id'])) {
 }
 
 $freelancer = User::getUserById($db, $freelancerId);
-
+$services = Service::getServicesByProviderId($db, $freelancerId);
 
 drawHeader("index",["profile-tab"]);
-$services = Service::getServicesByProviderId($db, $freelancerId);
 drawFreelancerProfile($freelancer, $services, $currentUser);
 drawFooter();
 ?>

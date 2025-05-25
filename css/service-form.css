@@ -9,13 +9,6 @@
   font-family: sans-serif;
 }
 
-.service-form label {
-  display: block;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 0.5rem;
-}
 
 .service-form textarea,
 .service-form select,
@@ -35,8 +28,8 @@
 .service-form select:focus,
 .service-form input[type="number"]:focus,
 .service-form input[type="text"]:focus {
-  border-color: #ff6600;
-  box-shadow: 0 0 0 0.125rem rgba(255, 102, 0, 0.2);
+  border-color: #444;
+  box-shadow: 0 0 0 0.125rem rgba(44, 44, 44, 0.2);
   background-color: #fff;
   outline: none;
 }
@@ -69,28 +62,8 @@
 
 .service-form button {
   width: 40%;
-  padding: 0.75em;
-  font-size: 1.125rem;
-  font-weight: bold;
-  background-color: #444;
-  color: white;
-  border: none;
-  border-radius: 0.5em;
   margin: auto;
   display: block;
-
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.service-form button:hover {
-  background-color: #333;
-  transform: translateY(-0.125rem) scale(1.02);
-}
-
-.service-form button:active {
-  background-color: #333;
-  transform: scale(0.98);
 }
 
 

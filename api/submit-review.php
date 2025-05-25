@@ -22,7 +22,7 @@ if (!isset($_POST['csrf_token'], $_SESSION['csrf_token']) ||
 $db = getDatabase();
 
 $serviceId = (int)$_POST['service_id'];
-$userId = (int)$_POST['user_id'];
+$userId = $_SESSION['user_id'];
 $orderId = (int)$_POST['order_id'];
 $rating = (int)$_POST['rating'];
 $comment = trim($_POST['comment']);

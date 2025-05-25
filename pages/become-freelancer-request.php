@@ -24,7 +24,7 @@ try {
   echo "There was an error, please try again.";
   exit;
 }
-drawHeader("index",["freelancer-requests"], [freelancer-requests]);
+drawHeader("index",["freelancer-requests"], ["freelancer-requests"]);
 ?>
 <main>
   <h2  class="freelancer-title">Freelancer Requests</h2>

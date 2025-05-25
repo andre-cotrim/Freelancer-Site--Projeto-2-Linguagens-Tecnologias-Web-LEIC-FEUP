@@ -211,8 +211,6 @@ function drawEditServiceForm(PDO $db, Service $service): void
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         defer
     </script>
-    <script src="../javascript/language_select.js" defer></script>
-    <script src="../javascript/edit-service.js" defer></script>
 <?php
 } ?>
 
@@ -283,10 +281,7 @@ function drawNewServiceForm(PDO $db): void
     <script>
         const availableLanguages = <?= json_encode($languages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const initialLanguages = <?= json_encode($serviceLanguages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-        defer
     </script>
-    <script src="../javascript/language_select.js" defer></script>
-    <script src="../javascript/new-service.js" defer></script>
 <?php } ?>
 
 <?php function drawServiceGrid(array $services, int $max_col_count) { ?>
@@ -324,7 +319,6 @@ function drawNewServiceForm(PDO $db): void
     $reviews = Review::getAllForService($db, $service->id);
     $provider = User::getUserById($db, $service->providerId);
 ?>
-    <scrypt>
     <section class="reviews-section">
         <h3>Reviews (<?= $service->reviewCount ?>)</h3>
         <div class="reviews-container" id="reviews-container">
@@ -369,7 +363,6 @@ function drawNewServiceForm(PDO $db): void
             </div>
         <?php endif; ?>
     </section>
-    <script src="..\javascript\load-reviews.js" defer></script>
 <?php } ?>
 
 <?php

@@ -43,7 +43,7 @@ try {
     exit;
 }
 
-drawHeader('index',["editprofile"],["service-form"]);
+drawHeader('index',["editprofile", "language_select", "edit-service"],["service-form"]);
 drawEditServiceForm($db, $service);
 drawFooter(); 
 ?>

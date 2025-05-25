@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 drawHeader("index");
 if ($alreadySet) {
-    echo '<div class="message">You have already submitted your motivation to become a freelancer.</div>';
+    echo '<div class="no-results"><h1>You have already submitted your motivation to become a freelancer.</h1></div>';
 } else {
     drawBecomeFreelancerForm($message);
 }

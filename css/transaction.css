@@ -10,13 +10,6 @@ main {
     color: #333;
 }
 
-h2 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #222;
-    font-weight: 600;
-}
-
 main>div {
     text-align: center;
     margin-bottom: 1.5rem;
@@ -60,8 +53,8 @@ textarea {
 main select:focus,
 textarea:focus {
     outline: none;
-    border-color: #007BFF;
-    box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
+    border-color: #333;
+    box-shadow: 0 0 4px rgba(27, 27, 27, 0.5);
 }
 
 main button[type="submit"] {
@@ -102,7 +95,7 @@ input[type="range"]::-webkit-slider-thumb {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #4CAF50;
+    background: #333;
     cursor: pointer;
     border: none;
     box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
@@ -110,7 +103,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
-    background: #45a049;
+    background: #333;
 }
 
 /* Slider thumb (Firefox) */
@@ -118,7 +111,7 @@ input[type="range"]::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #4CAF50;
+    background: #333;
     cursor: pointer;
     border: none;
     box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
@@ -126,7 +119,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 input[type="range"]::-moz-range-thumb:hover {
-    background: #45a049;
+    background: #333;
 }
 
 /* Responsive */

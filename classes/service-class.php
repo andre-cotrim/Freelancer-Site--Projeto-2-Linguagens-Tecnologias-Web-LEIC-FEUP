@@ -150,87 +150,99 @@ class Service
     }
 
     public static function getFilteredServices(
-    PDO $db,
-    array $categoryIds,
-    array $languageIds,
-    ?string $text,
-    ?int $limit = null,
-    ?int $offset = null,
-    ?string $orderBy = 'relevancy',
-    string $orderDir = 'desc',
-    int $amount = 0,
-    int $id = 0,              
-    int $providerId = 0      
-): array {
-    $query = 'SELECT s.*, 
-                     COALESCE(AVG(r.rating), 0) AS avg_rating, 
-                     COUNT(r.id) AS review_count
-              FROM SERVICE s
-              LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
-              LEFT JOIN REVIEWS r ON s.id = r.service_id
-              WHERE 1=1';
-
-    $params = [];
-
-    // Exclude a specific service ID
-    if ($id > 0) {
-        $query .= ' AND s.id != ?';
-        $params[] = $id;
+        PDO $db,
+        array $categoryIds,
+        array $languageIds,
+        ?string $text,
+        ?int $limit = null,
+        ?int $offset = null,
+        ?string $orderBy = 'relevancy',
+        string $orderDir = 'desc',
+        int $amount = 0,
+        int $id = 0,
+        int $providerId = 0
+    ): array {
+        // Start query with joins
+        $query = '
+            SELECT 
+                s.*,
+                COALESCE(AVG(r.rating), 0) AS avg_rating,
+                COUNT(r.id) AS review_count,
+                COUNT(DISTINCT CASE WHEN o.status = 2 THEN o.id END) AS completed_count
+            FROM SERVICE s
+            LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
+            LEFT JOIN REVIEWS r ON s.id = r.service_id
+            LEFT JOIN ORDERS o ON s.id = o.service_id
+        WHERE 1=1
+        ';
+    
+        $params = [];
+    
+        // Exclude specific service ID
+        if ($id > 0) {
+            $query .= ' AND s.id != ?';
+            $params[] = $id;
+        }
+    
+        // Filter by provider ID
+        if ($providerId > 0) {
+            $query .= ' AND s.provider_id = ?';
+            $params[] = $providerId;
+        }
+    
+        // Filter by categories
+        if (!empty($categoryIds)) {
+            $inClause = implode(',', array_fill(0, count($categoryIds), '?'));
+            $query .= " AND s.category IN ($inClause)";
+            $params = array_merge($params, $categoryIds);
+        }
+    
+        // Filter by languages
+        if (!empty($languageIds)) {
+            $inClause = implode(',', array_fill(0, count($languageIds), '?'));
+            $query .= " AND sl.language_id IN ($inClause)";
+            $params = array_merge($params, $languageIds);
+        }
+    
+        // Filter by text
+        if (!empty($text)) {
+            $query .= ' AND s.description LIKE ?';
+            $params[] = "%$text%";
+        }
+    
+        $validOrderBys = ['price', 'rating', 'relevancy'];
+        $validOrderDirs = ['asc', 'desc'];
+    
+        $orderBy = in_array($orderBy, $validOrderBys) ? $orderBy : null;
+        $orderDir = in_array(strtolower($orderDir), $validOrderDirs) ? strtoupper($orderDir) : 'DESC';
+    
+        $query .= ' GROUP BY s.id';
+    
+        if ($orderBy === 'price') {
+            $query .= " ORDER BY s.price $orderDir";
+        } elseif ($orderBy === 'rating') {
+            $query .= " ORDER BY avg_rating $orderDir";
+        } elseif ($orderBy === 'relevancy') {
+            // Use the formula for relevancy score
+            $query .= " ORDER BY 
+                (avg_rating * (1 + LOG(1 + completed_count)) * (1 + LOG(1 + review_count))) $orderDir";
+        }
+    
+        if ($amount > 0) {
+            $query .= " LIMIT ?";
+            $params[] = $amount;
+        } elseif ($limit !== null && $offset !== null) {
+            $query .= " LIMIT ? OFFSET ?";
+            $params[] = $limit;
+            $params[] = $offset;
+        }
+    
+        $stmt = $db->prepare($query);
+        $stmt->execute($params);
+    
+        return self::arrayToServices($db, $stmt->fetchAll());
     }
 
-    // Filter by provider ID
-    if ($providerId > 0) {
-        $query .= ' AND s.provider_id = ?';
-        $params[] = $providerId;
-    }
-
-    if (!empty($categoryIds)) {
-        $inClause = implode(',', array_fill(0, count($categoryIds), '?'));
-        $query .= " AND s.category IN ($inClause)";
-        $params = array_merge($params, $categoryIds);
-    }
-
-    if (!empty($languageIds)) {
-        $inClause = implode(',', array_fill(0, count($languageIds), '?'));
-        $query .= " AND sl.language_id IN ($inClause)";
-        $params = array_merge($params, $languageIds);
-    }
-
-    if (!empty($text)) {
-        $query .= ' AND s.description LIKE ?';
-        $params[] = "%$text%";
-    }
-
-    $validOrderBys = ['price', 'rating', 'relevancy'];
-    $validOrderDirs = ['asc', 'desc'];
-
-    $orderBy = in_array($orderBy, $validOrderBys) ? $orderBy : null;
-    $orderDir = in_array(strtolower($orderDir), $validOrderDirs) ? strtoupper($orderDir) : 'DESC';
-
-    $query .= ' GROUP BY s.id';
-
-    if ($orderBy === 'price') {
-        $query .= " ORDER BY s.price $orderDir";
-    } elseif ($orderBy === 'rating') {
-        $query .= " ORDER BY avg_rating $orderDir";
-    } elseif ($orderBy === 'relevancy') {
-        $query .= " ORDER BY review_count $orderDir";
-    }
-
-    if ($amount > 0) {
-        $query .= " LIMIT ?";
-        $params[] = $amount;
-    } elseif ($limit !== null && $offset !== null) {
-        $query .= " LIMIT ? OFFSET ?";
-        $params[] = $limit;
-        $params[] = $offset;
-    }
-
-    $stmt = $db->prepare($query);
-    $stmt->execute($params);
-
-    return self::arrayToServices($db, $stmt->fetchAll());
-}
 
 
 
