@@ -8,7 +8,8 @@
   font-family: 'Lucida Handwritting', cursive;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
   display: flex;
@@ -24,14 +25,14 @@ main {
 }
 
 article {
-    background-color: #f4f4f4;
-    border: 0.0625rem solid #ddd;
-    border-radius: 0.5rem;
-    overflow: hidden;
-    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
-    padding: 1.25rem;
-    width: 100%;
+  background-color: #f4f4f4;
+  border: 0.0625rem solid #ddd;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  padding: 1.25rem;
+  width: 100%;
 }
 
 aside {
@@ -39,16 +40,16 @@ aside {
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
+  text-decoration: none;
+  color: inherit;
 }
 
 a p:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 a img:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 img {
@@ -80,14 +81,20 @@ textarea {
   min-height: 9rem;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   text-align: center;
   font-size: 2rem;
   margin: 0.8em 0;
   color: #333;
 }
 
-button, .button {
+button,
+.button {
   display: inline-block;
   padding: 0.75em 2em;
   font-size: 1rem;
@@ -105,7 +112,8 @@ button, .button {
   align-self: center;
 }
 
-button:hover, .button:hover {
+button:hover,
+.button:hover {
   background-color: #222;
   transform: scale(1.05);
 }
@@ -185,7 +193,7 @@ button:hover, .button:hover {
 }
 
 .nav-buttons a {
-  padding: 0.33rem;                                             
+  padding: 0.33rem;
   background-color: #444;
   color: #fff;
 }
@@ -265,7 +273,8 @@ button:hover, .button:hover {
   cursor: pointer;
 }
 
-.reset-filters:hover, .apply-filters:hover {
+.reset-filters:hover,
+.apply-filters:hover {
   background-color: #111;
 }
 
@@ -305,10 +314,12 @@ button:hover, .button:hover {
   flex-wrap: wrap;
   margin-bottom: 0.5rem;
 }
+
 .search-input {
   flex: 1 1 150px;
   min-width: 0;
 }
+
 .filter-toggle-button {
   flex-shrink: 0;
 }
@@ -346,7 +357,7 @@ button:hover, .button:hover {
     flex-direction: row;
     background: #333;
     padding: 0.5rem;
-    gap: 0.5rem; 
+    gap: 0.5rem;
   }
 
   .nav.buttons a {
@@ -363,24 +374,20 @@ button:hover, .button:hover {
 /* Services Cards */
 
 .grid {
-    --grid-max-col-count: attr(max-col-count type(<number>), 4);
-    --grid-min-col-count: 225px;
-    --grid-gap: 1.5rem;
+  --grid-max-col-count: attr(max-col-count type(<number>), 4);
+  --grid-min-col-count: 225px;
+  --grid-gap: 1.5rem;
 
-    /* Calculations, DO NOT CHANGE */
-    --grid-col-size-calc: calc((100% - var(--grid-gap) * var(--grid-max-col-count)) / var(--grid-max-col-count));
-    --grid-col-min-size-calc: min(max(var(--grid-min-col-count), var(--grid-col-size-calc)));
+  /* Calculations, DO NOT CHANGE */
+  --grid-col-size-calc: calc((100% - var(--grid-gap) * var(--grid-max-col-count)) / var(--grid-max-col-count));
+  --grid-col-min-size-calc: min(max(var(--grid-min-col-count), var(--grid-col-size-calc)));
 
-    display: grid;
-    gap: var(--grid-gap);
+  display: grid;
+  gap: var(--grid-gap);
 
-    grid-template-columns: repeat(
-      auto-fill,
-      minmax(
-        var(--grid-col-min-size-calc), 
-        1fr
-      )
-    ); 
+  grid-template-columns: repeat(auto-fill,
+      minmax(var(--grid-col-min-size-calc),
+        1fr));
 }
 
 .service-card {
@@ -501,13 +508,13 @@ button:hover, .button:hover {
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem; 
+  gap: 1.25rem;
 }
 
 .provider-info h1 {
   font-size: 1.75rem;
   font-weight: 700;
-  text-align: left; 
+  text-align: left;
   margin: 0;
 }
 
@@ -534,8 +541,8 @@ button:hover, .button:hover {
 
 .profile-details .button {
   align-self: flex-start;
-  margin: 0; 
-  text-align: left; 
+  margin: 0;
+  text-align: left;
 }
 
 .profile-details h2 {
@@ -546,19 +553,19 @@ button:hover, .button:hover {
 }
 
 .bio-info {
-  margin-top: 2rem; 
+  margin-top: 2rem;
   font-size: 0.9375rem;
   line-height: 1.6;
-  border: 2px solid #222; 
-  border-radius: 1rem;        
-  padding: 1rem;               
-  background: #fff;           
+  border: 2px solid #222;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #fff;
 }
 
 .service-details {
   width: 35%;
   float: right;
-  padding: 1.5rem; 
+  padding: 1.5rem;
   border: 0.063rem solid #ccc;
   border-radius: 0.5rem;
   background-color: #fff;
@@ -566,23 +573,23 @@ button:hover, .button:hover {
   margin-top: 15rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem; 
+  gap: 1rem;
 }
-                                                            
+
 .review-card {
   border: 1px solid #e5e7eb;
-  border-radius: 0.75rem;         
-  padding: 1rem;                  
-  margin-bottom: 1rem;            
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
   font-family: Arial, sans-serif;
-  font-size: 1rem;               
+  font-size: 1rem;
 }
 
 .review-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;                   
-  margin-bottom: 0.5rem;         
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .reviewer-name {
@@ -593,15 +600,15 @@ button:hover, .button:hover {
 .reviewer-location {
   margin: 0;
   color: #6b7280;
-  font-size: 0.9em;           
+  font-size: 0.9em;
 }
 
 .review-rating {
   display: flex;
   align-items: center;
-  gap: 0.375rem;                 
-  font-size: 0.875rem;           
-  margin-bottom: 0.5rem;         
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
 }
 
 .review-date {
@@ -609,14 +616,14 @@ button:hover, .button:hover {
 }
 
 .review-comment {
-  margin-bottom: 0.75rem;        
+  margin-bottom: 0.75rem;
   line-height: 1.5;
 }
 
 .review-footer {
   display: flex;
   justify-content: space-between;
-  font-size: 0.9em;             
+  font-size: 0.9em;
   color: #6b7280;
 }
 
@@ -865,6 +872,8 @@ button:hover, .button:hover {
   }
 }
 
+-----------------------------------------------------------------------------------------------------------------
+
 /* login e register */
 .auth-form {
   background-color: white;
@@ -872,12 +881,6 @@ button:hover, .button:hover {
   max-width: 100vw;
   text-align: center;
   margin: 0 auto 0 auto;
-}
-
-.form-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
 }
 
 .message {
@@ -975,154 +978,28 @@ form fieldset a:active {
     border-radius: 0.5rem;
     margin: 1rem auto;
   }
+
   fieldset {
     padding: 1rem;
   }
+
   .auth-form input[type="email"],
   .auth-form input[type="password"],
   .auth-form input[type="text"] {
     font-size: 1rem;
     padding: 0.7rem;
   }
+
   button.submit-auth {
     font-size: 1rem;
     padding: 0.7rem;
   }
+
   h1 {
     font-size: 1.5rem;
   }
 }
 
-/* become a freelancer page */
-.becomefreelancerform {
-  background-color: white;
-  padding: 3rem;
-  border-radius: 1rem;
-  max-width: 44rem;
-  width: 100%;
-  box-shadow: 0 1rem 2rem black;
-  margin-left: 35rem;
-}
-
-/* edit profile pages */
-.profile-container {
-  background-color: white;
-  border: 0.125rem solid black;
-  border-radius: 3rem;
-  padding: 0rem 2rem;
-  width: 50rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  margin: 0 auto 0 auto;
-}
-
-.edit-profile {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.edit-password-btn {
-  margin: 1rem auto;
-  background-color: #444;
-  color: white;
-  padding: 0.7rem 1.5rem;
-  border: none;
-  border-radius: 0.7rem;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.2s;
-  display: block;
-}
-
-.edit-password-btn:hover {
-  background-color: #666;
-}
-
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.4);
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-content {
-  background: white;
-  margin: auto;
-  padding: 2rem;
-  border-radius: 1rem;
-  width: 22rem;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.close {
-  position: absolute;
-  top: 1rem;
-  right: 1.5rem;
-  font-size: 2rem;
-  color: #444;
-  cursor: pointer;
-}
-
-.cancel-btn {
-  background: #ccc;
-  color: #222;
-  border: none;
-  border-radius: 0.5rem;
-  padding: 0.5rem 1rem;
-  margin-top: 0.5rem;
-  cursor: pointer;
-}
-
-.cancel-btn:hover {
-  background: #bbb;
-}
-
-.profile-container h1 {
-  font-size: 2rem;
-  font-weight: bold;
-}
-
-.edit-profile {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* admin tables */
-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin-top: 2rem;
-}
-
-th,
-td {
-  border: 1px solid #ccc;
-  padding: 0.5rem;
-  text-align: left;
-}
-
-th {
-  background: #eee;
-}
-
-form.inline {
-  display: inline;
-}
 
 /* profile page */
 .profile-card {
@@ -1131,6 +1008,7 @@ form.inline {
   padding: 2rem 3rem;
   margin: 2rem auto;
   max-width: 50rem;
+  width: 100% ;
   text-align: center;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
   position: relative;
@@ -1195,24 +1073,27 @@ form.inline {
 }
 
 .password-errors {
-    margin-top: 1em;
-    padding: 0.75em 1em;
-    border-radius: 5px;
-    font-size: 1em;
-    transition: background 0.3s;
+  margin-top: 1em;
+  padding: 0.75em 1em;
+  border-radius: 5px;
+  font-size: 1em;
+  transition: background 0.3s;
 }
+
 .password-errors.success {
-    background: #e6ffed;
-    color: #207245;
-    border: 1px solid #b6e2c6;
+  background: #e6ffed;
+  color: #207245;
+  border: 1px solid #b6e2c6;
 }
+
 .password-errors.error {
-    background: #ffeaea;
-    color: #a94442;
-    border: 1px solid #f5c6cb;
+  background: #ffeaea;
+  color: #a94442;
+  border: 1px solid #f5c6cb;
 }
+
 .password-errors div {
-    margin-bottom: 0.3em;
+  margin-bottom: 0.3em;
 }
 
 @media (max-width: 900px) {
@@ -1224,18 +1105,22 @@ form.inline {
     margin: 1rem auto;
     box-sizing: border-box;
   }
+
   .profile-image img {
     width: 7rem;
     height: 7rem;
   }
+
   .bio-info {
     padding: 0.7rem;
     font-size: 1rem;
   }
+
   .services-grid {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 1rem;
   }
+
   .service-card-profile {
     padding: 1.2rem;
   }
@@ -1251,127 +1136,30 @@ form.inline {
     margin: 0.5rem auto !important;
     box-sizing: border-box;
   }
+
   .profile-image img {
     width: 5rem !important;
     height: 5rem !important;
   }
+
   .bio-info {
     padding: 0.5rem !important;
     font-size: 0.95rem !important;
   }
+
   .services-grid {
     grid-template-columns: 1fr !important;
     gap: 0.7rem !important;
   }
+
   .service-card-profile {
     padding: 0.7rem !important;
   }
+
   .tab-btn {
     font-size: 1rem;
     padding: 0.5rem 0.7rem;
   }
-}
-
-/* login e register */
-.auth-form {
-  background-color: white;
-  border-radius: 1rem;
-  width: 30rem;
-  text-align: center;
-  margin: 0 auto 0 auto;
-}
-
-.form-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.message {
-  font-weight: bold;
-  font-size: 1rem;
-  padding: 1rem;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.message.success {
-  color: #155724;
-  background-color: #d4edda;
-  border-color: #c3e6cb;
-}
-
-.message.error {
-  color: #721c24;
-  background-color: #f8d7da;
-  border-color: #f5c6cb;
-}
-
-.auth-form input[type="email"],
-input[type="password"],
-input[type="text"] {
-  width: 100%;
-  padding: 0.8rem;
-  border-radius: 0.5rem;
-  border: 0.0625rem solid #ccc;
-  font-size: 1rem;
-  margin-bottom: 1rem;
-  background-color: #f9f9f9;
-  color: #444;
-}
-
-.auth-form input[type="email"]:focus,
-input[type="password"]:focus,
-input[type="text"]:focus {
-  outline: none;
-  border-color: #444;
-}
-
-button.submit-auth {
-  background-color: #444;
-  color: white;
-  padding: 0.8rem;
-  border: none;
-  border-radius: 0.5rem;
-  width: 100%;
-  font-size: 1rem;
-  font-weight: bold;
-  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-}
-
-fieldset {
-  border: none;
-  padding: 1.5rem;
-  border-radius: 0.75rem;
-  background: white;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
-}
-
-legend {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #333;
-  background: white;
-  padding: 0 0.4rem;
-}
-
-form fieldset a {
-  display: block;
-  margin-top: 1rem;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #444;
-  text-decoration: none;
-  text-align: center;
-}
-
-form fieldset a:hover {
-  color: #666;
-  transform: scale(1.05);
-}
-
-form fieldset a:active {
-  color: #222;
 }
 
 /* become a freelancer page */
@@ -1403,17 +1191,20 @@ form fieldset a:active {
     padding: 1rem 0.2rem;
     border-radius: 0.7rem;
     box-sizing: border-box;
-    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
   }
+
   .becomefreelancerform h1 {
     font-size: 1.2rem;
     padding: 0.5rem 0;
   }
+
   .becomefreelancerform textarea {
     font-size: 1rem;
     padding: 0.7rem;
     min-height: 6rem;
   }
+
   .becomefreelancerform button.submit-auth {
     font-size: 1rem;
     padding: 0.7rem;
@@ -1538,22 +1329,26 @@ form fieldset a:active {
     margin: 0.5rem auto !important;
     box-sizing: border-box;
   }
+
   .profile-settings-block,
   .profile-button-row {
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 0.7rem !important;
   }
+
   .profile-picture-preview {
     width: 5rem !important;
     height: 5rem !important;
     margin: 0 auto 1rem auto !important;
   }
+
   .edit-profile,
   .profile-container label {
     font-size: 1rem !important;
     margin-bottom: 0.2rem !important;
   }
+
   .profile-container input,
   .profile-container textarea {
     font-size: 1rem !important;
@@ -1562,6 +1357,7 @@ form fieldset a:active {
     box-sizing: border-box !important;
     margin-bottom: 0.7rem !important;
   }
+
   .edit-password-btn,
   .submit-button,
   .cancel-btn,
@@ -1572,6 +1368,7 @@ form fieldset a:active {
     margin: 0.5rem 0 !important;
     box-sizing: border-box !important;
   }
+
   .modal-content {
     width: 95vw !important;
     min-width: 0 !important;
@@ -1606,9 +1403,12 @@ form.inline {
   table {
     font-size: 0.95rem;
   }
-  th, td {
+
+  th,
+  td {
     padding: 0.4rem;
   }
+
   .panel {
     padding: 1rem;
   }
@@ -1621,6 +1421,7 @@ form.inline {
     margin-bottom: 0.5rem !important;
     box-sizing: border-box;
   }
+
   table {
     font-size: 0.9rem !important;
     width: 100% !important;
@@ -1629,27 +1430,36 @@ form.inline {
     border-radius: 0.5rem;
     box-sizing: border-box;
   }
-  thead, tbody, tr, th, td {
+
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
     display: block;
     width: 100%;
     box-sizing: border-box;
   }
+
   thead {
     display: none;
   }
+
   tr {
     margin-bottom: 1rem;
     border-bottom: 1px solid #ccc;
     background: #fff;
     border-radius: 0.5rem;
-    box-shadow: 0 0.1rem 0.3rem rgba(0,0,0,0.04);
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.04);
     padding: 0.5rem;
   }
+
   td {
     padding: 0.5rem 0.7rem !important;
     text-align: left;
     position: relative;
   }
+
   td:before {
     content: attr(data-label);
     font-weight: bold;
@@ -1657,11 +1467,13 @@ form.inline {
     margin-bottom: 0.2rem;
     color: #444;
   }
+
   th {
     position: absolute;
     left: -9999px;
     top: -9999px;
   }
+
   .panel button,
   .panel .delete-btn {
     width: 100%;
@@ -1671,66 +1483,6 @@ form.inline {
     box-sizing: border-box;
   }
 }
-/* profile page */
-.profile-card {
-  border: 0.125rem solid #000;
-  border-radius: 3rem;
-  padding: 2rem 3rem;
-  margin: 2rem auto;
-  width: 50rem;
-  text-align: center;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
-  position: relative;
-  background-color: #fff;
-}
-
-.profile-image img {
-  width: 10rem;
-  height: 10rem;
-  border: 0.125px solid black;
-  border-radius: 50%;
-  margin-bottom: 1rem;
-}
-
-.profile-card #edit {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-size: 2rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.profile-card #edit:hover {
-  transform: scale(1.2);
-}
-
-.tab-btn {
-  margin: 0 0.5rem;
-}
-
-.tab-btn.active {
-  background-color: #111;
-}
-
-.tab-content {
-  display: none;
-  margin-top: 2rem;
-}
-
-.tab-content.active {
-  display: block;
-}
-
-.bio {
-  border: 2px solid black;
-  border-radius: 1rem;
-  padding: 1rem;
-  font-size: 1rem;
-  background-color: #fff;
-}
-
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -1743,7 +1495,7 @@ form.inline {
 .service-card-profile {
   background-color: #f9f9f9;
   border-radius: 0.75rem;
-  padding: 3rem; 
+  padding: 3rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -1801,24 +1553,27 @@ form.inline {
 }
 
 .password-errors {
-    margin-top: 1em;
-    padding: 0.75em 1em;
-    border-radius: 5px;
-    font-size: 1em;
-    transition: background 0.3s;
+  margin-top: 1em;
+  padding: 0.75em 1em;
+  border-radius: 5px;
+  font-size: 1em;
+  transition: background 0.3s;
 }
+
 .password-errors.success {
-    background: #e6ffed;
-    color: #207245;
-    border: 1px solid #b6e2c6;
+  background: #e6ffed;
+  color: #207245;
+  border: 1px solid #b6e2c6;
 }
+
 .password-errors.error {
-    background: #ffeaea;
-    color: #a94442;
-    border: 1px solid #f5c6cb;
+  background: #ffeaea;
+  color: #a94442;
+  border: 1px solid #f5c6cb;
 }
+
 .password-errors div {
-    margin-bottom: 0.3em;
+  margin-bottom: 0.3em;
 }
 
 
@@ -1835,17 +1590,17 @@ form.inline {
   width: 100%;
   margin-top: auto;
   overflow: hidden;
-  flex-wrap: nowrap;        
-  white-space: nowrap;      
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .site-footer .footer-logo-container,
 .site-footer .footer-center,
 .site-footer .footer-right {
   min-width: 0;
-  overflow: hidden;       
-  text-overflow: ellipsis; 
-  white-space: nowrap;     
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .site-footer .footer-logo {
@@ -1889,7 +1644,8 @@ form.inline {
     text-align: left;
   }
 }
-body.bg{
+
+body.bg {
   background: url('/uploads/background.png') no-repeat center center fixed;
   background-size: cover;
 }

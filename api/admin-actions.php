@@ -9,6 +9,17 @@ $db = getDatabase();
 $user = $_SESSION['user_id'] ?? null;
 
 
+if (!$userId) {
+    echo json_encode(['success' => false, 'error' => 'Not authenticated']);
+    exit();
+}
+
+if (!User::isAdmin($db, $userId)) {
+    echo json_encode(['success' => false, 'error' => 'Not authorized']);
+    exit();
+}
+
+
 if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
     echo json_encode(['success' => false, 'error' => 'Invalid CSRF token']);
     exit();
