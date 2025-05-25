@@ -16,7 +16,7 @@
 **Clients:**
 - [x] Browse services using filters like category, price, and rating.
 - [x] Engage with freelancers to ask questions or request custom orders.
-- [ ] Hire freelancers and proceed to checkout (simulate payment process).
+- [x] Hire freelancers and proceed to checkout (simulate payment process).
 - [x] Leave ratings and reviews for completed services.
 
 **Admins:**
@@ -34,11 +34,6 @@
 
 ## Credentials
 
-andre:
-Admin:
-- [x] Introduce new service categories and ->other pertinent entities.<-
-- [x] admin profile
-=======
 - admin@admin.admin/admin
 - freelancer@freelancer.freelancer/freelancer
 - user@user.user/user

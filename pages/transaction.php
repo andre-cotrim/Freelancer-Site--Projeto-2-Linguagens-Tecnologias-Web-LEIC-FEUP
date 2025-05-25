@@ -19,7 +19,7 @@ if (!$buyerId) {
     exit;
 }
 
-drawHeader("transaction");
+drawHeader("transaction",["payment"]);
 drawTransactionForm();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

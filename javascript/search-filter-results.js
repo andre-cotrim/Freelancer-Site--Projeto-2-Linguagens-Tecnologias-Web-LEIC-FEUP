@@ -72,7 +72,7 @@ if (searchInput && servicesSection && filterForm) {
         const profileRow = document.createElement('div');
         profileRow.className = 'profile-row';
         const profileLink = document.createElement('a');
-        profileLink.href = '../../pages/clientprofile.php';
+        profileLink.href = '../pages/freelancerprofile.php?id=' + service.providerId;
         profileLink.className = 'user-profile';
         const profilePic = document.createElement('img');
         profilePic.src = service.providerProfilePic || '../uploads/default_profile_pic.jpg';
