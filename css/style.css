@@ -1006,6 +1006,7 @@ form fieldset a:active {
 
 /* edit profile pages */
 .profile-container {
+  background-color: white;
   border: 0.125rem solid black;
   border-radius: 3rem;
   padding: 0rem 2rem;

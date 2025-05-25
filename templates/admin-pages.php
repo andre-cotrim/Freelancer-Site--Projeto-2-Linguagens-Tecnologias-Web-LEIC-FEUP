@@ -60,7 +60,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
                 </td>
                 <td>
                     <?php if ($user->type == 0): ?>
-                        <form class="inline" method="post" onsubmit="return confirm('Tornar este utilizador admin?');">
+                        <form class="inline" method="post" onsubmit="return confirm('Make this user admin?');">
                             <input type="hidden" name="user_id" value="<?= $user->id ?>">
                             <button type="submit" name="make_admin">Make Admin</button>
                         </form>
@@ -68,7 +68,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
                         <span> Is Admin</span>
                     <?php endif; ?>
                     <?php if ($user->id != $currentUser->id): ?>
-                        <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este utilizador?');">
+                        <form class="inline" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');">
                             <input type="hidden" name="user_id" value="<?= $user->id ?>">
                             <button type="submit" name="delete_user" class="delete-btn">Delete</button>
                         </form>
@@ -110,7 +110,7 @@ function drawAdminServicesTable(array $services)
                     </a>
                 </td>
                 <td>
-                    <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este serviço?');">
+                    <form class="inline" method="post" onsubmit="return confirm('Are you sure you want to delete this service?');">
                         <input type="hidden" name="service_id" value="<?= $service->id ?>">
                         <button type="submit" name="delete_service" class="delete-btn">Delete</button>
                     </form>
@@ -142,7 +142,7 @@ function drawAdminCategoriesTable(array $categories){ ?>
                 <td><?= $cat->id ?></td>
                 <td><?= htmlspecialchars($cat->name) ?></td>
                 <td>
-                    <form method="post" class="inline" onsubmit="return confirm('Tens a certeza que queres apagar esta categoria?');">
+                    <form method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this category?');">
                         <input type="hidden" name="category_id" value="<?= $cat->id ?>">
                         <button type="submit" name="delete_category" class="delete-btn">Delete</button>
                     </form>
