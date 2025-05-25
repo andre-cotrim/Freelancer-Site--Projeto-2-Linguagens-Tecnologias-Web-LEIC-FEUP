@@ -203,7 +203,7 @@ body form .search-input {
 .nav-buttons {
   flex: 2;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 0.5rem;
   flex-wrap: wrap;
   min-width: 10em;
@@ -353,6 +353,9 @@ body form .search-input {
 
 /* Mobile tweaks */
 @media (max-width: 1400px) {
+  .nav-buttons {
+    justify-content: center;
+  }
   .main-header {
     flex-direction: column;
     align-items: center;
