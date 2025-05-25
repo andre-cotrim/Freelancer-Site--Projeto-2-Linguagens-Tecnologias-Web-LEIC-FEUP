@@ -34,11 +34,6 @@
 
 ## Credentials
 
-andre:
-Admin:
-- [x] Introduce new service categories and ->other pertinent entities.<-
-- [x] admin profile
-=======
 - admin@admin.admin/admin
 - freelancer@freelancer.freelancer/freelancer
 - user@user.user/user
