@@ -135,4 +135,15 @@ class FreelancerRequest
             return false;
         }
     }
+
+    public static function createRequest(PDO $db, int $userId, string $motivation): bool{
+    try {
+        $stmt = $db->prepare("INSERT INTO FREELANCER_REQUEST (user_id, motivation) VALUES (:user_id, :motivation)");
+        $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->bindParam(':motivation', $motivation, PDO::PARAM_STR);
+        return $stmt->execute();
+    } catch (PDOException $e) {
+        return false;
+    }
+}
 }
