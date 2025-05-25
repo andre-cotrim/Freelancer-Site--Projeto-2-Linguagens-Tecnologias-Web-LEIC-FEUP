@@ -1,10 +1,12 @@
 <?php
 
 declare(strict_types=1);
+require_once(__DIR__ . '/../functions/image-handler.php');
 
 
-function drawEditClientProfile(User $client, array $error = null): void
-{ ?>
+function drawEditClientProfile(User $client, array $error = null): void { 
+  $image = getImagePath($client->profilePic);  
+?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
       <?php if (!empty($error)): ?>
@@ -17,7 +19,7 @@ function drawEditClientProfile(User $client, array $error = null): void
 
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
-        src="<?= $client->profilePic ? htmlspecialchars($client->profilePic) : "../uploads/default_profile_pic.jpg" ?>"
+        src="<?=$image?>"
         alt="Profile Picture">
 
       <div id="uploadMessage" class="profile-upload-message"></div>
@@ -74,8 +76,9 @@ function drawEditClientProfile(User $client, array $error = null): void
   <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 
-function drawEditFreelancerProfile(User $freelancer,array $error = null): void
-{ ?>
+function drawEditFreelancerProfile(User $freelancer,array $error = null): void { 
+  $image = getImagePath($freelancer->profilePic);  
+?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
       <?php if (!empty($error)): ?>
@@ -87,7 +90,7 @@ function drawEditFreelancerProfile(User $freelancer,array $error = null): void
 <?php endif; ?>
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
-        src="<?= $freelancer->profilePic ? htmlspecialchars($freelancer->profilePic) : "../uploads/default_profile_pic.jpg" ?>"
+        src="<?=$image?>"
         alt="Profile Picture">
 
       <div id="uploadMessage" class="profile-upload-message"></div>
