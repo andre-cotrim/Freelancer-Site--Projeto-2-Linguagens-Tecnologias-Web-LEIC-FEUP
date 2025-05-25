@@ -1672,3 +1672,39 @@ body.bg {
   padding: 0;
   margin: 0;
 }
+
+.payment-fields {
+  display: none;
+}
+.payment-fields.active {
+  display: block;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fafafa;
+  font-size: 16px;
+  box-sizing: border-box;
+  color: #222;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+  color: #b0b0b0;
+  font-style: italic;
+  opacity: 1;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: #aaa;
+  outline: none;
+}
