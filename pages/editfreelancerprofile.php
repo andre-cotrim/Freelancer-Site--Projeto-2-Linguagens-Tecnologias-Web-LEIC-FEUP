@@ -13,7 +13,7 @@ $userId = $_SESSION['user_id'];
 
 
 if (!isset($_SESSION['user_id']) && User::isFreelancer($db, $userId)) {
-    header("Location: ../login.php");
+    header("Location: ../pages/login.php");
     exit();
 }
 
