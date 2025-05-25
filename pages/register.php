@@ -11,7 +11,7 @@ $db = getDatabase();
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
 
-drawHeader($filename,["register"]); 
+drawHeader($filename,["register", "toggle-password"]); 
 ?>
 <body class="bg">
 <?php

@@ -14,7 +14,7 @@ $message = "";
 $type = "error";
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
-drawHeader($filename, ["login"]);
+drawHeader($filename, ["login", "toggle-password"]);
 ?>
 <body class="bg">
 <?php

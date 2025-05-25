@@ -1647,3 +1647,27 @@ body.bg {
   background: url('/uploads/background.png') no-repeat center center fixed;
   background-size: cover;
 }
+
+.password-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.password-wrapper input {
+  width: 100%;
+  margin-bottom: 0 !important;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1em;
+  padding: 0;
+  margin: 0;
+}
