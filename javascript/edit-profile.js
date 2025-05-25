@@ -43,7 +43,7 @@ document.getElementById('editpassword-form').addEventListener('submit', async fu
                         messageDiv.innerHTML += `<div>${msg}</div>`;
                     });
                 } else {
-                    messageDiv.innerHTML = result.errors || "Erro desconhecido.";
+                    messageDiv.innerHTML = result.errors || "Unknown error.";
                 }
             }
     });
