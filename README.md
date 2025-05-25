@@ -22,7 +22,7 @@
 **Admins:**
 - [x] Elevate a user to admin status.
 - [x] Introduce new service categories and other pertinent entities.
-- [ ] Oversee and ensure the smooth operation of the entire system.
+- [x] Oversee and ensure the smooth operation of the entire system.
 
 **Extra:**
 - [ ] Something else.
@@ -37,11 +37,3 @@
 - admin@admin.admin/admin
 - freelancer@freelancer.freelancer/freelancer
 - user@user.user/user
-
-
-- definir variaveis para css?
-- repopular totalmente base de dados e finalizar database.sql
-- ver se nos serviços, orders, ... aparecem todos os detalhes que queremos
-- retirar todos as unidades px
-- Sempre que se dá draw de uma imagem verificar se o ficheiro existe, senão usar default
-- Trocar todos os emojis por carachter entities

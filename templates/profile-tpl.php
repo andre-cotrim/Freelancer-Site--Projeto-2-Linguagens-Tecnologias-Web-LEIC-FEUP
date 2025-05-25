@@ -128,11 +128,14 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
         <ul class="services-grid">
           <?php foreach ($services as $service): ?>
             <li class="service-card-profile">
-              <a href="/pages/service.php?id=<?= $service->id ?>">
-                <?= htmlspecialchars($service->description) ?>
-              </a>
-              <p class="price"><?= $service->price ?>€</p>
-            </li>
+    <a href="/pages/service.php?id=<?= $service->id ?>">
+      <img 
+        src="<?= htmlspecialchars($service->imagePath ?? '/uploads/default_service_pic.jpg') ?>" 
+        alt="Service image">
+      <?= htmlspecialchars($service->description) ?>
+    </a>
+    <p class="price"><?= $service->price ?>€</p>
+  </li>
           <?php endforeach; ?>
         </ul>
       <?php endif; ?>
