@@ -19,34 +19,8 @@ require_once(__DIR__ . '/../classes/review-class.php');
                 <p>Try another keyword to optimize your search.</p>
             </div>
         <?php else: ?>
-
             <!-- Services Grid -->
-            <section class="grid" id="services-section" max-col-count="5">
-                <?php foreach ($services as $service):
-                    $imagePath = getImagePath($service);
-                    $user = User::getUserById(getDatabase(), $service->providerId)
-                ?>
-                    <article class="service-card" max_col_count="5">
-                      <a href="../../pages/service.php?id=<?= $service->id ?>" class="service-link">
-                        <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>" class="service-image">
-                      </a>
-                                    
-                      <div class="profile-row">
-                        <a href="../../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId)))?>" class="user-profile">
-                          <img src="<?= $user->profilePic ?>" alt="Image for <?= htmlspecialchars($user->bio) ?>" class="profile-pic">
-                          <p class="profile-name"><strong><?= htmlspecialchars($user->name) ?></strong></p>
-                        </a>
-                      </div>
-                                    
-                      <a href="../../pages/service.php?id=<?= $service->id ?>" class="service-link">
-                        <p class="service-description"><?= htmlspecialchars($service->description) ?></p>
-                      </a>
-                                    
-                      <p>⭐ <?= number_format(Review::getAverageRating(getDatabase(), $service->id), 1) ?> (<?= count(Review::getAllForService(getDatabase(), $service->id)) ?>)</p>
-                      <p><strong>Price €<?= number_format($service->price, 2) ?></strong></p>
-                    </article>
-                <?php endforeach; ?>
-            </section>
+            <?php drawServiceGrid($services, 5); ?>
             <div id="pagination-container">
                 <?php drawPagination($page, $totalPages); ?>
             </div>
@@ -55,84 +29,44 @@ require_once(__DIR__ . '/../classes/review-class.php');
 <?php } ?>
 
 
-<?php function drawService(Service $service): void
+<?php function drawService(array $services, Service $service): void
 {
     $provider = User::getUserById(getDatabase(), $service->providerId);
-    $reviews = Review::getAllForService(getDatabase(), $service->id);
-
-    $defaultImage = '../uploads/default_profile_pic.jpg';
-    $imagePath = $defaultImage;
-
-    if (!empty($provider->profilePic)) {
-        $serverPath = __DIR__ . '/' . ltrim($provider->profilePic, '/');
-        if (file_exists($serverPath)) {
-            $imagePath = htmlspecialchars($provider->profilePic);
-        }
-    }
+    $languages = formatLanguages($service->languageNames);
+    $imagePath = getImagePath($provider->profilePic);
 ?>
-    <link rel="stylesheet" href="../../css/service.css">
     <main class="service-page">
-        <div class="top-container">
+        <aside class="service-details">
+            <p>Get your personalized <?=$service->categoryName?> for <strong>€<?= number_format($service->price, 2) ?></strong></p>
+            <p>🕒<?= htmlspecialchars(strval($service->minDeliveryTimeDays))?>-day delivery time</p>
+            <form action="transaction.php" method="POST">
+                <input type="hidden" name="service_id" value="<?= htmlspecialchars(strval($service->id)) ?>">
+                <button type="submit" class="buy-btn">Buy Now</button>
+            </form>
+        </aside>
+        <div class="service-layout">
             <section class="provider-info">
-                <h3><?= htmlspecialchars($provider->name) ?></h3>
+                <h1><?= htmlspecialchars($service->description) ?></h1>
                 <div class="provider-profile">
-                    <figure class="profile-pic-container">
-                        <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId))) ?>" class="profile-link">
-                            <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="profile-pic">
-                        </a>
-                    </figure>
+                    <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId))) ?>" class="profile-link">
+                        <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="big-profile-pic">
+                    </a>
                     <div class="profile-details">
-                        <p><strong>Username:</strong> <?= htmlspecialchars($provider->username) ?></p>
-                        <p><strong>Location:</strong> <?= htmlspecialchars($provider->location) ?></p>
-                        <p><strong>Bio:</strong> <?= nl2br(htmlspecialchars($provider->bio)) ?></p>
-                        <p><strong>Average Rating:</strong> <?= number_format($service->avgRating, 1) ?>⭐</p>
+                        <h2><?= htmlspecialchars($provider->username) ?></h2>
+                        <p><strong><?= renderStarRating($service->avgRating)?> (<?=$service->reviewCount?>)</strong></p>
+                        <em>📍<?= htmlspecialchars($provider->location) ?> 💬<?= $languages?></em>
+                        <em><?= $service->servicesDone?> orders completed</em>
+                        <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="button">Contact Me</a>
                     </div>
                 </div>
-                <div class="provider-actions">
-                    <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="contact-btn">Contact Me</a>
-                    <form action="transaction.php" method="POST" style="display:inline;">
-                        <input type="hidden" name="service_id" value="<?= htmlspecialchars(strval($service->id)) ?>">
-                        <button type="submit" class="buy-btn">Buy Now</button>
-                    </form>
+                <div class="bio-info">
+                    <p><?= $provider->bio?></p>
                 </div>
             </section>
-
-            <section class="service-details">
-                <h2><?= htmlspecialchars($service->description) ?></h2>
-                <div class="service-content">
-                    <div class="service-info">
-                        <p><strong>Price:</strong> $<?= number_format($service->price, 2) ?></p>
-                        <p><strong>Delivery Time:</strong> <?= htmlspecialchars(strval($service->minDeliveryTimeDays)) ?> - <?= htmlspecialchars(strval($service->maxDeliveryTimeDays)) ?> days</p>
-                        <p><strong>Category:</strong> <?= htmlspecialchars($service->categoryName) ?></p>
-                        <p><strong>Languages:</strong> <?= htmlspecialchars(implode(', ', $service->languageNames)) ?></p>
-                        <?php if ($service->imagePath): ?>
-                            <p><strong>Preview:</strong><br>
-                                <img src="<?= htmlspecialchars($service->imagePath) ?>" alt="Service image" class="service-image">
-                            </p>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </section>
+            <h4>Some Other Services Featured by <?=$provider->name?></h4>
+            <?php drawServiceGrid($services, 4) ?>
+            <?php drawServiceReviews($service) ?>
         </div>
-
-        <section class="reviews-section">
-            <h3>Reviews (<?= $service->reviewCount ?>)</h3>
-            <div class="reviews-container">
-                <?php
-                $toShow = array_slice($reviews, 0, 3); // show max 3 reviews
-                if (count($toShow) === 0): ?>
-                    <p>No reviews yet.</p>
-                    <?php else:
-                    foreach ($toShow as $review): ?>
-                        <article class="review-card">
-                            <p><strong>Rating:</strong> <?= htmlspecialchars(strval($review->rating)) ?> / 5</p>
-                            <p><?= nl2br(htmlspecialchars($review->comment)) ?></p>
-                            <small><?= htmlspecialchars($review->created_at) ?></small>
-                        </article>
-                <?php endforeach;
-                endif; ?>
-            </div>
-        </section>
     </main>
 <?php } ?>
 
@@ -147,18 +81,7 @@ require_once(__DIR__ . '/../classes/review-class.php');
  */
 function drawEditableService(Service $service): void
 {
-    // Resolve image path
-    $defaultImage = '../uploads/default_service_pic.jpg';
-    $imagePath = $defaultImage;
-
-    if (!empty($service->imagePath)) {
-        // Convert URL path to actual server path
-        $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
-
-        if (file_exists($serverPath)) {
-            $imagePath = htmlspecialchars($service->imagePath);
-        }
-    }
+    $imagePath = getImagePath($service->imagePath);
 ?>
     <article id="available-service-<?= htmlspecialchars(strval($service->id)) ?>">
         <figure>
@@ -214,18 +137,7 @@ require_once(__DIR__ . '/../classes/category-class.php');
  */
 function drawEditServiceForm(PDO $db, Service $service): void
 {
-    // Resolve image path
-    $defaultImage = '../uploads/default_service_pic.jpg';
-    $imagePath = $defaultImage;
-
-    if (!empty($service->imagePath)) {
-        // Convert URL path to actual server path
-        $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
-
-        if (file_exists($serverPath)) {
-            $imagePath = htmlspecialchars($service->imagePath);
-        }
-    }
+    $imagePath = getImagePath($service->imagePath);
     $serviceLanguages = $service->languageIds;
     $languages = Language::getAllLanguages($db);
     $categories = Category::getCategories($db);
@@ -377,6 +289,89 @@ function drawNewServiceForm(PDO $db): void
     <script src="../javascript/new-service.js" defer></script>
 <?php } ?>
 
+<?php function drawServiceGrid(array $services, int $max_col_count) { ?>
+    <section class="grid" id="services-section" max-col-count=<?=strval($max_col_count)?>>
+        <?php foreach ($services as $s):
+            $serviceImage = getImagePath($s->imagePath);
+            $provider = User::getUserById(getDatabase(), $s->providerId);
+            $profileImage = getImagePath($provider->profilePic);
+        ?>
+            <article class="service-card">
+              <a href="../../pages/service.php?id=<?= $s->id ?>" class="service-link">
+                <img src="<?= $serviceImage ?>" alt="Image for <?= htmlspecialchars($s->description) ?>" class="service-image">
+              </a>
+
+              <div class="profile-row">
+                <a href="../../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($s->providerId))) ?>" class="user-profile">
+                  <img src="<?= $profileImage ?>" alt="Image for <?= htmlspecialchars($provider->bio) ?>" class="profile-pic">
+                  <p class="profile-name"><strong><?= htmlspecialchars($provider->name) ?></strong></p>
+                </a>
+              </div>
+
+              <a href="../../pages/service.php?id=<?= $s->id ?>" class="service-link">
+                <p class="service-description"><?= htmlspecialchars($s->description) ?></p>
+              </a>
+
+              <p><?= renderStarRating($s->avgRating); number_format($s->avgRating, 1) ?> (<?= $s->reviewCount ?>)</p>
+              <p><strong>Price €<?= number_format($s->price, 2) ?></strong></p>
+            </article>
+        <?php endforeach; ?>
+    </section>
+<?php } ?>
+
+<?php function drawServiceReviews(Service $service) { 
+    $db = getDatabase();
+    $reviews = Review::getAllForService($db, $service->id);
+    $provider = User::getUserById($db, $service->providerId);
+?>
+    <scrypt>
+    <section class="reviews-section">
+        <h3>Reviews (<?= $service->reviewCount ?>)</h3>
+        <div class="reviews-container" id="reviews-container">
+            <?php if (count($reviews) == 0 ) { ?>
+                <div class="no-results">
+                    <p><?= $provider->name?>'s Service Hasn't Been Reviewed</p>
+                </div>
+            <?php } ?>
+
+            <?php
+            foreach ($reviews as $index => $review): 
+                $reviewer = User::getUserById($db, $review->user_id);
+                $image = getImagePath($reviewer->profilePic);
+                $isHidden = $index >= 3 ? 'hidden-review' : ''; // Hide if index >= 3
+            ?>
+                <article class="review-card <?= $isHidden ?>">
+                  <div class="review-header">
+                    <img src="<?= $image ?>" alt="Image for <?= htmlspecialchars($reviewer->bio) ?>" class="profile-pic">
+                    <div>
+                      <p class="reviewer-name"><?= htmlspecialchars($reviewer->name) ?></p>
+                      <p class="reviewer-location"><?= htmlspecialchars($reviewer->location) ?></p>
+                    </div>
+                  </div>
+
+                  <div class="review-rating">
+                    <span><?= renderStarRating($review->rating) ?></span>
+                  </div>
+
+                  <p class="review-comment"><?= nl2br(htmlspecialchars($review->comment)) ?></p>
+
+                  <div class="review-footer">
+                    <span class="review-date">· <?= date('F j, Y', strtotime($review->created_at)) ?></span>
+                  </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+
+        <?php if (count($reviews) > 3): ?>
+            <div class="review-buttons">
+                <button id="show-more-btn">Show more</button>
+                <button id="show-less-btn" style="display:none;">Show less</button>
+            </div>
+        <?php endif; ?>
+    </section>
+    <script src="..\javascript\load-reviews.js" defer></script>
+<?php } ?>
+
 <?php
 function drawPagination(int $page, int $totalPages): void
 {
@@ -397,3 +392,45 @@ function drawPagination(int $page, int $totalPages): void
     endif;
 }
 ?>
+
+<?php function formatLanguages(array $languages, int $maxToShow = 4): string {
+    $count = count($languages);
+    if ($count === 0) {
+        return 'I speak no languages.';
+    }
+    
+    $toShow = array_slice($languages, 0, $maxToShow);
+    
+    if (count($toShow) > 1) {
+        $last = array_pop($toShow);
+        $result = 'I speak ' . htmlspecialchars(implode(', ', $toShow)) . ' and ' . htmlspecialchars($last);
+    } else {
+        $result = 'I speak ' . htmlspecialchars($toShow[0]);
+    }
+    
+    if ($count > $maxToShow) {
+        $result .= ' + more';
+    }
+    
+    return $result;
+} ?>
+
+<?php function renderStarRating(?float $rating) {
+    if ($rating === null) $rating = 0;
+    $fullStars = floor($rating);
+    $halfStars =  round($rating - $fullStars);
+    $emptyStars = 5 - $fullStars - $halfStars;
+
+    $stars = '';
+    for ($i = 0; $i < $fullStars; $i++) {
+        $stars .= '★';
+    }
+    for ($i = 0; $i < $halfStars; $i++) {
+        $stars .= '⯪';
+    }
+    for ($i = 0; $i < $emptyStars; $i++) {
+        $stars .= '☆';
+    }
+
+    return $stars . ' ' . number_format($rating, 1);
+} ?>

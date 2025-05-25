@@ -53,7 +53,7 @@ try {
 
   $order->filePath = $filePath;
   $order->status = 2;
-  $order->updateOrder($db);
+  $order->updateOrder($db, true);
   echo json_encode(['success' => true]);
 } catch (PDOException $e) {
   echo json_encode(['success' => false, 'error' => "There was an error, please try again."]);

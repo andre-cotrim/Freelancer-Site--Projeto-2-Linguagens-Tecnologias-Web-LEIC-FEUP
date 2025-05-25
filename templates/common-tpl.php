@@ -34,6 +34,7 @@ if ($userIsLoggedIn) {
     <!-- WE NEED TO CHANGE THIS -->
     <link rel="stylesheet" href="../../css/header.css">
     <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/footer.css">
 
 
@@ -43,15 +44,12 @@ if ($userIsLoggedIn) {
     <?php endforeach; ?>
     <?php endif; ?>
 
-    <link rel="stylesheet" href="../../css/style.css">
-
     <?php if ($scripts): ?>
     <?php foreach ($scripts as $script): ?>
       <script src="<?= '../javascript/' . trim($script) . '.js' ?>" defer></script>
     <?php endforeach; ?>
     <?php endif; ?>
-
-    <script src="../../javascript/search-filter-results.js" defer></script>
+    
     <script src="../../javascript/interactive-filters.js" defer></script>
 
   </head>

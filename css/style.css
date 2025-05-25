@@ -11,9 +11,6 @@ main {
   padding: 0 4rem;
 }
 
-body {
-}
-
 article {
     background-color: #f4f4f4;
     border: 0.0625rem solid #ddd;
@@ -23,6 +20,10 @@ article {
     transition: transform 0.3s ease;
     padding: 1.25rem;
     width: 100%;
+}
+
+aside {
+  display: block;
 }
 
 a {
@@ -56,11 +57,26 @@ h1, h2, h3, h4, h5, h6 {
   color: #333;
 }
 
-button {
-
+button, .button {
+  display: inline-block;
+  padding: 0.75em 2em;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #444;
+  border: none;
+  border-radius: 0.5em;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  margin: 0.5em 0;
+  text-align: center;
+  text-decoration: none;
+  align-self: center;
 }
 
-/* Services Grid */
+/* Services Cards */
+
 .grid {
     --grid-max-col-count: attr(max-col-count type(<number>), 4);
     --grid-min-col-count: 225px;
@@ -122,6 +138,35 @@ button {
   object-fit: cover;
 }
 
+/* No results */
+
+.no-results {
+  background-color: #f8f8f8;
+  padding: 1.875rem;
+  /* 30px */
+  margin: 0 auto 2.5rem;
+  /* 0 auto 40px */
+  max-width: 37.5rem;
+  /* 600px */
+  text-align: center;
+  border-radius: 0.5rem;
+  /* 8px */
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+  /* 2px 8px */
+}
+
+.no-results h3 {
+  margin-bottom: 0.625rem;
+  /* 10px */
+  color: #ff6600;
+  font-size: 1.5rem;
+}
+
+.no-results p {
+  color: #666;
+  font-size: 1rem;
+}
+
 /* Pagination */
 
 .pagination {
@@ -159,3 +204,139 @@ button {
   color: #222;
 }
 
+/* Service Page */
+
+.service-page {
+  padding-bottom: 3rem;
+}
+
+.service-layout {
+  display: flex;
+  flex-direction: column;
+  padding-left: 5rem;
+  gap: 5rem;
+}
+
+.provider-info {
+  width: 65%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; 
+}
+
+.provider-info h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: left; 
+  margin: 0;
+}
+
+.provider-profile {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.big-profile-pic {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  align-items: flex-start;
+}
+
+.profile-details .button {
+  align-self: flex-start;
+  margin: 0; 
+  text-align: left; 
+}
+
+.profile-details h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.bio-info {
+  margin-top: 2rem; 
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.service-details {
+  width: 35%;
+  float: right;
+  padding: 1.5rem; 
+  border: 0.063rem solid #ccc;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05);
+  margin-top: 15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; 
+}
+                                                            
+.review-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;         
+  padding: 1rem;                  
+  margin-bottom: 1rem;            
+  font-family: Arial, sans-serif;
+  font-size: 1rem;               
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;                   
+  margin-bottom: 0.5rem;         
+}
+
+.reviewer-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.reviewer-location {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9em;           
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;                 
+  font-size: 0.875rem;           
+  margin-bottom: 0.5rem;         
+}
+
+.review-date {
+  color: #6b7280;
+}
+
+.review-comment {
+  margin-bottom: 0.75rem;        
+  line-height: 1.5;
+}
+
+.review-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9em;             
+  color: #6b7280;
+}
+
+.hidden-review {
+  display: none;
+}

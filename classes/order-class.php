@@ -156,7 +156,7 @@ class Order
         ");
         $stmt->bindParam(':provider_id', $user_id, PDO::PARAM_INT);
         $stmt->execute();
-        $ids = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $ids = $stmt->fetchAll();
         $orders = [];
         foreach ($ids as $id) {
             $order = self::getOrder($db, (int)$id['id']);
@@ -244,5 +244,12 @@ class Order
             'open' => $openOrders,
             'completed' => $completedOrders
         ];
+    }
+
+    public static function countCompletedByService(PDO $db, int $serviceId): int
+    {
+        $stmt = $db->prepare('SELECT COUNT(*) FROM ORDERS WHERE service_id = ? AND status = 2');
+        $stmt->execute([$serviceId]);
+        return (int)$stmt->fetchColumn();
     }
 }

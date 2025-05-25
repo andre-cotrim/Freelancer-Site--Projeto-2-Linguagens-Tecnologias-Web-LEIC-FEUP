@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/category-class.php');
 require_once(__DIR__ . '/../classes/language-class.php');
+require_once(__DIR__ . '/../classes/order-class.php');
 require_once(__DIR__ . '/../classes/review-class.php');
 require_once(__DIR__ . '/../functions/image-handler.php');
 
@@ -24,6 +25,7 @@ class Service
     public array $languageNames = [];
     public ?float $avgRating;
     public ?int $reviewCount;
+    public int $servicesDone = 0;
 
     public function __construct(
         int $id,
@@ -39,7 +41,8 @@ class Service
         array $languageIds = [],
         array $languageNames = [],
         ?float $avgRating,
-        ?int $reviewCount
+        ?int $reviewCount,
+        ?int $servicesDone
     ) {
         $this->id = $id;
         $this->description = $description;
@@ -55,6 +58,7 @@ class Service
         $this->languageNames = $languageNames;
         $this->avgRating = $avgRating;
         $this->reviewCount = $reviewCount;
+        $this->servicesDone = $servicesDone;
     }
 
     public static function getDescription(PDO $db, int $id): ?string
@@ -76,6 +80,7 @@ class Service
             $categoryName = Category::name($db, (int)$row['category']);
             $avgRating = Review::getAverageRating($db, (int) $row['id']);
             $reviewCount = count( Review::getAllForService($db, (int) $row['id']));
+            $servicesDone = Order::countCompletedByService($db, (int) $row['id']);
             $languageIds = Language::getServiceLanguagesIds($db, (int) $row['id']);
             $languageNames = [];
             foreach ($languageIds as $languageId) {
@@ -96,7 +101,8 @@ class Service
                 $languageIds,
                 $languageNames,
                 $avgRating,
-                $reviewCount
+                $reviewCount,
+                $servicesDone
             );
         }
 
@@ -114,6 +120,7 @@ class Service
             $categoryName = Category::name($db, (int)$row['category']);
             $avgRating = Review::getAverageRating($db, $id);
             $reviewCount = count(Review::getAllForService($db, $id));
+            $servicesDone = Order::countCompletedByService($db, (int) $row['id']);
             $languageIds = Language::getServiceLanguagesIds($db, $id);
             $languageNames = [];
             foreach ($languageIds as $languageId) {
@@ -134,71 +141,96 @@ class Service
                 $languageIds,
                 $languageNames,
                 $avgRating,
-                $reviewCount
+                $reviewCount,
+                $servicesDone
             );
         }
 
         return null;
     }
 
-    public static function getFilteredServices(PDO $db, array $categoryIds, array $languageIds, ?string $text, ?int $limit = null, ?int $offset = null, ?string $orderBy = 'relevancy', string $orderDir = 'desc'): array
-    {
-        $query = 'SELECT s.*, 
-                         COALESCE(AVG(r.rating), 0) AS avg_rating, 
-                         COUNT(r.id) AS review_count
-                  FROM SERVICE s
-                  LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
-                  LEFT JOIN REVIEWS r ON s.id = r.service_id
-                  WHERE 1=1';
-    
-        $params = [];
-    
-        if (!empty($categoryIds)) {
-            $inClause = implode(',', array_fill(0, count($categoryIds), '?'));
-            $query .= " AND s.category IN ($inClause)";
-            $params = array_merge($params, $categoryIds);
-        }
-    
-        if (!empty($languageIds)) {
-            $inClause = implode(',', array_fill(0, count($languageIds), '?'));
-            $query .= " AND sl.language_id IN ($inClause)";
-            $params = array_merge($params, $languageIds);
-        }
-    
-        if (!empty($text)) {
-            $query .= ' AND s.description LIKE ?';
-            $params[] = "%$text%";
-        }
-    
-        // Sorting
-        $validOrderBys = ['price', 'rating', 'relevancy'];
-        $validOrderDirs = ['asc', 'desc'];
-    
-        $orderBy = in_array($orderBy, $validOrderBys) ? $orderBy : null;
-        $orderDir = in_array(strtolower($orderDir), $validOrderDirs) ? strtoupper($orderDir) : 'ASC';
-    
-        $query .= ' GROUP BY s.id';
-    
-        if ($orderBy === 'price') {
-            $query .= " ORDER BY s.price $orderDir";
-        } elseif ($orderBy === 'rating') {
-            $query .= " ORDER BY avg_rating $orderDir";
-        } elseif ($orderBy === 'relevancy') {
-            $query .= " ORDER BY review_count $orderDir";
-        }
-    
-        if ($limit !== null && $offset !== null) {
-            $query .= ' LIMIT ? OFFSET ?';
-            $params[] = $limit;
-            $params[] = $offset;
-        }
-    
-        $stmt = $db->prepare($query);
-        $stmt->execute($params);
-    
-        return self::arrayToServices($db, $stmt->fetchAll());
+    public static function getFilteredServices(
+    PDO $db,
+    array $categoryIds,
+    array $languageIds,
+    ?string $text,
+    ?int $limit = null,
+    ?int $offset = null,
+    ?string $orderBy = 'relevancy',
+    string $orderDir = 'desc',
+    int $amount = 0,
+    int $id = 0,              
+    int $providerId = 0      
+): array {
+    $query = 'SELECT s.*, 
+                     COALESCE(AVG(r.rating), 0) AS avg_rating, 
+                     COUNT(r.id) AS review_count
+              FROM SERVICE s
+              LEFT JOIN SERVICE_LANGUAGE sl ON s.id = sl.service_id
+              LEFT JOIN REVIEWS r ON s.id = r.service_id
+              WHERE 1=1';
+
+    $params = [];
+
+    // Exclude a specific service ID
+    if ($id > 0) {
+        $query .= ' AND s.id != ?';
+        $params[] = $id;
     }
 
+    // Filter by provider ID
+    if ($providerId > 0) {
+        $query .= ' AND s.provider_id = ?';
+        $params[] = $providerId;
+    }
+
+    if (!empty($categoryIds)) {
+        $inClause = implode(',', array_fill(0, count($categoryIds), '?'));
+        $query .= " AND s.category IN ($inClause)";
+        $params = array_merge($params, $categoryIds);
+    }
+
+    if (!empty($languageIds)) {
+        $inClause = implode(',', array_fill(0, count($languageIds), '?'));
+        $query .= " AND sl.language_id IN ($inClause)";
+        $params = array_merge($params, $languageIds);
+    }
+
+    if (!empty($text)) {
+        $query .= ' AND s.description LIKE ?';
+        $params[] = "%$text%";
+    }
+
+    $validOrderBys = ['price', 'rating', 'relevancy'];
+    $validOrderDirs = ['asc', 'desc'];
+
+    $orderBy = in_array($orderBy, $validOrderBys) ? $orderBy : null;
+    $orderDir = in_array(strtolower($orderDir), $validOrderDirs) ? strtoupper($orderDir) : 'DESC';
+
+    $query .= ' GROUP BY s.id';
+
+    if ($orderBy === 'price') {
+        $query .= " ORDER BY s.price $orderDir";
+    } elseif ($orderBy === 'rating') {
+        $query .= " ORDER BY avg_rating $orderDir";
+    } elseif ($orderBy === 'relevancy') {
+        $query .= " ORDER BY review_count $orderDir";
+    }
+
+    if ($amount > 0) {
+        $query .= " LIMIT ?";
+        $params[] = $amount;
+    } elseif ($limit !== null && $offset !== null) {
+        $query .= " LIMIT ? OFFSET ?";
+        $params[] = $limit;
+        $params[] = $offset;
+    }
+
+    $stmt = $db->prepare($query);
+    $stmt->execute($params);
+
+    return self::arrayToServices($db, $stmt->fetchAll());
+}
 
 
 
@@ -348,6 +380,7 @@ class Service
             $categoryName = Category::name($db, (int)$row['category']);
             $avgRating = Review::getAverageRating($db, (int) $row['id']);
             $reviewCount = count(Review::getAllForService($db, (int) $row['id']));
+            $servicesDone = Order::countCompletedByService($db, (int) $row['id']);
             $languageIds = Language::getServiceLanguagesIds($db, (int) $row['id']);
             $languageNames = [];
             foreach ($languageIds as $languageId) {
@@ -367,7 +400,8 @@ class Service
                 $languageIds,
                 $languageNames,
                 $avgRating,    
-                $reviewCount
+                $reviewCount,
+                $servicesDone
             );
         }
         return $services;
@@ -381,6 +415,7 @@ class Service
             $categoryName = Category::name($db, (int) $serviceData['category']);
             $avgRating = Review::getAverageRating($db, (int) $serviceData['id']);
             $reviewCount = count(Review::getAllForService($db, (int) $serviceData['id']));
+            $servicesDone = Order::countCompletedByService($db, (int) $serviceData['id']);
             $languageIds = Language::getServiceLanguagesIds($db, (int) $serviceData['id']);
             $languageNames = [];
             foreach ($languageIds as $languageId) {
@@ -401,7 +436,8 @@ class Service
                 $languageIds,
                 $languageNames,
                 $avgRating,
-                $reviewCount
+                $reviewCount,
+                $servicesDone
             );
         }
         return $services;

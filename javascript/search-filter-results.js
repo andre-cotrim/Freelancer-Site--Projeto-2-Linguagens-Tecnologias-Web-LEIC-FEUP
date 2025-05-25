@@ -119,16 +119,35 @@ document.addEventListener('DOMContentLoaded', function () {
         descLink.appendChild(descPara);
         article.appendChild(descLink);
 
-        // Rating and Price
+        // Rating and Review Count
+        const ratingValue = parseFloat(service.avgRating || 0);
+        const reviewCount = parseInt(service.reviewCount || 0);
+
+        const fullStars = Math.floor(ratingValue);
+        const hasHalfStar = Math.round(ratingValue - fullStars);
+        const emptyStars = 5 - fullStars - hasHalfStar;
+
+        let stars = '';
+        for (let i = 0; i < fullStars; i++) {
+            stars += '★';
+        }
+        for (let i = 0; i < hasHalfStar; i++) {
+            stars += '⯪';
+        }
+        for (let i = 0; i < emptyStars; i++) {
+            stars += '☆';
+        }
+
         const rating = document.createElement('p');
-        rating.innerHTML = `⭐ ${parseFloat(service.avgRating || 0).toFixed(1)} (${parseInt(service.reviewCount || 0)})`;
+        rating.textContent = `${stars} ${ratingValue.toFixed(1)} (${reviewCount})`;
         article.appendChild(rating);
 
+
+        // Price
         const price = document.createElement('p');
         price.innerHTML = `<strong>Price €${parseFloat(service.price).toFixed(2)}</strong>`;
         article.appendChild(price);
 
-        // Append article
         servicesSection.appendChild(article);
       }
       
