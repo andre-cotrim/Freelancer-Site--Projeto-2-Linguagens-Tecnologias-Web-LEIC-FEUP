@@ -33,7 +33,8 @@ function drawOrder(Order $order): void
         </figure>
         <p><strong>Language:</strong> <?php echo htmlspecialchars($order->languageName ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
         <p><strong>Price:</strong> €<?php echo htmlspecialchars(strval($order->negotiatedPrice)); ?> (<?php echo htmlspecialchars(strval($service->price - $order->negotiatedPrice)); ?>€ below the normal price)</p>
-        <p><strong>Placed by:</strong> <?= $order->buyerName ? htmlspecialchars($order->buyerName) : "Not available" ?></p>
+        <p id="placedBy"><strong>Placed by:</strong> <?= $order->buyerName ? htmlspecialchars($order->buyerName) : "Not available" ?></p>
+        <p id="orderComment"><strong>Comment:</strong> <?= $order->comment ? htmlspecialchars($order->comment) : "No comment" ?></p>
     </article>
 <?php
 }

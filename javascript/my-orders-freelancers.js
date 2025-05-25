@@ -486,8 +486,12 @@ function createOrderArticle(order) {
   price.innerHTML = `<strong>Price:</strong> €${order.negotiatedPrice || '0.00'} (${order.originalPrice - order.negotiatedPrice} below the normal price)`;
   article.appendChild(price);
   const placer = document.createElement('p');
+  placer.id = 'placedBy';
   placer.innerHTML = `<strong>Placed by:</strong> ${order.buyerName || ''}`;
   article.appendChild(placer);
+  const comment = document.createElement('p');
+  comment.innerHTML = `<strong>Comment:</strong> ${order.comment || 'No comment'}`;
+  article.appendChild(comment);
 
   return article;
 }
@@ -574,6 +578,7 @@ function fetchOrders(type) {
             document
               .querySelectorAll('button[data-action="submitReview"]')
               .forEach(btn => btn.addEventListener('click', () => handleReview(btn)));
+            removePlacedBy();
         } else {
             attachAcceptRejectButtons();
 
@@ -594,6 +599,13 @@ function fetchOrders(type) {
     .catch(err => {
         ordersContainer.innerHTML = `<p>Error loading orders: ${err.message}</p>`;
     });
+}
+
+function removePlacedBy() {
+  const placedByElements = document.querySelectorAll('#placedBy');
+  placedByElements.forEach(el => {
+    el.remove();
+  });
 }
 
 attachAcceptRejectButtons();
