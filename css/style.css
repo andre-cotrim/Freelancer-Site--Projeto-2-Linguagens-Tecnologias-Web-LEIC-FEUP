@@ -374,7 +374,7 @@ button:hover,
 /* Services Cards */
 
 .grid {
-  --grid-max-col-count: attr(max-col-count type(<number>), 5);
+  --grid-max-col-count: 5;
   --grid-min-col-count: 225px;
   --grid-gap: 1.5rem;
 
@@ -1221,6 +1221,7 @@ form fieldset a:active {
   justify-content: center;
   position: relative;
   margin: 0 auto 0 auto;
+  background-color: #fff;
 }
 
 .edit-profile {
