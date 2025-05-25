@@ -42,7 +42,10 @@ class Review
 
     // Existing methods updated to include order_id in create
     public static function create(PDO $db, int $order_id, int $service_id, int $user_id, int $rating, string $comment): bool
-    {
+    {   
+        if (strlen($comment) > 200) {
+            throw new InvalidArgumentException("Comment is too long. Maximum 200 characters allowed.");
+        }
         $stmt = $db->prepare("
             INSERT INTO reviews (order_id, service_id, user_id, rating, comment)
             VALUES (:order_id, :service_id, :user_id, :rating, :comment)

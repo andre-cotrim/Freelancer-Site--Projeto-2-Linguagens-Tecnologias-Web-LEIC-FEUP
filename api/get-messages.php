@@ -17,7 +17,6 @@ $input = json_decode(file_get_contents('php://input'), true);
 
 // Check CSRF token
 if (!isset($input['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $input['csrf_token'])) {
-    // Use hash_equals for timing-attack safe comparison
     echo json_encode(['success' => false, 'error' => 'Invalid CSRF token']);
     exit;
 }

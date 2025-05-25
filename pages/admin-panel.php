@@ -30,6 +30,8 @@ $languages = Language::getAllLanguages($db);
 
 drawHeader("index", ["dynamic-admin-panel","admin-panel"]);
 drawAdminPanel($currentUser, $users, $services, $categories, $languages);
-drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+<?php
+drawFooter();
+?>

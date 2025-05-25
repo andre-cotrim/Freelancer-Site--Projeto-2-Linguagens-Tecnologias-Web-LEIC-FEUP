@@ -37,7 +37,7 @@ drawHeader('index',[],["my-services"]);
 <form action="new-service.php" method="get">
     <button type="submit">Create a new service</button>
 </form>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 <?php
 drawFooter();
 ?>
-<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

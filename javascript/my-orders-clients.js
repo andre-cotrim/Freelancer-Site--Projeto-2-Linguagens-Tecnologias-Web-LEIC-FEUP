@@ -13,15 +13,38 @@ function attachCancelButtons() {
   });
 }
 
-attachCancelButtons();
+function attachReviewButton(order) {
+  if (!order || !order.dataset.orderId) return;
+  if (order.dataset.reviewed === 'true') {
+    const hasReview = document.createElement('p');
+    hasReview.textContent = 'Review submitted.';
+    order.appendChild(hasReview);
+    return;
+  }
+  const button = document.createElement('button');
+  button.textContent = 'Submit a Review';
+  button.type = 'button';
+  button.dataset.action = 'submitReview';
+  button.dataset.orderId = order.dataset.orderId || '';
+  button.dataset.clientId = order.dataset.clientId || '';
+  order.appendChild(button);
+}
 
-const cancelButtons = document.querySelectorAll('button[data-action="cancelOrder"]');
+function attachReviewButtons() {
+  const completedOrdersSection = document.querySelector('#completed-orders');
+  if (!completedOrdersSection) return;
+  const orders = completedOrdersSection.querySelectorAll('article');
+  orders.forEach(order => attachReviewButton(order));
+}
 
-
-cancelButtons.forEach(button => {
-  button.addEventListener('click', () => handleCancel(button));
-});
-
+function handleReview(button) {
+  button.addEventListener('click', () => {
+    const orderId = button.dataset.orderId;
+    if (orderId) {
+      window.location.href = `../pages/review.php?order_id=${encodeURIComponent(orderId)}`;
+    }
+  });
+}
 
 function handleCancel(button) {
   const orderId = button.dataset.orderId;
@@ -70,7 +93,6 @@ function handleCancel(button) {
     });
 }
 
-
 function accordion() {
   const headers = document.querySelectorAll('.accordion-header');
 
@@ -95,5 +117,21 @@ function accordion() {
     });
   });
 }
+
+attachCancelButtons();
+
+const cancelButtons = document.querySelectorAll('button[data-action="cancelOrder"]');
+
+cancelButtons.forEach(button => {
+  button.addEventListener('click', () => handleCancel(button));
+});
+
+attachReviewButtons();
+
+const reviewButtons = document.querySelectorAll('button[data-action="submitReview"]');
+
+reviewButtons.forEach(button => {
+  button.addEventListener('click', () => handleReview(button));
+});
 
 accordion();

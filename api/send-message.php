@@ -27,7 +27,6 @@ if (!isset($_SESSION['user_id'], $_POST['receiver_id'], $_POST['message'], $_FIL
 
 // Check CSRF token
 if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
-    // Use hash_equals for timing-attack safe comparison
     echo json_encode(['success' => false, 'error' => 'Invalid CSRF token']);
     exit;
 }
@@ -37,6 +36,11 @@ $receiverId = (int)$_POST['receiver_id'];
 $content = trim($_POST['message']);
 $file = $_FILES['file'];
 
+if (strlen($content) > 200) {
+  http_response_code(400);
+  echo json_encode(['success' => false, 'error' => 'Message is too long. Maximum 200 characters allowed.']);
+  exit;
+}
 
 if ($content === '' && $file['error'] === UPLOAD_ERR_NO_FILE) {
   http_response_code(400);
@@ -70,3 +74,4 @@ $stmt = $db->prepare('INSERT INTO MESSAGE (sender_id, receiver_id, content, file
 $stmt->execute([$userId, $receiverId, $content, $filePath, $fileName, date('Y-m-d H:i:s')]);
 
 echo json_encode(['success' => true, 'message' => 'Message sent successfully', 'filePath' => $filePath, 'file_name' => $fileName]);
+?>

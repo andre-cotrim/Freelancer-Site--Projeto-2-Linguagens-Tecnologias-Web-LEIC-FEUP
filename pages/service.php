@@ -24,6 +24,9 @@ $provider = User::getUserById($db, $service->providerId);
 
 drawHeader($filename, ["load-reviews"]);
 drawService($services, $service);
-drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+
+<?php
+drawFooter();
+?>

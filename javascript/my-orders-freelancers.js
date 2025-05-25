@@ -58,6 +58,38 @@ function attachCompleteButtons() {
   orders.forEach(order => attachCompleteButton(order));
 }
 
+function attachReviewButton(order) {
+  if (order.dataset.hasReview == 1) {
+    const hasReview = document.createElement('p');
+    hasReview.textContent = 'Review submitted.';
+    order.appendChild(hasReview);
+    return;
+  }
+  const button = document.createElement('button');
+  button.textContent = 'Submit a Review';
+  button.type = 'button';
+  button.dataset.action = 'submitReview';
+  button.dataset.orderId = order.dataset.orderId || '';
+  button.dataset.clientId = order.dataset.clientId || '';
+  order.appendChild(button);
+}
+
+function attachReviewButtons() {
+  const completedOrdersSection = document.querySelector('#completed-orders');
+  if (!completedOrdersSection) return;
+  const orders = completedOrdersSection.querySelectorAll('article');
+  orders.forEach(order => attachReviewButton(order));
+}
+
+function handleReview(button) {
+  button.addEventListener('click', () => {
+    const orderId = button.dataset.orderId;
+    if (orderId) {
+      window.location.href = `../pages/review.php?order_id=${encodeURIComponent(orderId)}`;
+    }
+  });
+}
+
 function handleCancel(button) {
   const orderId = button.dataset.orderId;
   const article = document.querySelector(`#pending-orders article[data-order-id="${orderId}"]`);
@@ -78,11 +110,10 @@ function handleCancel(button) {
           // Check if pending-orders is empty now
           const pendingSection = document.getElementById('pending-orders');
           if (pendingSection && pendingSection.children.length === 0) {
-            const pendingHeader = pendingSection.previousElementSibling;
-            if (pendingHeader && pendingHeader.tagName.toLowerCase() === 'h2') {
-              pendingHeader.remove();
+            const parent = pendingSection.parentElement;
+            if (parent) {
+              parent.remove();
             }
-            pendingSection.remove();
           }
 
           // Check if no orders remain in any section
@@ -266,7 +297,7 @@ async function handleComplete(event) {
 
       // Check if open section is now empty
       if (openSection && openSection.children.length === 0) {
-        const openAccordion = openSection.closest('.accordion-item');
+        const openAccordion = openSection.parentElement;
         if (openAccordion) openAccordion.remove();
       }
     } else {
@@ -307,21 +338,32 @@ function handleAccept(button) {
           // Handle open-orders section (create if needed)
           let openOrdersSection = document.getElementById('open-orders');
           let pendingSection = document.getElementById('pending-orders');
+          let openAccordion = openOrdersSection?.closest('.accordion-item');
+
+          // Create completed section if it doesn't exist
           if (!openOrdersSection) {
-            // Create header
-            const header = document.createElement('h2');
-            header.textContent = 'My Open Orders';
-            document.querySelector('main').appendChild(header);
-
-            // Create section
+            // Accordion item
+            openAccordion = document.createElement('div');
+            openAccordion.className = 'accordion-item';
+          
+            // Accordion header
+            const openHeader = document.createElement('button');
+            openHeader.className = 'accordion-header';
+            openHeader.textContent = 'My Open Orders';
+          
+            // Accordion content section
             openOrdersSection = document.createElement('section');
+            openOrdersSection.className = 'accordion-content grid';
             openOrdersSection.id = 'open-orders';
-            openOrdersSection.className = 'grid';
-            document.querySelector('main').appendChild(openOrdersSection);
+          
+            openAccordion.appendChild(openHeader);
+            openAccordion.appendChild(openOrdersSection);
+          
+            document.querySelector('main').appendChild(openAccordion);
+            oneAccordion(openHeader);
           }
-
-          // Move article
           openOrdersSection.appendChild(article);
+
           attachCompleteButton(article);
           let completeButton = article.querySelectorAll('button[data-action="completeOrder"]');
           completeButton.forEach(button => {
@@ -329,11 +371,10 @@ function handleAccept(button) {
           });
           // Check if pending-orders is empty now
           if (pendingSection && pendingSection.children.length === 0) {
-            const pendingHeader = pendingSection.previousElementSibling;
-            if (pendingHeader && pendingHeader.tagName.toLowerCase() === 'h2') {
-              pendingHeader.remove();
+            const parent = pendingSection.parentElement;
+            if (parent) {
+              parent.remove();
             }
-            pendingSection.remove();
           }
         }
 
@@ -363,11 +404,10 @@ function handleReject(button) {
           article.remove(); // Remove the article completely from the page
           const pendingSection = document.getElementById('pending-orders');
           if (pendingSection && pendingSection.children.length === 0) {
-            const pendingHeader = pendingSection.previousElementSibling;
-            if (pendingHeader && pendingHeader.tagName.toLowerCase() === 'h2') {
-              pendingHeader.remove();
+            const parent = pendingSection.parentElement;
+            if (parent) {
+              parent.remove();
             }
-            pendingSection.remove();
           }
           const sections = document.querySelectorAll('main > section');
           if (sections.length === 0) {
@@ -425,6 +465,7 @@ function createOrderArticle(order) {
   article.id = articleId;
   article.dataset.orderId = order.id;
   article.dataset.clientId = order.buyerId;
+  article.dataset.hasReview = order.hasReview ? 1 : 0;
 
   const figure = document.createElement('figure');
   const img = document.createElement('img');
@@ -523,6 +564,10 @@ function fetchOrders(type) {
             document
               .querySelectorAll('button[data-action="cancelOrder"]')
               .forEach(btn => btn.addEventListener('click', () => handleCancel(btn)));
+            attachReviewButtons();
+            document
+              .querySelectorAll('button[data-action="submitReview"]')
+              .forEach(btn => btn.addEventListener('click', () => handleReview(btn)));
         } else {
             attachAcceptRejectButtons();
 

@@ -12,7 +12,7 @@ function drawLogin(): void
     <fieldset>
       <legend>Login</legend>
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
+      <input type="email" id="email" name="email" maxlength="254" required>
       <label for="password">Password</label>
       <input type="password" id="password" name="password" required>
       <button type="submit" class="submit-auth">Login</button>
@@ -29,13 +29,13 @@ function drawLogin(): void
       <fieldset>
         <legend>Register</legend>
         <label for="name">Name</label>
-        <input type="text" id="name" name="name" required>
+        <input type="text" id="name" name="name" maxlength="100" required>
 
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" required>
+        <input type="text" id="username" name="username" maxlength="20" required>
 
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
+        <input type="email" id="email" name="email" maxlength="254" required>
 
         <label for="password">Password</label>
         <input type="password" id="password" name="password" required>

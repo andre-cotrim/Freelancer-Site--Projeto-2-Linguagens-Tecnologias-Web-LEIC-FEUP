@@ -42,9 +42,9 @@ function drawTransactionForm(): void
             </select><br><br>
 
             <label for="comment">Additional Comments (optional):</label><br>
-            <textarea id="comment" name="comment" rows="4" cols="50"></textarea><br><br>
+            <textarea id="comment" name="comment" rows="4" cols="50" maxlength="100"></textarea><br><br>
 
-            <label for="price_slider">Adjust Price (0 to <?= $service->price ?>):</label><br>
+            <label for="price_slider">Negociate Price (0 to <?= $service->price ?>):</label><br>
             <input type="range" id="price_slider" name="price_slider" min="0" max="<?= $service->price ?>" value="<?= $service->price ?>" oninput="document.getElementById('slider_value').innerText = this.value">
             <span id="slider_value"><?= $service->price ?></span><br><br>
 

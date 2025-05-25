@@ -36,8 +36,11 @@ drawHeader("index");
 if ($alreadySet) {
     echo '<div class="no-results"><h1>You have already submitted your motivation to become a freelancer.</h1></div>';
 } else {
-    drawBecomeFreelancerForm($message);
+    drawBecomeFreelancerForm();
 }
-drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+
+<?php
+drawFooter();
+?>

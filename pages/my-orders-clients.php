@@ -47,8 +47,7 @@ drawHeader('index',["my-orders-clients"],["my-orders-clients"]);
         $completedOrders
     ); ?>
 </main>
-
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 <?php
 drawFooter();
 ?>
-<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

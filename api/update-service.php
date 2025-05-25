@@ -29,6 +29,10 @@ function updateService(PDO $db): bool
     $price = $_POST['price'] ?? null;
     $max_days = $_POST['max_delivery_time_days'] ?? null;
     $min_days = $_POST['min_delivery_time_days'] ?? null;
+    if (strlen($description) > 100) {
+        echo json_encode(['success' => false, 'message' => 'Description is too long. Maximum 100 characters allowed.']);
+        exit();
+    }
     $selected_language_ids = json_decode($_POST['selected_languages'] ?? '[]', true);
     // Clean up selected languages
     foreach ($selected_language_ids as $key => $value) {
@@ -66,7 +70,6 @@ if (!isset($_SESSION['user_id'])) {
 
 // Check CSRF token
 if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
-    // Use hash_equals for timing-attack safe comparison
     echo json_encode(['success' => false, 'error' => 'Invalid CSRF token']);
     exit;
 }

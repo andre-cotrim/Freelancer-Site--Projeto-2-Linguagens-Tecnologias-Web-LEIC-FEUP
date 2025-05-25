@@ -9,6 +9,10 @@ require_once(__DIR__ . '/../classes/service-class.php');
 function sendNewServiceForm(PDO $db): bool
 {
     $description = $_POST['description'] ?? null;
+    if (strlen($description) > 100) {
+        echo "<p>Description is too long. Maximum 100 characters allowed.</p>";
+        return false;
+    }
     $category = $_POST['category'] ?? null;
     $price = $_POST['price'] ?? null;
     $max_days = $_POST['max_delivery_time_days'] ?? null;
@@ -48,7 +52,6 @@ if (!isset($_SESSION['user_id'])) {
 
 // Check CSRF token
 if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
-    // Use hash_equals for timing-attack safe comparison
     echo json_encode(['success' => false, 'message' => 'Invalid CSRF token']);
     exit;
 }

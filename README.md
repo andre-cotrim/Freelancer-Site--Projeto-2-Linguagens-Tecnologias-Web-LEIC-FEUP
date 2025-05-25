@@ -38,8 +38,7 @@
 - johndoe/1234
 
 
-
-- [x] lourenço:
+ lourenço:
 - [x] botao para trocar my orders
 - [x] adicionar profile pics
 - [x] fotos
@@ -60,12 +59,9 @@ Admin:
 - [x] admin profile
 
 
-definir variaveis para css?
-repopular totalmente base de dados e finalizar database.sql
-ver se nos serviços, orders, ... aparecem detalhes que queremos
-retirar todos as unidades px
-meter o desconto, ou seja "x€ below normal price", só se x>0
-Na order meter tipo "negociar" em vez de ser só confirm purchase
-
-Sempre que se dá draw de uma imagem verificar se o ficheiro existe, senão usar default
-Trocar todos os emojis por carachter entities
+- definir variaveis para css?
+- repopular totalmente base de dados e finalizar database.sql
+- ver se nos serviços, orders, ... aparecem todos os detalhes que queremos
+- retirar todos as unidades px
+- Sempre que se dá draw de uma imagem verificar se o ficheiro existe, senão usar default
+- Trocar todos os emojis por carachter entities

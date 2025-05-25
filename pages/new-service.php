@@ -21,6 +21,9 @@ if (!(User::isFreelancer($db, $_SESSION['user_id']) || User::isAdmin($db, $_SESS
 
 drawHeader("index", ["language_select", "new-service"],["service-form"]);
 drawNewServiceForm($db);
-drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+
+<?php
+drawFooter();
+?>

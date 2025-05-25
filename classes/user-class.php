@@ -126,6 +126,18 @@ class User
 
   public function save(PDO $db): bool
   {
+    if (strlen($this->name) > 100) {
+      throw new InvalidArgumentException("Name is too long. Maximum 100 characters allowed.");
+    }
+    if (strlen($this->username) > 20) {
+      throw new InvalidArgumentException("Username is too long. Maximum 20 characters allowed.");
+    }
+    if (strlen($this->email) > 254) {
+      throw new InvalidArgumentException("Email is too long. Maximum 254 characters allowed.");
+    }
+    if (strlen($this->bio) > 500) {
+      throw new InvalidArgumentException("Bio is too long. Maximum 500 characters allowed.");
+    }
     try {
       $stmt = $db->prepare('
             UPDATE USER

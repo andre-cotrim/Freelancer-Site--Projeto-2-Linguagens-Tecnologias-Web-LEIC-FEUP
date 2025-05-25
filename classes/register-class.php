@@ -64,7 +64,16 @@ class Register
             return "✖ Passwords do not match.";
         }
         if (!empty($passwordErrors)) {
-            return "✖<br>" . implode("<br>", $passwordErrors);
+            return implode("<br>", $passwordErrors);
+        }
+        if (strlen($name) < 3 || strlen($name) > 100) {
+            return "✖ Name must be between 3 and 100 characters.";
+        }
+        if (strlen($username) < 3 || strlen($username) > 20) {
+            return "✖ Username must be between 3 and 20 characters.";
+        }
+        if (strlen($email) > 254) {
+            return "✖ Email must not exceed 254 characters.";
         }
         return null;
     }

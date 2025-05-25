@@ -247,7 +247,10 @@ class Service
 
 
     public function createService(PDO $db): bool
-    {
+    {   
+        if (strlen($this->description) > 100) {
+            throw new InvalidArgumentException("Description is too long. Maximum 100 characters allowed.");
+        }
         try {
             $db->beginTransaction();
 
@@ -293,6 +296,9 @@ class Service
 
     public function updateService(PDO $db): bool
     {
+        if (strlen($this->description) > 100) {
+            throw new InvalidArgumentException("Description is too long. Maximum 100 characters allowed.");
+        }
         try {
             $db->beginTransaction();
 

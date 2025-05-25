@@ -24,7 +24,7 @@ function drawReviewForm(Service $service, Order $order): void
                 </select><br><br>
 
                 <label for="comment">Comment:</label><br>
-                <textarea name="comment" id="comment" rows="4" cols="50" required></textarea><br><br>
+                <textarea name="comment" id="comment" rows="4" cols="50" maxlength="200" required></textarea><br><br>
 
                 <button type="submit">Submit Review</button>
             </form>

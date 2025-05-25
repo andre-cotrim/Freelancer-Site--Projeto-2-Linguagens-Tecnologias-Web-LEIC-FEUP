@@ -167,7 +167,7 @@ function drawEditServiceForm(PDO $db, Service $service): void
 
         <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
             <label for="description">Description:</label><br>
-            <textarea id="description" name="description" required><?= htmlspecialchars($service->description ?? '') ?></textarea><br><br>
+            <textarea id="description" name="description" maxlength="100" required><?= htmlspecialchars($service->description ?? '') ?></textarea><br><br>
 
             <label for="category">Category:</label><br>
             <select id="category" name="category" required>
@@ -249,7 +249,7 @@ function drawNewServiceForm(PDO $db): void
 
         <form method="POST" id="newServiceForm" class="service-form">
             <label for="description">Description:</label><br>
-            <textarea id="description" name="description" required></textarea><br><br>
+            <textarea id="description" name="description" maxlength="100" required></textarea><br><br>
 
             <label for="category">Category:</label><br>
             <select id="category" name="category" required>

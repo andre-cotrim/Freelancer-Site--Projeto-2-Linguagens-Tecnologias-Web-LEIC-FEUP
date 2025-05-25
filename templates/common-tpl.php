@@ -59,7 +59,7 @@ if ($userIsLoggedIn) {
         <?php if (!($filename === 'login' || $filename === 'register')): ?>
           <div class="search-filter-group">
             <form id="search-services" method="get" action="../../pages/index.php" class="search-form">
-              <input type="text" name="search" placeholder="Search" aria-label="Search" class="search-input">
+              <input type="text" name="search" placeholder="Search" aria-label="Search" maxlength="100" class="search-input">
               <button type="submit" class="search-button">🔍</button>
             </form>
             <?php drawFilters() ?>

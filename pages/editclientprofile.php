@@ -40,6 +40,9 @@ if (!isset($_SESSION['user_id'])) {
 
 drawHeader("index",["edit-profile"],["edit-profile"]);
 drawEditClientProfile($client, $error);
-drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+
+<?php
+drawFooter();
+?>

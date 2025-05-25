@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../classes/language-class.php');
+require_once(__DIR__ . '/../classes/review-class.php');
 
 class Order
 {
@@ -21,6 +22,7 @@ class Order
     public int $status;
     public ?string $filePath;
     public float $negotiatedPrice;
+    public bool $hasReview;
 
     public function __construct(
         int $id,
@@ -35,7 +37,8 @@ class Order
         ?string $comment,
         int $status,
         ?string $filePath = null,
-        float $negotiatedPrice
+        float $negotiatedPrice,
+        bool $hasReview = false
     ) {
         $this->id = $id;
         $this->buyerId = $buyerId;
@@ -50,6 +53,7 @@ class Order
         $this->status = $status;
         $this->filePath = $filePath;
         $this->negotiatedPrice = $negotiatedPrice;
+        $this->hasReview = $hasReview;
     }
 
     public static function getOrders(PDO $db): array
@@ -78,7 +82,8 @@ class Order
                 $row['comment'],
                 (int)$row['status'],
                 $row['file_path'] ?? null,
-                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price']
+                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price'],
+                Review::hasReviewForOrder($db, (int)$row['id'])
             );
         }
 
@@ -110,7 +115,8 @@ class Order
                 $row['comment'],
                 (int)$row['status'],
                 $row['file_path'] ?? null,
-                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price']
+                (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price'],
+                Review::hasReviewForOrder($db, (int)$row['id'])
             );
         }
 
@@ -173,6 +179,9 @@ class Order
         INSERT INTO ORDERS (buyer_id, service_id, service_language, placed_date, comment, status, file_path, negotiated_price)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ');
+        if (strlen($this->comment) > 100) {
+            throw new InvalidArgumentException("Comment is too long. Maximum 100 characters allowed.");
+        }
 
         $success = $stmt->execute([
             $this->buyerId,
@@ -199,7 +208,9 @@ class Order
             SET buyer_id = ?, service_id = ?, service_language = ?, placed_date = ?, comment = ?, status = ?, file_path = ?
             WHERE id = ?
         ');
-
+        if (strlen($this->comment) > 100) {
+            throw new InvalidArgumentException("Comment is too long. Maximum 100 characters allowed.");
+        }
         return $stmt->execute([
             $this->buyerId,
             $this->serviceId,
