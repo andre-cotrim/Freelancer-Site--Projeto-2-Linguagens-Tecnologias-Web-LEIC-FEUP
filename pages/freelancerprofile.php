@@ -16,12 +16,10 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 } elseif (isset($_SESSION['user_id'])) {
     $freelancerId = (int)$_SESSION['user_id'];
 } else {
-    // Se não houver sessão nem id, redireciona para login
-    header("Location: ../login.php");
+    header("Location: ../pages/login.php");
     exit();
 }
 
-// Utilizador autenticado (pode ser null)
 $currentUser = null;
 if (isset($_SESSION['user_id'])) {
     $currentUser = User::getUserById($db, (int)$_SESSION['user_id']);

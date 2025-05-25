@@ -2,20 +2,23 @@
 
 declare(strict_types=1);
 require_once(__DIR__ . '/../database/db-connection.php');
-require_once(__DIR__ . '/../classes/user-class.php')
+require_once(__DIR__ . '/../classes/user-class.php');
+require_once(__DIR__ . '/../functions/image-handler.php');
+
 ?>
 
 <!--timezone? -->
 <?php
-function drawClientProfile(User $client, ?User $currentUser = null): void
-{ ?>
+function drawClientProfile(User $client, ?User $currentUser = null): void { 
+  $image = getImagePath($client->profilePic);
+?>
   <div class="profile-card">
     <?php if ($currentUser && $currentUser->id === $client->id): ?>
       <a id="edit" href="editclientprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
     <?php endif; ?>
 
     <div class="profile-image">
-      <img src="<?= $client->profilePic ? htmlspecialchars($client->profilePic ) : '../uploads/default_profile_pic.jpg' ?>">
+      <img src="<?=$image?>">
     </div>
 
     <div class="tabs">
@@ -61,14 +64,15 @@ function drawClientProfile(User $client, ?User $currentUser = null): void
 ?>
 
 <?php
-function drawFreelancerProfile(User $freelancer, array $services = [], ?User $currentUser = null): void
-{ ?>
+function drawFreelancerProfile(User $freelancer, array $services = [], ?User $currentUser = null): void { 
+  $image = getImagePath($freelancer->profilePic);
+?>
   <div class="profile-card">
     <?php if ($currentUser && $currentUser->id === $freelancer->id): ?>
       <a id="edit" href="editfreelancerprofile.php" class="edit-icon" title="Editar perfil">✏️</a>
     <?php endif; ?>
     <div class="profile-image">
-      <img src="<?= $freelancer->profilePic ?? '../uploads/default_profile_pic.jpg' ?>">
+      <img src="<?=$image?>">
     </div>
 
     <div class="tabs">
@@ -128,11 +132,14 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
         <ul class="services-grid">
           <?php foreach ($services as $service): ?>
             <li class="service-card-profile">
-              <a href="/pages/service.php?id=<?= $service->id ?>">
-                <?= htmlspecialchars($service->description) ?>
-              </a>
-              <p class="price"><?= $service->price ?>€</p>
-            </li>
+    <a href="/pages/service.php?id=<?= $service->id ?>">
+      <img 
+        src="<?= htmlspecialchars($service->imagePath ?? '/uploads/default_service_pic.jpg') ?>" 
+        alt="Service image">
+      <?= htmlspecialchars($service->description) ?>
+    </a>
+    <p class="price"><?= $service->price ?>€</p>
+  </li>
           <?php endforeach; ?>
         </ul>
       <?php endif; ?>

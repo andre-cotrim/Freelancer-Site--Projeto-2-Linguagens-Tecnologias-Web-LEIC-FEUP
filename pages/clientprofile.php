@@ -14,8 +14,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 } elseif (isset($_SESSION['user_id'])) {
     $clientId = (int)$_SESSION['user_id'];
 } else {
-    // Se não houver sessão nem id, redireciona para login
-    header("Location: ../login.php");
+    header("Location: ../pages/login.php");
     exit();
 }
 
