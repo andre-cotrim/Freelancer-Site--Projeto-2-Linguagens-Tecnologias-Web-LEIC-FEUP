@@ -33,7 +33,13 @@ $freelancer = User::getUserById($db, $freelancerId);
 
 drawHeader("index",["profile-tab"]);
 $services = Service::getServicesByProviderId($db, $freelancerId);
+?>
+<body class="bg">
+<?php
 drawFreelancerProfile($freelancer, $services, $currentUser);
+  ?>
+</body>
+<?php
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

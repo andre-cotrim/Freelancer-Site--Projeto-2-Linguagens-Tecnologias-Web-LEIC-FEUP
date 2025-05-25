@@ -48,7 +48,13 @@ try {
 }
 
 drawHeader("index",["edit-profile"],["edit-profile"]);
+?>
+<body class="bg">
+<?php
 drawEditFreelancerProfile($freelancer, $error);
+  ?>
+</body>
+<?php
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

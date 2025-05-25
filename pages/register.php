@@ -12,7 +12,13 @@ $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
 
 drawHeader($filename,["register"]); 
+?>
+<body class="bg">
+<?php
 drawRegister();
+  ?>
+</body>
+<?php
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

@@ -26,18 +26,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         User::updateMotivation($pdo, $id, $motivation);
 
-        header("Location: ../index.php"); 
+        header("Location: ../pages/becomefreelancer.php");
     } catch (PDOException $e) {
         die("There was an error, please try again.");
     }
 }
 
 drawHeader("index");
+?>
+<body class="bg">
+<?php
 if ($alreadySet) {
-    echo '<div class="message">You have already submitted your motivation to become a freelancer.</div>';
+    echo '<h1>You have submitted your application. Now please wait for it to be reviewed and accepted.</h1>';
 } else {
     drawBecomeFreelancerForm();
 }
+  ?>
+</body>
+<?php
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

@@ -16,9 +16,9 @@ function drawLogin(): void
       <label for="password">Password</label>
       <input type="password" id="password" name="password" required>
       <button type="submit" class="submit-auth">Login</button>
-      <div class="message"></div>
       <a href="../pages/register.php" class="link">Dont have account yet</a>
     </fieldset>
+    <div class="message"></div>
   </form>
 <?php }
 

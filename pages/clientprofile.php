@@ -34,7 +34,13 @@ if (!$client) {
 }
 
 drawHeader("index",["profile-tab"]);
+?>
+<body class="bg">
+<?php
 drawClientProfile($client, $currentUser);
+  ?>
+</body>
+<?php
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

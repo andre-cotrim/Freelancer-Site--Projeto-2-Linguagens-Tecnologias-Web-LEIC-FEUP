@@ -167,12 +167,6 @@ main {
   margin: 0 auto 0 auto;
 }
 
-.form-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
 .message {
   font-weight: bold;
   font-size: 1rem;
@@ -241,7 +235,6 @@ fieldset {
   padding: 1.5rem;
   border-radius: 0.75rem;
   background: white;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
 }
 
 legend {
@@ -295,6 +288,7 @@ textarea {
 /* edit profile pages */
 .profile-container {
   border: 0.125rem solid black;
+  background-color: white;
   border-radius: 3rem;
   padding: 0rem 2rem;
   width: 50rem;
@@ -582,4 +576,9 @@ form.inline {
     margin-left: 1rem;
     margin-right: 1rem;
   }
+}
+
+body.bg{
+  background: url('/uploads/background.png') no-repeat center center fixed;
+  background-size: cover;
 }
