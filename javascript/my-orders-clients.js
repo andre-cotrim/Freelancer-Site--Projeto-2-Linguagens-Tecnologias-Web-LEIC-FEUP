@@ -118,6 +118,15 @@ function accordion() {
   });
 }
 
+function removePlacedBy() {
+  const placedByElements = document.querySelectorAll('#placedBy');
+  placedByElements.forEach(el => {
+    el.remove();
+  });
+}
+
+removePlacedBy();
+
 attachCancelButtons();
 
 const cancelButtons = document.querySelectorAll('button[data-action="cancelOrder"]');
