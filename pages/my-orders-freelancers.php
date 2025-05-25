@@ -52,8 +52,8 @@ drawHeader('index',["my-orders-freelancers"], ["my-orders-freelancers"]);
   ); ?>
 </main>
 
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 
 <?php
 drawFooter();
 ?>
-<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

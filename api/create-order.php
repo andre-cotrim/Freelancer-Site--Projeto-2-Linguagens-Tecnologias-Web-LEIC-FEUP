@@ -29,6 +29,11 @@ $buyerId        = (int)$_SESSION['user_id'];
 $serviceId      = (int)$_POST['service_id'];
 $serviceLanguage = (int)$_POST['service_language'];
 $comment        = trim($_POST['comment'] ?? '');
+if (strlen($comment) > 100) {
+    http_response_code(400);
+    echo "Comment is too long. Maximum 100 characters allowed.";
+    exit;
+}
 
 // 1) Validate service
 $service = Service::getService($db, $serviceId);

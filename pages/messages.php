@@ -33,6 +33,9 @@ if ($userId && $contactId && $orderComment !== '') {
 
 drawHeader($filename, ['messages-handler', 'dynamic-textbar'], []);
 drawMessages($db, $userId, $contactId);
-drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+
+<?php
+drawFooter();
+?>

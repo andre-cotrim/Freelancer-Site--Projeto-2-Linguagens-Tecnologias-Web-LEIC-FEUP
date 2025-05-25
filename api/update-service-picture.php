@@ -15,7 +15,6 @@ if (!isset($_SESSION['user_id']) || !isset($_POST['service_id'])) {
 
 // Check CSRF token
 if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
-    // Use hash_equals for timing-attack safe comparison
     $messageString  = 'Invalid CSRF token:' . $_POST['csrf_token'];
     echo json_encode(['success' => false, 'message' => $messageString]);
     exit;

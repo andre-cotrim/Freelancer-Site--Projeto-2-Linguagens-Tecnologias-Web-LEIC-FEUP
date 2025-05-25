@@ -36,6 +36,9 @@ class Category
   }
 
   public static function addCategory(PDO $db, string $category): bool{
+    if (strlen($category) > 50) {
+      throw new InvalidArgumentException("Category name is too long. Maximum 50 characters allowed.");
+    }
     $category = trim($category);
     $stmt = $db->prepare("INSERT INTO CATEGORY (name) VALUES (?)");
     return $stmt->execute([$category]);

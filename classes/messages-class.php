@@ -73,6 +73,9 @@ class Message
 
     public static function sendMessage(PDO $db, int $senderId, int $receiverId, string $content): bool
     {
+        if (strlen($content) > 200) {
+            throw new InvalidArgumentException("Message content is too long. Maximum 200 characters allowed.");
+        }
         $stmt = $db->prepare('INSERT INTO message (sender_id, receiver_id, content, file_path, file_name, date) VALUES (?, ?, ?, NULL, NULL, ?)');
         return $stmt->execute([$senderId, $receiverId, $content, date('Y-m-d H:i:s')]);
     }

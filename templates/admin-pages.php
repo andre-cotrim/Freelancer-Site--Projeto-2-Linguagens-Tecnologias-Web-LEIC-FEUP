@@ -125,7 +125,7 @@ function drawAdminServicesTable(array $services)
 function drawAdminCategoriesTable(array $categories){ ?>
     <h2>Add category</h2>
     <form method="post" id="add-category">
-        <input type="text" name="category" placeholder="New Category" required>
+        <input type="text" name="category" placeholder="New Category" maxlength="50" required>
         <button type="submit" name="add_category">Add</button>
     </form>
     <div class= "message"></div>
@@ -159,7 +159,7 @@ function drawAdminLanguagesTable(array $languages)
 { ?>
     <h2>Add Language</h2>
     <form method="post" id="add-language">
-        <input type="text" name="language" placeholder="New Language" required>
+        <input type="text" name="language" placeholder="New Language" maxlength="30" required>
         <button type="submit" name="add_language">Add</button>
     </form>
     <div class="message"></div>

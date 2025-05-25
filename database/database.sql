@@ -4,11 +4,11 @@ CREATE TABLE IF NOT EXISTS USER (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(100) NOT NULL,
     username VARCHAR(20) UNIQUE NOT NULL,
-    email TEXT UNIQUE NOT NULL,
+    email VARCHAR(254) UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     type INTEGER DEFAULT 0 CHECK(type >= 0 AND type <= 2),
     profile_pic TEXT DEFAULT '../uploads/default_profile_pic.jpg' NOT NULL,
-    bio VARCHAR(200) DEFAULT 'No bio yet',
+    bio VARCHAR(500) DEFAULT 'No bio yet',
     location TEXT DEFAULT 'Not specified',
     timezone TEXT DEFAULT  'Not specified',
     rating INTEGER DEFAULT 0 CHECK(rating >= 0 AND rating <= 5)
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS REVIEWS (
     service_id INTEGER NOT NULL REFERENCES SERVICE(id) ON DELETE CASCADE,
     user_id INTEGER NOT NULL REFERENCES USER(id) ON DELETE CASCADE,
     rating INTEGER CHECK (rating BETWEEN 1 AND 5),
-    comment VARCHAR(100),
+    comment VARCHAR(200),
     created_at DATETIME DEFAULT (datetime('now'))
 );
 
@@ -54,13 +54,13 @@ CREATE TABLE IF NOT EXISTS MESSAGE (
     receiver_id INTEGER NOT NULL REFERENCES USER(id) ON DELETE CASCADE,
     content VARCHAR(200),
     file_path VARCHAR(50),
-    file_name TEXT,
+    file_name VARCHAR(255),
     date DATETIME DEFAULT (datetime('now')) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS CATEGORY (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(100) UNIQUE NOT NULL
+    name VARCHAR(50) UNIQUE NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS LANGUAGE (

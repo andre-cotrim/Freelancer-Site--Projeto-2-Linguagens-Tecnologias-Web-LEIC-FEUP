@@ -36,16 +36,16 @@ function drawEditClientProfile(User $client, array $error = null): void
     </div>
     <form method="POST" id= 'editprofile-form'>
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= htmlspecialchars($client->name) ?>" required>
+      <input type="text" id="name" name="name" value="<?= htmlspecialchars($client->name) ?>" maxlength="100" required>
 
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= htmlspecialchars($client->username) ?>" required>
+      <input type="text" id="username" name="username" value="<?= htmlspecialchars($client->username) ?>" maxlength="20" required>
 
       <label for="email" class="edit-profile">Email:</label>
-      <input type="text" id="email" name="email" value="<?= htmlspecialchars($client->email) ?>">
+      <input type="text" id="email" name="email" value="<?= htmlspecialchars($client->email) ?>" maxlength="254" required>
 
       <label for="bio" class="edit-profile">Bio:</label>
-      <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($client->bio) ?></textarea>
+      <textarea id="bio" name="bio" rows="5" maxlength="500"><?= htmlspecialchars($client->bio) ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= htmlspecialchars($client->location) ?>">
@@ -106,16 +106,16 @@ function drawEditFreelancerProfile(User $freelancer,array $error = null): void
     </div>
     <form action="../pages/editfreelancerprofile.php" method="POST" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer->name) ?>" required>
+      <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer->name) ?>"  maxlength="100" required>
 
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer->username) ?>" required>
+      <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer->username) ?>" maxlength="20" required>
 
       <label for="email" class="edit-profile">Email:</label>
-      <input type="text" id="email" name="email" value="<?= htmlspecialchars($freelancer->email) ?>">
+      <input type="text" id="email" name="email" value="<?= htmlspecialchars($freelancer->email) ?>" maxlength="254">
 
       <label for="bio" class="edit-profile">Bio:</label>
-      <textarea id="bio" name="bio" rows="5"><?= htmlspecialchars($freelancer->bio) ?></textarea>
+      <textarea id="bio" name="bio" rows="5" maxlength="500"><?= htmlspecialchars($freelancer->bio) ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
       <input type="text" id="location" name="location" value="<?= htmlspecialchars($freelancer->location) ?>">

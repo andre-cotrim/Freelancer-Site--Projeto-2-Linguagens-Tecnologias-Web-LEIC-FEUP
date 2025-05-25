@@ -374,7 +374,7 @@ button:hover,
 /* Services Cards */
 
 .grid {
-  --grid-max-col-count: attr(max-col-count type(<number>), 4);
+  --grid-max-col-count: attr(max-col-count type(<number>), 5);
   --grid-min-col-count: 225px;
   --grid-gap: 1.5rem;
 

@@ -30,5 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
         exit();
     }
+} else {
+    http_response_code(405);
+    echo json_encode([
+        "success" => false,
+        "message" => "Invalid Request."
+    ]);
+    exit();
 }
 ?>

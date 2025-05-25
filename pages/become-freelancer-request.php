@@ -34,8 +34,7 @@ drawHeader("index",["freelancer-requests"], ["freelancer-requests"]);
   <h2  class="freelancer-title">Freelancer Requests</h2>
   <?php drawFreelancerRequests($requests); ?>
 </main>
-
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 <?php
 drawFooter();
 ?>
-<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">

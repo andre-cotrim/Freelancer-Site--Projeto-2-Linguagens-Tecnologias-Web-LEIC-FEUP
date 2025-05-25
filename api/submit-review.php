@@ -27,6 +27,12 @@ $orderId = (int)$_POST['order_id'];
 $rating = (int)$_POST['rating'];
 $comment = trim($_POST['comment']);
 
+if (strlen($comment) > 200) {
+    http_response_code(400);
+    echo "Comment is too long. Maximum 200 characters allowed.";
+    exit;
+}
+
 if ($rating < 1 || $rating > 5 || empty($comment)) {
     die("Invalid input.");
 }

@@ -25,9 +25,10 @@ if ($alreadySet) {
 } else {
     drawBecomeFreelancerForm();
 }
-  ?>
+?>
+<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 </body>
+
 <?php
 drawFooter();
 ?>
-<input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
