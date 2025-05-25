@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
         profileRow.className = 'profile-row';
 
         const profileLink = document.createElement('a');
-        profileLink.href = '../../pages/clientprofile.php';
+        profileLink.href = '../pages/freelancerprofile.php?id=' + service.providerId;
         profileLink.className = 'user-profile';
 
         const profilePic = document.createElement('img');
