@@ -869,7 +869,7 @@ button:hover, .button:hover {
 .auth-form {
   background-color: white;
   border-radius: 1rem;
-  width: 30rem;
+  max-width: 100vw;
   text-align: center;
   margin: 0 auto 0 auto;
 }
@@ -965,6 +965,32 @@ form fieldset a:hover {
 
 form fieldset a:active {
   color: #222;
+}
+
+@media (max-width: 600px) {
+  .auth-form {
+    width: 95vw;
+    min-width: unset;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem auto;
+  }
+  fieldset {
+    padding: 1rem;
+  }
+  .auth-form input[type="email"],
+  .auth-form input[type="password"],
+  .auth-form input[type="text"] {
+    font-size: 1rem;
+    padding: 0.7rem;
+  }
+  button.submit-auth {
+    font-size: 1rem;
+    padding: 0.7rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
 }
 
 /* become a freelancer page */
@@ -1103,7 +1129,7 @@ form.inline {
   border-radius: 3rem;
   padding: 2rem 3rem;
   margin: 2rem auto;
-  width: 50rem;
+  max-width: 50rem;
   text-align: center;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
   position: relative;
@@ -1158,7 +1184,6 @@ form.inline {
 }
 
 
-
 .panel {
   padding: 2rem;
   display: none;
@@ -1188,7 +1213,6 @@ form.inline {
 .password-errors div {
     margin-bottom: 0.3em;
 }
-
 
 /* login e register */
 .auth-form {

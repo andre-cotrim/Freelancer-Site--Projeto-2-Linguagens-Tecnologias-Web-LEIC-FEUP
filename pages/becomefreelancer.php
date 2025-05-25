@@ -7,26 +7,14 @@ require_once(__DIR__ . '/../templates/freelancer-request-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/freelancer-request-class.php');
 
-$pdo = getDatabase();
+$db = getDatabase();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../pages/login.php");
     exit();
 }
 $id = $_SESSION['user_id'];
-$alreadySet = FreelancerRequest::hasMotivation($pdo, $id);
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $motivation = $_POST['motivation'];
-
-        FreelancerRequest::createRequest($pdo, $id, $motivation);
-
-        header("Location: ../pages/becomefreelancer.php");
-    } catch (PDOException $e) {
-        die("There was an error, please try again.");
-    }
-}
+$alreadySet = FreelancerRequest::hasMotivation($db, $id);
 
 drawHeader("index");
 ?>
