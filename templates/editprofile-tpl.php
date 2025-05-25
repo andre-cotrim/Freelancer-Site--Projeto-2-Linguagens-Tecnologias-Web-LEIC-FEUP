@@ -10,7 +10,7 @@ function drawEditClientProfile(User $client, array $error = null): void {
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
       <?php if (!empty($error)): ?>
-  <div class="message">
+  <div class="message error">
     <?php foreach ($error as $err): ?>
       <div><?= htmlspecialchars($err) ?></div>
     <?php endforeach; ?>
@@ -82,7 +82,7 @@ function drawEditFreelancerProfile(User $freelancer,array $error = null): void {
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
       <?php if (!empty($error)): ?>
-  <div class="message">
+  <div class="message error">
     <?php foreach ($error as $err): ?>
       <div><?= htmlspecialchars($err) ?></div>
     <?php endforeach; ?>
