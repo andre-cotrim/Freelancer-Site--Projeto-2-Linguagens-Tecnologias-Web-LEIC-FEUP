@@ -35,10 +35,8 @@ try {
   exit();
 }
 
-drawHeader('index',["my-orders-freelancers"]);
+drawHeader('index',["my-orders-freelancers"], ["my-orders-freelancers"]);
 ?>
-
-<link rel="stylesheet" href="../css/my-orders-freelancers.css">
 
 <div class="toggle-switch">
   <button id="view-sent" class="toggle-btn">Sent</button>

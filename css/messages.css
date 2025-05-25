@@ -1,4 +1,5 @@
 /* Page Wrapper */
+
 html,
 body {
   height: 100%;
@@ -15,7 +16,6 @@ main {
   overflow-y: hidden;
 }
 
-/* Contacts Container */
 .messages-container {
   flex: 1;
   display: flex;
@@ -60,7 +60,6 @@ main {
   background-color: #ddd;
 }
 
-/* Messages Container */
 .message-view {
   flex: 1;
   display: flex;
@@ -115,7 +114,6 @@ main {
   background-color: #000000;
 }
 
-/* Ensure conversation is scrollable */
 .conversation {
   display: flex;
   flex-direction: column-reverse;
@@ -123,7 +121,6 @@ main {
   padding-right: 15px;
 }
 
-/* Style for messages */
 .message {
   max-width: 65%;
   font-size: 1.1rem;

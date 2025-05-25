@@ -32,11 +32,7 @@ if ($userIsLoggedIn) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Writter</title>
     <!-- WE NEED TO CHANGE THIS -->
-    <link rel="stylesheet" href="../../css/header.css">
-    <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/footer.css">
-
 
     <?php if ($styles): ?>
     <?php foreach ($styles as $style): ?>
@@ -49,37 +45,34 @@ if ($userIsLoggedIn) {
       <script src="<?= '../javascript/' . trim($script) . '.js' ?>" defer></script>
     <?php endforeach; ?>
     <?php endif; ?>
-    
-    <script src="../../javascript/interactive-filters.js" defer></script>
-
+    <script src="../javascript/interactive-filters.js" defer></script>
   </head>
-
   <body>
-    <header>
+    <header class="top-header">
       <div class="main-header">
-        <div class="logo-container">
+        <div class="logo-block">
           <a href="../../pages/index.php" class="logo-link">
             <img src="../uploads/logo.jpg" alt="Logo" class="logo">
             <span class="logo-title">Writerr</span>
           </a>
         </div>
         <?php if (!($filename === 'login' || $filename === 'register')): ?>
-          <form id="search-services" method="get" action="../../pages/index.php" class="search-form">
-            <input type="text" name="search" placeholder="Search" aria-label="Search" class="search-input">
-            <button type="submit" class="search-button">🔍</button>
-          </form>
-          <?php drawFilters() ?>
-        <?php endif; ?>
-        <nav>
-          <div class="nav-buttons">
-            <?php if ($userIsLoggedIn): ?>
-              <?php if ($userIsFreelancer): drawFreelancerNav(); ?>
-              <?php elseif ($userIsAdmin): drawAdminNav(); ?>
-              <?php else: drawUserNav(); ?>
-              <?php endif; ?>
-            <?php else: drawGuestNav(); ?>
-            <?php endif; ?>
+          <div class="search-filter-group">
+            <form id="search-services" method="get" action="../../pages/index.php" class="search-form">
+              <input type="text" name="search" placeholder="Search" aria-label="Search" class="search-input">
+              <button type="submit" class="search-button">🔍</button>
+            </form>
+            <?php drawFilters() ?>
           </div>
+        <?php endif; ?>
+        <nav class="nav-buttons">
+          <?php if ($userIsLoggedIn): ?>
+            <?php if ($userIsFreelancer): drawFreelancerNav(); ?>
+            <?php elseif ($userIsAdmin): drawAdminNav(); ?>
+            <?php else: drawUserNav(); ?>
+            <?php endif; ?>
+          <?php else: drawGuestNav(); ?>
+          <?php endif; ?>
         </nav>
       </div>
     </header>
@@ -181,13 +174,13 @@ if ($userIsLoggedIn) {
 
   <?php function drawFooter(): void
   { ?>
-  <footer class="site-footer">
-    <div class="footer-logo-container">
-      <img src="../uploads/logo.jpg" alt="Logo" class="footer-logo">
-    </div>
-    <div class="footer-center">@Writerr</div>
-    <div class="footer-right">Contact Information: writerr@is.easy</div>
-  </footer>
+    <footer class="site-footer">
+      <div class="footer-logo-container">
+        <img src="../uploads/logo.jpg" alt="Logo" class="footer-logo">
+      </div>
+      <div class="footer-center"><p>@Writerr</p></div>
+      <div class="footer-right"><p>Contact Information: writerr@is.easy<p></div>
+    </footer>
   </body>
   </html>
 <?php } ?>

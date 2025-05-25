@@ -65,7 +65,7 @@ class User
       $user['bio'],
       $user['location'],
       $user['timezone'],
-      $user['rating']
+      (int)$user['rating']
     );
   }
 
@@ -89,7 +89,7 @@ class User
       $user['bio'],
       $user['location'],
       $user['timezone'],
-      $user['rating']
+      (int)$user['rating']
     );
   }
 
@@ -234,7 +234,7 @@ class User
         $user['bio'],
         $user['location'],
         $user['timezone'],
-        $user['rating']
+        (int)$user['rating']
       );
     }
     return $users;
