@@ -146,4 +146,10 @@ class FreelancerRequest
         return false;
     }
 }
+    public static function hasMotivation(PDO $db, int $userId): bool{
+        $stmt = $db->prepare("SELECT 1 FROM FREELANCER_REQUEST WHERE user_id = :user_id LIMIT 1");
+        $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->execute();
+        return (bool)$stmt->fetchColumn();
+    }
 }

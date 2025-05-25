@@ -10,7 +10,6 @@ class User
   public string $email;
   public string $passwordHash;
   public int $type;
-  public ?string $motivation;
   public string $profilePic;
   public string $bio;
   public string $location;
@@ -24,7 +23,6 @@ class User
     string $email,
     string $passwordHash,
     int $type,
-    ?string $motivation,
     string $profilePic,
     string $bio,
     string $location,
@@ -37,7 +35,6 @@ class User
     $this->email = $email;
     $this->passwordHash = $passwordHash;
     $this->type = $type;
-    $this->motivation = $motivation;
     $this->profilePic = $profilePic;
     $this->bio = $bio;
     $this->location = $location;
@@ -60,7 +57,6 @@ class User
       $user['email'],
       $user['password_hash'],
       $user['type'],
-      $user['motivation'],
       $user['profile_pic'],
       $user['bio'],
       $user['location'],
@@ -84,7 +80,6 @@ class User
       $user['email'],
       $user['password_hash'],
       $user['type'],
-      $user['motivation'],
       $user['profile_pic'],
       $user['bio'],
       $user['location'],
@@ -129,7 +124,7 @@ class User
     try {
       $stmt = $db->prepare('
             UPDATE USER
-            SET name = ?, username = ?, email = ?, password_hash = ?, type = ?, motivation = ?, 
+            SET name = ?, username = ?, email = ?, password_hash = ?, type = ?, , 
                 profile_pic = ?, bio = ?, location = ?, timezone = ?, rating = ?
             WHERE id = ?
           ');
@@ -140,7 +135,6 @@ class User
         $this->email,
         $this->passwordHash,
         $this->type,
-        $this->motivation,
         $this->profilePic,
         $this->bio,
         $this->location,
@@ -165,28 +159,11 @@ class User
     return $this->type === 1;
   }
 
-  public static function hasMotivation(PDO $db, int $userId): bool
-{
-    $stmt = $db->prepare("SELECT motivation FROM USER WHERE id = ?");
-    $stmt->execute([$userId]);
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Considera "set" se não for null e não for string vazia
-    return isset($result['motivation']) && trim($result['motivation']) !== '';
-}
-
-  public static function updateMotivation(PDO $db, int $userId, string $motivation): void
-  {
-    $stmt = $db->prepare("UPDATE USER SET motivation = :motivation WHERE id = :id");
-    $stmt->bindParam(':motivation', $motivation, PDO::PARAM_STR);
-    $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
-    $stmt->execute();
-  }
-
-  public static function createUser(PDO $db, string $name, string $username, string $email, string $passwordHash, int $type = 0, ?string $motivation = null, string $profilePic = '../uploads/default_profile_pic.jpg', string $bio = '', string $location = 'Not specified', string $timezone = 'Not specified', int $rating = 0): void
+  public static function createUser(PDO $db, string $name, string $username, string $email, string $passwordHash, int $type = 0, string $profilePic = '../uploads/default_profile_pic.jpg', string $bio = '', string $location = 'Not specified', string $timezone = 'Not specified', int $rating = 0): void
   {
     $stmt = $db->prepare('
-          INSERT INTO USER (name, username, email, password_hash, type, motivation, profile_pic, bio, location, timezone, rating)
+          INSERT INTO USER (name, username, email, password_hash, type, profile_pic, bio, location, timezone, rating)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ');
     $stmt->execute([
@@ -195,7 +172,6 @@ class User
       $email,
       $passwordHash,
       $type,
-      $motivation,
       $profilePic,
       $bio,
       $location,
@@ -229,7 +205,6 @@ class User
         $user['email'],
         $user['password_hash'],
         $user['type'],
-        $user['motivation'],
         $user['profile_pic'],
         $user['bio'],
         $user['location'],

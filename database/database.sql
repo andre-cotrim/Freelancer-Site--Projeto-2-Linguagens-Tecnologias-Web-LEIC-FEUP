@@ -7,7 +7,6 @@ CREATE TABLE IF NOT EXISTS USER (
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     type INTEGER DEFAULT 0 CHECK(type >= 0 AND type <= 2),
-    motivation VARCHAR(200) DEFAULT '',
     profile_pic TEXT DEFAULT '../uploads/default_profile_pic.jpg' NOT NULL,
     bio VARCHAR(200) DEFAULT 'No bio yet',
     location TEXT DEFAULT 'Not specified',
