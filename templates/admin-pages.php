@@ -59,12 +59,12 @@ function drawAdminUsersTable(array $users, User $currentUser)
                     ?>
                 </td>
                 <td>
-                    <?php if ($user->type != 2): ?>
+                    <?php if ($user->type == 0): ?>
                         <form class="inline" method="post" onsubmit="return confirm('Tornar este utilizador admin?');">
                             <input type="hidden" name="user_id" value="<?= $user->id ?>">
                             <button type="submit" name="make_admin">Make Admin</button>
                         </form>
-                    <?php else: ?>
+                    <?php elseif ($user->type == 2): ?>
                         <span> Is Admin</span>
                     <?php endif; ?>
                     <?php if ($user->id != $currentUser->id): ?>
