@@ -17,7 +17,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
         <?php foreach ($users as $user): ?>
             <tr>
                 <td>
-                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                    <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
                             <?= $user->id ?>
                         <?php else: ?>
@@ -26,7 +26,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
                     <?php endif; ?>
                 </td>
                 <td>
-                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                    <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
                             <?= htmlspecialchars($user->name) ?>
                         <?php else: ?>
@@ -35,7 +35,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
                     <?php endif; ?>
                 </td>
                 <td>
-                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                    <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
                             <?= htmlspecialchars($user->username) ?>
                         <?php else: ?>
@@ -59,16 +59,16 @@ function drawAdminUsersTable(array $users, User $currentUser)
                     ?>
                 </td>
                 <td>
-                    <?php if ($user->type != 2): ?>
-                        <form class="inline" method="post" onsubmit="return confirm('Tornar este utilizador admin?');">
+                    <?php if ($user->type == 0): ?>
+                        <form class="inline" method="post" onsubmit="return confirm('Make this user admin?');">
                             <input type="hidden" name="user_id" value="<?= $user->id ?>">
                             <button type="submit" name="make_admin">Make Admin</button>
                         </form>
-                    <?php else: ?>
+                    <?php elseif ($user->type == 2): ?>
                         <span> Is Admin</span>
                     <?php endif; ?>
                     <?php if ($user->id != $currentUser->id): ?>
-                        <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este utilizador?');">
+                        <form class="inline" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');">
                             <input type="hidden" name="user_id" value="<?= $user->id ?>">
                             <button type="submit" name="delete_user" class="delete-btn">Delete</button>
                         </form>
@@ -84,7 +84,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
 <?php
 function drawAdminServicesTable(array $services)
 { ?>
-<input type="text" id="search-services" placeholder="Search services...">
+<input type="text" id="search-service" placeholder="Search services...">
     <table>
         <tr>
             <th>ID</th>
@@ -110,7 +110,7 @@ function drawAdminServicesTable(array $services)
                     </a>
                 </td>
                 <td>
-                    <form class="inline" method="post" onsubmit="return confirm('Tens a certeza que queres apagar este serviço?');">
+                    <form class="inline" method="post" onsubmit="return confirm('Are you sure you want to delete this service?');">
                         <input type="hidden" name="service_id" value="<?= $service->id ?>">
                         <button type="submit" name="delete_service" class="delete-btn">Delete</button>
                     </form>
@@ -142,7 +142,7 @@ function drawAdminCategoriesTable(array $categories){ ?>
                 <td><?= $cat->id ?></td>
                 <td><?= htmlspecialchars($cat->name) ?></td>
                 <td>
-                    <form method="post" class="inline" onsubmit="return confirm('Tens a certeza que queres apagar esta categoria?');">
+                    <form method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this category?');">
                         <input type="hidden" name="category_id" value="<?= $cat->id ?>">
                         <button type="submit" name="delete_category" class="delete-btn">Delete</button>
                     </form>

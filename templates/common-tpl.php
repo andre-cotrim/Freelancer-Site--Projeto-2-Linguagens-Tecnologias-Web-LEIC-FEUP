@@ -158,7 +158,7 @@ if ($userIsLoggedIn) {
     <a href="../pages/my-orders-freelancers.php">My Orders</a>
     <a href="../pages/my-services.php">My services</a>
     <a href="../pages/messages.php">Messages</a>
-    <a href="../pages/freelancerprofile.php?id=<?= $_SESSION['user_id'] ?>">Profile</a>
+    <a href="../pages/freelancerprofile.php">Profile</a>
     <a href="../pages/logout.php">Log Out</a>
   <?php } ?>
 
@@ -168,7 +168,7 @@ if ($userIsLoggedIn) {
     <a href="../pages/become-freelancer-request.php">Freelancer Requests</a>
     <a href="../pages/my-orders-clients.php">My Orders</a>
     <a href="../pages/messages.php">Messages</a>
-    <a href="../pages/freelancerprofile.php?id=<?= $_SESSION['user_id']?>">Profile</a>
+    <a href="../pages/clientprofile.php">Profile</a>
     <a href="../pages/logout.php">Log Out</a>
   <?php } ?>
 

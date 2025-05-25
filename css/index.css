@@ -7,12 +7,6 @@
   margin: 0 auto 0 auto;
 }
 
-.form-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
 .message {
   font-weight: bold;
   font-size: 1rem;
@@ -70,7 +64,6 @@ fieldset {
   padding: 1.5rem;
   border-radius: 0.75rem;
   background: white;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
 }
 
 legend {
@@ -114,6 +107,7 @@ form fieldset a:active {
 /* edit profile pages */
 .profile-container {
   border: 0.125rem solid black;
+  background-color: white;
   border-radius: 3rem;
   padding: 0rem 2rem;
   width: 50rem;
@@ -386,3 +380,4 @@ form.inline {
     margin-right: 1rem;
   }
 }
+

@@ -120,9 +120,28 @@ class FreelancerRequest
     {
         try {
             $db->beginTransaction();
+
+            // Obter o user_id do pedido
+            $stmt = $db->prepare("SELECT user_id FROM FREELANCER_REQUEST WHERE id = :request_id");
+            $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+            $stmt->execute();
+            $user_id = $stmt->fetchColumn();
+
+        if (!$user_id) {
+            $db->rollBack();
+            return false;
+        }
+
             // Delete request
             $stmt = $db->prepare("DELETE FROM FREELANCER_REQUEST WHERE id = :request_id");
             $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+            if (!$stmt->execute()) {
+                $db->rollBack();
+                return false;
+            }
+
+            $stmt = $db->prepare("UPDATE USER SET motivation = '' WHERE id = :user_id");
+            $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
             if (!$stmt->execute()) {
                 $db->rollBack();
                 return false;
@@ -134,5 +153,22 @@ class FreelancerRequest
             $db->rollBack();
             return false;
         }
+    }
+
+    public static function createRequest(PDO $db, int $userId, string $motivation): bool{
+    try {
+        $stmt = $db->prepare("INSERT INTO FREELANCER_REQUEST (user_id, motivation) VALUES (:user_id, :motivation)");
+        $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->bindParam(':motivation', $motivation, PDO::PARAM_STR);
+        return $stmt->execute();
+    } catch (PDOException $e) {
+        return false;
+    }
+}
+    public static function hasMotivation(PDO $db, int $userId): bool{
+        $stmt = $db->prepare("SELECT 1 FROM FREELANCER_REQUEST WHERE user_id = :user_id LIMIT 1");
+        $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->execute();
+        return (bool)$stmt->fetchColumn();
     }
 }

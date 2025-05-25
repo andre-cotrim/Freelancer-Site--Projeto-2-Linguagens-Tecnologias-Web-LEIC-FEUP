@@ -14,11 +14,14 @@ $message = "";
 $type = "error";
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
-drawHeader($filename, ["login"]);
-drawLogin($message, $type);
+drawHeader($filename, ["login", "toggle-password"]);
 ?>
+<body class="bg">
+<?php
+drawLogin();
+  ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
-
+</body>
 <?php
 drawFooter();
 ?>

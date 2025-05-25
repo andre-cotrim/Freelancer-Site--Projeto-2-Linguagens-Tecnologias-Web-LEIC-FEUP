@@ -1,45 +1,33 @@
 <?php
-
 declare(strict_types=1);
 session_start();
 
 require_once(__DIR__ . '/../templates/common-tpl.php');
 require_once(__DIR__ . '/../templates/freelancer-request-tpl.php');
 require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../classes/freelancer-request-class.php');
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-$pdo = getDatabase();
+$db = getDatabase();
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../pages/login.php");
     exit();
 }
 $id = $_SESSION['user_id'];
-$alreadySet = User::hasMotivation($pdo, $id);
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $motivation = $_POST['motivation'];
-
-        User::updateMotivation($pdo, $id, $motivation);
-
-        header("Location: ../index.php"); 
-    } catch (PDOException $e) {
-        die("There was an error, please try again.");
-    }
-}
+$alreadySet = FreelancerRequest::hasMotivation($db, $id);
 
 drawHeader("index");
+?>
+<body class="bg">
+<?php
 if ($alreadySet) {
-    echo '<div class="no-results"><h1>You have already submitted your motivation to become a freelancer.</h1></div>';
+    echo '<h1>You have submitted your application. Now please wait for it to be reviewed and accepted.</h1>';
 } else {
     drawBecomeFreelancerForm();
 }
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
+</body>
 
 <?php
 drawFooter();

@@ -11,11 +11,14 @@ $db = getDatabase();
 $filename = pathinfo(__FILE__, PATHINFO_FILENAME);
 
 
-drawHeader($filename,["register"]); 
+drawHeader($filename,["register", "toggle-password"]); 
+?>
+<body class="bg">
+<?php
 drawRegister();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
-
+</body>
 <?php
 drawFooter();
 ?>
