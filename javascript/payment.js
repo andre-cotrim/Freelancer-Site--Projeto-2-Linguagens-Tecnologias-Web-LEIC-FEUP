@@ -1,3 +1,38 @@
+async function createOrderAndSendMessage(formData) {
+    try {
+        const response = await fetch('../api/create-order.php', {
+          method: 'POST',
+          body: formData,
+        });
+        if (!response.ok) {
+          alert('Order could not be created. Please try again.');
+          return;
+        }
+      } catch (error) {
+        alert('Order could not be created. Please try again.');
+        return;
+      }
+      if (formData.get('comment')  === '' || formData.get('comment') === null) {
+        window.location.href = '../pages/index.php';
+        return;
+      }
+      if (formData.has('comment')) {
+        const value = formData.get('comment');
+        formData.delete('comment');
+        formData.append('message', value);
+        const emptyFile = new Blob([], { type: 'application/octet-stream' });
+        formData.append('file', emptyFile, '');
+      } else {
+        window.location.href = '../pages/index.php';
+      }
+    const response = await fetch('../api/send-message.php', {
+      method: 'POST',
+      body: formData,
+    });
+    window.location.href = '../pages/index.php';
+
+}
+
 document.querySelectorAll('input[name="paymentMethod"]').forEach(function (radio) {
     radio.addEventListener('change', function () {
         document.querySelectorAll('.payment-fields').forEach(function (div) {
@@ -46,10 +81,13 @@ document.getElementById("proceedPayment").addEventListener("click", function () 
     const modalContent = document.querySelector("#paymentModal .modal-content");
     modalContent.innerHTML = "<h2>Processing Payment (" + selectedPaymentMethod + ")</h2><p>Please wait...</p>";
 
-    setTimeout(function () {
+    setTimeout(async function () {
         document.getElementById("paymentModal").style.display = "none";
-        // Só submete o transactionForm!
-        document.getElementById("transactionForm").submit();
+
+        const form = document.getElementById("transactionForm");
+        const formData = new FormData(form);
+
+        await createOrderAndSendMessage(formData);
     }, 2000);
 }
 });

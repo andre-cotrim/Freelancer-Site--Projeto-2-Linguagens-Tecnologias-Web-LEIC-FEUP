@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS MESSAGE (
     content VARCHAR(200),
     file_path VARCHAR(50),
     file_name VARCHAR(255),
+    service_id INTEGER REFERENCES SERVICE(id),
     date DATETIME DEFAULT (datetime('now')) NOT NULL
 );
 

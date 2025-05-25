@@ -2,6 +2,7 @@ const reviews = document.querySelectorAll('.review-card');
 const showMoreBtn = document.getElementById('show-more-btn');
 const showLessBtn = document.getElementById('show-less-btn');
 let visibleCount = 3;
+if (showMoreBtn) {
 showMoreBtn.addEventListener('click', function () {
     visibleCount += 3;
     let shown = 0;
@@ -16,6 +17,8 @@ showMoreBtn.addEventListener('click', function () {
     }
     showLessBtn.style.display = 'inline-block';
 });
+}
+if (showLessBtn) {
 showLessBtn.addEventListener('click', function () {
     visibleCount = 3;
     reviews.forEach((review, index) => {
@@ -26,3 +29,4 @@ showLessBtn.addEventListener('click', function () {
     showMoreBtn.style.display = 'inline-block';
     showLessBtn.style.display = 'none';
 });
+}

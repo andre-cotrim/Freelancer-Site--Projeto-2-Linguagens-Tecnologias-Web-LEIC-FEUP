@@ -29,9 +29,10 @@ function drawTransactionForm(): void
             <img src="<?= htmlspecialchars($imagePath) ?>" alt="Service Image" style="max-width:200px;">
             <p><strong>Service:</strong> <?= htmlspecialchars($service->description) ?></p>
         </div>
-        <form id="transactionForm" method="post" action="../api/create-order.php">
+        <form id="transactionForm" onsubmit="return false;">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
             <input type="hidden" name="service_id" value="<?= $service->id ?>">
+            <input type="hidden" name="receiver_id" value="<?= $service->providerId ?>">
             <input type="hidden" id="selectedPaymentMethod" name="payment_method" value="">
 
             <label for="service_language">Select Language:</label><br>
@@ -92,6 +93,7 @@ function drawTransactionForm(): void
                 <button type="button" id="proceedPayment">Proceed Payment</button>
                 <button type="button" id="cancelPayment">Cancel</button>
             </form>
+            <p> Money will be transferred out of yout account only after the freelancer accepts your request.</p>
         </div>
     </div>
 <?php } ?>

@@ -21,16 +21,6 @@ $userId = $_SESSION['user_id'];
 $contactId = isset($_GET['contact_id']) ? (int)$_GET['contact_id'] : 0;
 $orderComment = $_GET['order_comment'] ?? '';
 
-if ($userId && $contactId && $orderComment !== '') {
-  $comment = trim($orderComment);
-  if ($comment !== '') {
-    Message::sendMessage($db, $userId, $contactId, $comment);
-  }
-  $url = strtok($_SERVER['REQUEST_URI'], '?');
-  header("Location: $url?contact_id=$contactId");
-  exit;
-}
-
 drawHeader($filename, ['messages-handler', 'dynamic-textbar'], []);
 drawMessages($db, $userId, $contactId);
 ?>

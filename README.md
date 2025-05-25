@@ -25,7 +25,12 @@
 - [x] Oversee and ensure the smooth operation of the entire system.
 
 **Extra:**
-- [ ] Something else.
+- [x] Price negociation
+- [x] Service Paging in main page
+- [x] Custom Order system
+- [x] User Preferences
+- [x] Service Relevancy algorithm
+- [x] In-website product delivery by attaching files to messages
 
 ## Running
 

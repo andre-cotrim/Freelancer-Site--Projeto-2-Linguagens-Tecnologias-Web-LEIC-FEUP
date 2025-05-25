@@ -11,8 +11,7 @@ function renderMessages(messages) {
     conversation.innerHTML = '';
     messages.forEach(msg => {
         const div = document.createElement('div');
--       div.classList.add('message', msg.sender_id === USER_ID ? 'sent' : 'received');
-+       div.classList.add('message-bubble', msg.sender_id === USER_ID ? 'sent' : 'received');
+        div.classList.add('message-bubble', msg.sender_id === USER_ID ? 'sent' : 'received');
 
         let contentHtml = '';
         if (msg.content) {
@@ -28,6 +27,9 @@ function renderMessages(messages) {
                     </a>
                 </p>
             `;
+        }
+        if (msg.service_id) {
+            contentHtml += `<a href="../pages/service.php?id=${msg.service_id}">Related to an order on this service.</a>`;
         }
 
         contentHtml += `<small>${escapeHtml(msg.date)}</small>`;
