@@ -872,13 +872,12 @@ button:hover,
   }
 }
 
------------------------------------------------------------------------------------------------------------------
-
 /* login e register */
 .auth-form {
   background-color: white;
   border-radius: 1rem;
   max-width: 100vw;
+  width: 40%;
   text-align: center;
   margin: 0 auto 0 auto;
 }
@@ -940,7 +939,6 @@ fieldset {
   padding: 1.5rem;
   border-radius: 0.75rem;
   background: white;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
 }
 
 legend {

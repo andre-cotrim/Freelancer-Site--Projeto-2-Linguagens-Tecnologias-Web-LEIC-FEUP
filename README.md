@@ -20,7 +20,7 @@
 - [x] Leave ratings and reviews for completed services.
 
 **Admins:**
-- [ ] Elevate a user to admin status.
+- [x] Elevate a user to admin status.
 - [x] Introduce new service categories and other pertinent entities.
 - [ ] Oversee and ensure the smooth operation of the entire system.
 
@@ -37,28 +37,6 @@
 - admin@admin.admin/admin
 - freelancer@freelancer.freelancer/freelancer
 - user@user.user/user
-
-
-
-- [x] lourenço:
-- [x] botao para trocar my orders
-- [x] adicionar profile pics
-- [x] fotos
-- [x] acabar a order
-
-kiko:
-- [x] botao para comprar e negociar  
-- [x] Leave ratings and reviews for completed services.  
-- [x] pesquisa e filtros com ajax/json chinock - For asynchronous web page updates.  
-- [x] Browse services using filters like category, price, and rating - substituir botões debaixo do header  
-- [x] novas navbar - sem categorias e pesquisa; sem categorias  
-- [x] corrigir navbars certas nas paginas 
-  
-=======
-andre:
-Admin:
-- [x] Introduce new service categories and ->other pertinent entities.<-
-- [x] admin profile
 
 
 definir variaveis para css?
