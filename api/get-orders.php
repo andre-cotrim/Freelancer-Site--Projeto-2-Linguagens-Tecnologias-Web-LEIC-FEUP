@@ -60,6 +60,14 @@ try {
         $orders = Order::getOrdersByBuyer($db, $_SESSION['user_id']);
     }
 
+    foreach ($orders as &$order) {
+        $order->buyerName = $order->buyerName !== null ? htmlspecialchars($order->buyerName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->serviceDescription = $order->serviceDescription !== null ? htmlspecialchars($order->serviceDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->languageName = $order->languageName !== null ? htmlspecialchars($order->languageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->placedDate = $order->placedDate !== null ? htmlspecialchars($order->placedDate, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->comment = $order->comment !== null ? htmlspecialchars($order->comment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+    }
+
     echo json_encode(['success' => true, 'orders' => $orders]);
 } catch (PDOException $e) {
     http_response_code(500);

@@ -480,8 +480,14 @@ function createOrderArticle(order) {
   article.appendChild(figure);
 
   const lang = document.createElement('p');
-  lang.textContent = `Language: ${order.languageName || ''}`;
+  lang.innerHTML = `<strong>Language:</strong> ${order.languageName || ''}`; //safe because languageName is sanitized in the backend
   article.appendChild(lang);
+  const price = document.createElement('p');
+  price.innerHTML = `<strong>Price:</strong> €${order.negotiatedPrice || '0.00'} (${order.originalPrice - order.negotiatedPrice} below the normal price)`;
+  article.appendChild(price);
+  const placer = document.createElement('p');
+  placer.innerHTML = `<strong>Placed by:</strong> ${order.buyerName || ''}`;
+  article.appendChild(placer);
 
   return article;
 }

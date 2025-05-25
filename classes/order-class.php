@@ -23,6 +23,7 @@ class Order
     public ?string $filePath;
     public float $negotiatedPrice;
     public bool $hasReview;
+    public float $originalPrice;
 
     public function __construct(
         int $id,
@@ -38,7 +39,8 @@ class Order
         int $status,
         ?string $filePath = null,
         float $negotiatedPrice,
-        bool $hasReview = false
+        bool $hasReview = false,
+        float $originalPrice
     ) {
         $this->id = $id;
         $this->buyerId = $buyerId;
@@ -54,6 +56,7 @@ class Order
         $this->filePath = $filePath;
         $this->negotiatedPrice = $negotiatedPrice;
         $this->hasReview = $hasReview;
+        $this->originalPrice = $originalPrice;
     }
 
     public static function getOrders(PDO $db): array
@@ -83,7 +86,8 @@ class Order
                 (int)$row['status'],
                 $row['file_path'] ?? null,
                 (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price'],
-                Review::hasReviewForOrder($db, (int)$row['id'])
+                Review::hasReviewForOrder($db, (int)$row['id']),
+                $service ? $service->price : 0.0
             );
         }
 
@@ -116,7 +120,8 @@ class Order
                 (int)$row['status'],
                 $row['file_path'] ?? null,
                 (int)$row['negotiated_price'] == 0 ? $price : $row['negotiated_price'],
-                Review::hasReviewForOrder($db, (int)$row['id'])
+                Review::hasReviewForOrder($db, (int)$row['id']),
+                $service ? $service->price : 0.0
             );
         }
 
