@@ -17,7 +17,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
         <?php foreach ($users as $user): ?>
             <tr>
                 <td>
-                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                    <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
                             <?= $user->id ?>
                         <?php else: ?>
@@ -26,7 +26,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
                     <?php endif; ?>
                 </td>
                 <td>
-                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                    <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
                             <?= htmlspecialchars($user->name) ?>
                         <?php else: ?>
@@ -35,7 +35,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
                     <?php endif; ?>
                 </td>
                 <td>
-                    <?php if ($user->type == 1 || $user->type==2 ): ?>
+                    <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
                             <?= htmlspecialchars($user->username) ?>
                         <?php else: ?>

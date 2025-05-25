@@ -20,6 +20,8 @@
   }
       const formData = new FormData(addCategoryForm);
       formData.append('add_category', '1');
+      const csrfToken = document.getElementById('csrf-token').value;
+      formData.append('csrf_token', csrfToken);
       const response = await fetch("/api/admin-actions.php", {
         method: 'POST',
         body: formData
@@ -59,6 +61,8 @@
 
       const formData = new FormData(btn.form);
       formData.append('delete_category', '1');
+      const csrfToken = document.getElementById('csrf-token').value;
+      formData.append('csrf_token', csrfToken);
       const response = await fetch( "/api/admin-actions.php", {
         method: 'POST',
         body: formData
@@ -80,6 +84,8 @@
     const messageDiv = document.querySelector(".message");
     const formData = new FormData(btn.form);
     formData.append('make_admin', '1');
+    const csrfToken = document.getElementById('csrf-token').value;
+    formData.append('csrf_token', csrfToken);
     const response = await fetch("/api/admin-actions.php", {
       method: 'POST',
       body: formData
@@ -100,6 +106,8 @@ document.querySelectorAll('form button[name="delete_user"]').forEach(btn => {
     const messageDiv = document.querySelector(".message");
     const formData = new FormData(btn.form);
     formData.append('delete_user', '1');
+    const csrfToken = document.getElementById('csrf-token').value;
+    formData.append('csrf_token', csrfToken);
     const response = await fetch("/api/admin-actions.php", {
       method: 'POST',
       body: formData
@@ -121,6 +129,8 @@ document.querySelectorAll('form button[name="delete_service"]').forEach(btn => {
     const messageDiv = document.querySelector(".message");
     const formData = new FormData(btn.form);
     formData.append('delete_service', '1');
+    const csrfToken = document.getElementById('csrf-token').value;
+    formData.append('csrf_token', csrfToken);
     const response = await fetch("/api/admin-actions.php", {
       method: 'POST',
       body: formData
@@ -159,6 +169,8 @@ if (addLanguageForm) {
 
     const formData = new FormData(addLanguageForm);
     formData.append('add_language', '1');
+    const csrfToken = document.getElementById('csrf-token').value;
+    formData.append('csrf_token', csrfToken);
     const response = await fetch("/api/admin-actions.php", {
       method: 'POST',
       body: formData
@@ -200,6 +212,8 @@ document.querySelectorAll('form button[name="delete_language"]').forEach(btn => 
     const messageDiv = document.querySelector(".message");
     const formData = new FormData(btn.form);
     formData.append('delete_language', '1');
+    const csrfToken = document.getElementById('csrf-token').value;
+    formData.append('csrf_token', csrfToken);
     const response = await fetch("/api/admin-actions.php", {
       method: 'POST',
       body: formData
