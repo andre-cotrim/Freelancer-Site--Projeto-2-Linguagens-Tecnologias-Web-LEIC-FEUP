@@ -1699,3 +1699,7 @@ form.inline {
     text-align: left;
   }
 }
+body.bg{
+  background: url('/uploads/background.png') no-repeat center center fixed;
+  background-size: cover;
+}
