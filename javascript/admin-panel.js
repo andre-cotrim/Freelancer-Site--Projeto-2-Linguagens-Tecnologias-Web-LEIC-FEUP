@@ -243,7 +243,7 @@ if (userSearch) {
   });
 }
 
-const serviceSearch = document.getElementById('search-services');
+const serviceSearch = document.getElementById('search-service');
 if (serviceSearch) {
   serviceSearch.addEventListener('input', function () {
     const filter = serviceSearch.value.toLowerCase();

@@ -84,7 +84,7 @@ function drawAdminUsersTable(array $users, User $currentUser)
 <?php
 function drawAdminServicesTable(array $services)
 { ?>
-<input type="text" id="search-services" placeholder="Search services...">
+<input type="text" id="search-service" placeholder="Search services...">
     <table>
         <tr>
             <th>ID</th>
