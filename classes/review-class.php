@@ -66,7 +66,7 @@ class Review
     {
         $stmt = $db->prepare("SELECT AVG(rating) AS avg_rating FROM reviews WHERE service_id = :service_id");
         $stmt->execute([':service_id' => $service_id]);
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        $result = $stmt->fetch();
         return $result && $result['avg_rating'] !== null ? round((float)$result['avg_rating'], 2) : 0.0;
     }
 
@@ -74,7 +74,7 @@ class Review
     {
         $stmt = $db->prepare("SELECT * FROM reviews WHERE service_id = :service_id ORDER BY created_at DESC");
         $stmt->execute([':service_id' => $service_id]);
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $rows = $stmt->fetchAll();
         return array_map(fn($row) => new Review($row), $rows);
     }
 }

@@ -72,15 +72,15 @@ function deleteImageFile(string $relativePath, string $baseFolder = ''): array
     return ['success' => true, 'message' => 'Image deleted successfully.'];
 }
 
-function getImagePath(Service $service): string
+function getImagePath(?string $path): string
 {
     $defaultImage = '../uploads/default_service_pic.jpg';
     $imagePath = $defaultImage;
 
-    if (!empty($service->imagePath)) {
-        $serverPath = __DIR__ . '/' . ltrim($service->imagePath, '/');
+    if (!empty($path)) {
+        $serverPath = __DIR__ . '/' . ltrim($path, '/');
         if (file_exists($serverPath)) {
-            $imagePath = htmlspecialchars($service->imagePath);
+            $imagePath = htmlspecialchars($path);
         }
     }
     return $imagePath;

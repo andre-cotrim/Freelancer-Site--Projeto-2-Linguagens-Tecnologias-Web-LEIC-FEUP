@@ -22,7 +22,7 @@ function sendNewServiceForm(PDO $db): bool
         }
     }
     $selected_language_ids = array_map('intval', $selected_language_ids);
-    $service = new Service(0, $description, intval($category), "", intval($price), intval($max_days), intval($min_days), $image_path, $_SESSION['user_id'], "", $selected_language_ids, [], null, null);
+    $service = new Service(0, $description, intval($category), "", intval($price), intval($max_days), intval($min_days), $image_path, $_SESSION['user_id'], "", $selected_language_ids, [], null, null, 0);
 
     if ($description && $category && $price && !empty($selected_language_ids)) {
         try {

@@ -11,11 +11,15 @@ require_once(__DIR__ . '/../classes/user-class.php');
 
 $db = getDatabase();
 
-// Obter o id do freelancer por GET
-if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-    die("ID de freelancer inválido.");
+if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+    $freelancerId = (int)$_GET['id'];
+} elseif (isset($_SESSION['user_id'])) {
+    $freelancerId = (int)$_SESSION['user_id'];
+} else {
+    // Se não houver sessão nem id, redireciona para login
+    header("Location: ../login.php");
+    exit();
 }
-$freelancerId = (int)$_GET['id'];
 
 // Utilizador autenticado (pode ser null)
 $currentUser = null;

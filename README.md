@@ -8,9 +8,9 @@
 - [x] Edit their profile, including their name, username, password, and email.
 
 **Freelancers:**
-- [ ] List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.
+- [x] List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.
 - [x] Track and manage their offered services.
-- [ ] Respond to inquiries from clients regarding their services and provide custom offers if needed.
+- [x] Respond to inquiries from clients regarding their services and provide custom offers if needed.
 - [ ] Mark services as completed once delivered.
 
 **Clients:**
@@ -34,8 +34,9 @@
 
 ## Credentials
 
-- admin/p4s5w0rd
-- johndoe/1234
+- admin@admin.admin/admin
+- freelancer@freelancer.freelancer/freelancer
+- user@user.user/user
 
 
 

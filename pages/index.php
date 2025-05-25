@@ -30,7 +30,7 @@ $totalServices = Service::countFilteredServices($db, $categoryIds, $languageIds,
 $services = Service::getFilteredServices($db, $categoryIds, $languageIds, $searchText, $limit, $offset, $orderBy, $orderDir);
 $totalPages = (int)ceil($totalServices / $limit);
 
-drawHeader($filename);
+drawHeader($filename, ['search-filter-results']);
 drawServices($services, $page, $limit, $totalPages);
 drawFooter();
 ?>

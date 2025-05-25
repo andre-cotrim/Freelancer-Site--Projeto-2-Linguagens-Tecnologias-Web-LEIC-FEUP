@@ -35,10 +35,6 @@ article a {
   color: inherit;
 }
 
-article:hover {
-  transform: scale(1.05);
-}
-
 article figure {
   margin: 0;
   padding: 0;

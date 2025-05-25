@@ -19,10 +19,11 @@ $db = getDatabase();
 $serviceId = (int)$_GET['id'];
 
 $service = Service::getService($db, $serviceId);
+$services = Service::getFilteredServices($db, [], [], null, null, null, null, '', 4, $serviceId, $service->providerId);
 $provider = User::getUserById($db, $service->providerId);
 
 drawHeader($filename);
-drawService($service);
+drawService($services, $service);
 drawFooter();
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
