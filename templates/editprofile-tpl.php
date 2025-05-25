@@ -4,19 +4,12 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../functions/image-handler.php');
 
 
-function drawEditClientProfile(User $client, array $error = null): void { 
+function drawEditClientProfile(User $client): void { 
   $image = getImagePath($client->profilePic);  
 ?>
   <div class="profile-container">
     <h1>Edit Client Profile</h1>
-      <?php if (!empty($error)): ?>
-  <div class="message error">
-    <?php foreach ($error as $err): ?>
-      <div><?= htmlspecialchars($err) ?></div>
-    <?php endforeach; ?>
-  </div>
-<?php endif; ?>
-
+  <div class="message"></div>
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
         src="<?=$image?>"
@@ -76,18 +69,12 @@ function drawEditClientProfile(User $client, array $error = null): void {
   <script src="../javascript/update-profile-pic.js" defer></script>
 <?php }
 
-function drawEditFreelancerProfile(User $freelancer,array $error = null): void { 
+function drawEditFreelancerProfile(User $freelancer): void { 
   $image = getImagePath($freelancer->profilePic);  
 ?>
   <div class="profile-container">
     <h1>Edit Freelancer Profile</h1>
-      <?php if (!empty($error)): ?>
-  <div class="message error">
-    <?php foreach ($error as $err): ?>
-      <div><?= htmlspecialchars($err) ?></div>
-    <?php endforeach; ?>
-  </div>
-<?php endif; ?>
+  <div class="message"></div>
     <div id="profile-picture-section" class="profile-settings-block">
       <img id="profilePicturePreview" class="profile-picture-preview"
         src="<?=$image?>"
@@ -104,7 +91,7 @@ function drawEditFreelancerProfile(User $freelancer,array $error = null): void {
         <button type="button" id="deleteProfilePicBtn" class="delete-button">Delete Profile Picture</button>
       </div>
     </div>
-    <form action="../pages/editfreelancerprofile.php" method="POST" enctype="multipart/form-data">
+    <form method="POST" id="editprofile-form-freelancer" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
       <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer->name) ?>"  maxlength="100" required>
 

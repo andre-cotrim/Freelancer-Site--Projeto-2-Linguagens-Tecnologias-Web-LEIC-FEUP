@@ -47,3 +47,44 @@ document.getElementById('editpassword-form').addEventListener('submit', async fu
                 }
             }
     });
+
+    document.getElementById('editprofile-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); 
+
+    const form = e.target;
+
+    const formData = new FormData(form);
+    formData.append('csrf_token', document.getElementById('csrf-token').value);
+
+    const messageDiv = document.querySelector('.message');
+
+    try {
+        const response = await fetch('../api/editclientprofile.php', {
+            method: 'POST',
+            body: formData
+        });
+        const result = await response.json();
+
+        if (result.success) {
+    messageDiv.textContent = result.message || "Profile updated successfully!";
+    messageDiv.style.backgroundColor = "#e6ffed"; 
+    messageDiv.style.color = "green";            
+    if (result.redirect) {
+        setTimeout(() => {
+            window.location.href = result.redirect;
+        }, 2000);
+    }
+} else {
+    const errorMessages = Array.isArray(result.error)
+        ? result.error.join("\n")
+        : result.error || "An unknown error occurred.";
+    messageDiv.textContent = errorMessages;
+    messageDiv.style.backgroundColor = "#ffeaea"; 
+    messageDiv.style.color = "red";               
+}
+} catch (err) {
+    messageDiv.textContent = "An unexpected error occurred.";
+    messageDiv.style.backgroundColor = "#ffeaea"; 
+    messageDiv.style.color = "red";               
+}
+});

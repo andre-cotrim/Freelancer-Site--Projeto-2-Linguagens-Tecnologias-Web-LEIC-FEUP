@@ -12,15 +12,10 @@ $db = getDatabase();
 $userId = $_SESSION['user_id'];
 
 
-if (!isset($_SESSION['user_id']) && User::isFreelancer($db, $userId)) {
+if (!isset($_SESSION['user_id']) || !User::isFreelancer($db, $userId)) {
     header("Location: ../pages/login.php");
     exit();
 }
-
-
-$error = [];
-
-try {
 
     $freelancer = User::getUserById($db, $userId);
 
@@ -28,30 +23,11 @@ try {
         die("Freelancer não encontrado.");
     }
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_password']) && !isset($_POST['confirm_new_password'])) {
-        $name = trim($_POST['name']);
-        $username = trim($_POST['username']);
-        $bio = trim($_POST['bio']);
-        $location = trim($_POST['location']);
-        $email = trim($_POST['email']);
-        $timezone = trim($_POST['timezone']);
-
-        $error = User::updateFreelancerProfile($db, $freelancer->id, $name, $username, $bio, $location,$email,$timezone);
-
-        if (empty($error)) {
-            header("Location: freelancerprofile.php?id=" . $freelancer->id);
-            exit();
-        }
-    }
-} catch (PDOException $e) {
-    die("There was an error, please try again.");
-}
-
-drawHeader("index",["edit-profile"],["edit-profile"]);
+drawHeader("index",["edit-profile-freelancer"],["edit-profile"]);
 ?>
 <body class="bg">
 <?php
-drawEditFreelancerProfile($freelancer, $error);
+drawEditFreelancerProfile($freelancer);
 ?>
 <input type="hidden" id="csrf-token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
 </body>
