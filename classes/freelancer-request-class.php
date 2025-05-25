@@ -120,9 +120,28 @@ class FreelancerRequest
     {
         try {
             $db->beginTransaction();
+
+            // Obter o user_id do pedido
+            $stmt = $db->prepare("SELECT user_id FROM FREELANCER_REQUEST WHERE id = :request_id");
+            $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+            $stmt->execute();
+            $user_id = $stmt->fetchColumn();
+
+        if (!$user_id) {
+            $db->rollBack();
+            return false;
+        }
+
             // Delete request
             $stmt = $db->prepare("DELETE FROM FREELANCER_REQUEST WHERE id = :request_id");
             $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+            if (!$stmt->execute()) {
+                $db->rollBack();
+                return false;
+            }
+
+            $stmt = $db->prepare("UPDATE USER SET motivation = '' WHERE id = :user_id");
+            $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
             if (!$stmt->execute()) {
                 $db->rollBack();
                 return false;
