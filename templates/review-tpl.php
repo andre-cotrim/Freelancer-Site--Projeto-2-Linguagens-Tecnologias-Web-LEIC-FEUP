@@ -5,14 +5,15 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../classes/order-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../functions/encode.php');
 
 function drawReviewForm(Service $service, Order $order): void
 { ?>
     <main>
         <section id="review-form">
-            <h2>Leave a Review for: <?= htmlspecialchars($service->providerName) ?></h2>
+            <h2>Leave a Review for: <?= encode($service->providerName) ?></h2>
             <form method="post" action="../api/submit-review.php">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                <input type="hidden" name="csrf_token" value="<?= encode($_SESSION['csrf_token']) ?>">
                 <input type="hidden" name="order_id" value="<?= $order->id ?>">
                 <input type="hidden" name="service_id" value="<?= $order->serviceId ?>">
 

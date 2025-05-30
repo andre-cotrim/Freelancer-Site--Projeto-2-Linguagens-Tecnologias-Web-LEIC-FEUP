@@ -7,6 +7,7 @@ require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/category-class.php');
 require_once(__DIR__ . '/../templates/category-tpl.php');
 require_once(__DIR__ . '/../classes/language-class.php');
+require_once(__DIR__ . '/../functions/encode.php');
 
 $db = getDatabase();
 
@@ -94,7 +95,7 @@ if ($userIsLoggedIn) {
                 <label>
                   <input type="checkbox" name="category[]" value="<?= $cat->id ?>"
                     <?= in_array($cat->id, $_GET['category'] ?? []) ? 'checked' : '' ?>>
-                  <?= htmlspecialchars($cat->name) ?>
+                  <?= encode($cat->name) ?>
                 </label>
               <?php endforeach; ?>
             </div>
@@ -107,7 +108,7 @@ if ($userIsLoggedIn) {
                 <label>
                   <input type="checkbox" name="language[]" value="<?= $lang->id ?>"
                     <?= in_array($lang->id, $_GET['language'] ?? []) ? 'checked' : '' ?>>
-                  <?= htmlspecialchars($lang->name) ?>
+                  <?= encode($lang->name) ?>
                 </label>
               <?php endforeach; ?>
             </div>

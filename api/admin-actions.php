@@ -6,7 +6,7 @@ require_once(__DIR__ . '/../classes/category-class.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 $db = getDatabase();
-$user = $_SESSION['user_id'] ?? null;
+$userId = $_SESSION['user_id'] ?? null;
 
 
 if (!$userId) {
@@ -26,8 +26,8 @@ if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST
 }
 
     if (isset($_POST['make_admin'])) {
-    $userId = (int)$_POST['user_id'];
-    $success = User::makeAdmin($db, $userId);
+    $otherUserId = (int)$_POST['user_id'];
+    $success = User::makeAdmin($db, $otherUserId);
 
     header('Content-Type: application/json');
     if ($success) {
@@ -39,8 +39,8 @@ if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST
 }
 
     if (isset($_POST['delete_user'])) {
-    $userId = (int)$_POST['user_id'];
-    $success = User::deleteUser($db, $userId);
+    $otherUserId = (int)$_POST['user_id'];
+    $success = User::deleteUser($db, $otherUserId);
 
     header('Content-Type: application/json');
     if ($success) {

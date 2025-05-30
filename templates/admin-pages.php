@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+require_once(__DIR__ . '/../functions/encode.php');
 
 function drawAdminUsersTable(array $users, User $currentUser)
 { ?>
@@ -28,22 +29,22 @@ function drawAdminUsersTable(array $users, User $currentUser)
                 <td>
                     <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
-                            <?= htmlspecialchars($user->name) ?>
+                            <?= encode($user->name) ?>
                         <?php else: ?>
                             <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
-                            <?= htmlspecialchars($user->name) ?>
+                            <?= encode($user->name) ?>
                     <?php endif; ?>
                 </td>
                 <td>
                     <?php if ($user->type == 1): ?>
                         <a href="/pages/freelancerprofile.php?id=<?= $user->id ?>">
-                            <?= htmlspecialchars($user->username) ?>
+                            <?= encode($user->username) ?>
                         <?php else: ?>
                             <a href="/pages/clientprofile.php?id=<?= $user->id ?>">
-                            <?= htmlspecialchars($user->username) ?>
+                            <?= encode($user->username) ?>
                     <?php endif; ?>
                 </td>
-                <td><?= htmlspecialchars($user->email) ?></td>
+                <td><?= encode($user->email) ?></td>
                 <td>
                     <?php
                     switch ($user->type) {
@@ -99,14 +100,14 @@ function drawAdminServicesTable(array $services)
                 <td><?= $service->id ?></td>
                 <td>
                     <a href="/pages/service.php?id=<?= $service->id ?>">
-                        <?= htmlspecialchars($service->description) ?>
+                        <?= encode($service->description) ?>
                     </a>
                 </td>
-                <td><?= htmlspecialchars($service->categoryName ?? 'Sem categoria') ?></td>
+                <td><?= encode($service->categoryName ?? 'Sem categoria') ?></td>
                 <td><?= $service->price ?> €</td>
                 <td>
                     <a href="/pages/freelancerprofile.php?id=<?= $service->providerId ?>">
-                        <?= htmlspecialchars($service->providerName) ?>
+                        <?= encode($service->providerName) ?>
                     </a>
                 </td>
                 <td>
@@ -140,7 +141,7 @@ function drawAdminCategoriesTable(array $categories){ ?>
         <?php foreach ($categories as $cat): ?>
             <tr>
                 <td><?= $cat->id ?></td>
-                <td><?= htmlspecialchars($cat->name) ?></td>
+                <td><?= encode($cat->name) ?></td>
                 <td>
                     <form method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this category?');">
                         <input type="hidden" name="category_id" value="<?= $cat->id ?>">
@@ -176,7 +177,7 @@ function drawAdminLanguagesTable(array $languages)
         <?php foreach ($languages as $lang): ?>
             <tr>
                 <td><?= $lang->id ?></td>
-                <td><?= htmlspecialchars($lang->name) ?></td>
+                <td><?= encode($lang->name) ?></td>
                 <td>
                     <form method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this language?');">
                         <input type="hidden" name="language_id" value="<?= $lang->id ?>">

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../functions/encode.php');
 
 /**
  * Handles form submission and service creation
@@ -33,7 +34,7 @@ function sendNewServiceForm(PDO $db): bool
             return $service->createService($db);
         } catch (Exception $e) {
             $db->rollBack();
-            echo "<p>Failed to create service: " . htmlspecialchars($e->getMessage()) . "</p>";
+            echo "<p>Failed to create service: " . encode($e->getMessage()) . "</p>";
             return false;
         }
     } else {

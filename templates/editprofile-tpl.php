@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 require_once(__DIR__ . '/../functions/image-handler.php');
+require_once(__DIR__ . '/../functions/encode.php');
 
 
 function drawEditClientProfile(User $client): void { 
@@ -28,22 +29,22 @@ function drawEditClientProfile(User $client): void {
     </div>
     <form method="POST" id= 'editprofile-form'>
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= htmlspecialchars($client->name) ?>" maxlength="100" required>
+      <input type="text" id="name" name="name" value="<?= encode($client->name) ?>" maxlength="100" required>
 
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= htmlspecialchars($client->username) ?>" maxlength="20" required>
+      <input type="text" id="username" name="username" value="<?= encode($client->username) ?>" maxlength="20" required>
 
       <label for="email" class="edit-profile">Email:</label>
-      <input type="text" id="email" name="email" value="<?= htmlspecialchars($client->email) ?>" maxlength="254" required>
+      <input type="text" id="email" name="email" value="<?= encode($client->email) ?>" maxlength="254" required>
 
       <label for="bio" class="edit-profile">Bio:</label>
-      <textarea id="bio" name="bio" rows="5" maxlength="500"><?= htmlspecialchars($client->bio) ?></textarea>
+      <textarea id="bio" name="bio" rows="5" maxlength="500"><?= encode($client->bio) ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
-      <input type="text" id="location" name="location" value="<?= htmlspecialchars($client->location) ?>">
+      <input type="text" id="location" name="location" value="<?= encode($client->location) ?>">
 
       <label for="timezone" class="edit-profile">Timezone:</label>
-      <input type="text" id="timezone" name="timezone" value="<?= htmlspecialchars($client->timezone) ?>">
+      <input type="text" id="timezone" name="timezone" value="<?= encode($client->timezone) ?>">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>
@@ -93,22 +94,22 @@ function drawEditFreelancerProfile(User $freelancer): void {
     </div>
     <form method="POST" id="editprofile-form-freelancer" enctype="multipart/form-data">
       <label for="name" class="edit-profile">Name:</label>
-      <input type="text" id="name" name="name" value="<?= htmlspecialchars($freelancer->name) ?>"  maxlength="100" required>
+      <input type="text" id="name" name="name" value="<?= encode($freelancer->name) ?>"  maxlength="100" required>
 
       <label for="username" class="edit-profile">Username:</label>
-      <input type="text" id="username" name="username" value="<?= htmlspecialchars($freelancer->username) ?>" maxlength="20" required>
+      <input type="text" id="username" name="username" value="<?= encode($freelancer->username) ?>" maxlength="20" required>
 
       <label for="email" class="edit-profile">Email:</label>
-      <input type="text" id="email" name="email" value="<?= htmlspecialchars($freelancer->email) ?>" maxlength="254">
+      <input type="text" id="email" name="email" value="<?= encode($freelancer->email) ?>" maxlength="254">
 
       <label for="bio" class="edit-profile">Bio:</label>
-      <textarea id="bio" name="bio" rows="5" maxlength="500"><?= htmlspecialchars($freelancer->bio) ?></textarea>
+      <textarea id="bio" name="bio" rows="5" maxlength="500"><?= encode($freelancer->bio) ?></textarea>
 
       <label for="location" class="edit-profile">Location:</label>
-      <input type="text" id="location" name="location" value="<?= htmlspecialchars($freelancer->location) ?>">
+      <input type="text" id="location" name="location" value="<?= encode($freelancer->location) ?>">
 
        <label for="timezone" class="edit-profile">Timezone:</label>
-      <input type="text" id="timezone" name="timezone" value="<?= htmlspecialchars($freelancer->timezone) ?>">
+      <input type="text" id="timezone" name="timezone" value="<?= encode($freelancer->timezone) ?>">
 
       <button type="button" class="edit-password-btn" onclick="openPasswordModal()">Editar Password</button>
       <button type="submit" class="submit-button">Save Changes</button>

@@ -8,6 +8,7 @@ require_once(__DIR__ . '/../classes/order-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../classes/review-class.php');
 require_once(__DIR__ . '/../database/db-connection.php');
+require_once(__DIR__ . '/../functions/encode.php');
 ?>
 
 <?php
@@ -24,17 +25,17 @@ function drawOrder(Order $order): void
         default => 'order'
     };
 ?>
-    <article class="order" id="<?php echo htmlspecialchars(strval($articleId)); ?>" data-order-id="<?= htmlspecialchars(strval($order->id)) ?>" data-client-id="<?= htmlspecialchars(strval($order->buyerId)) ?>" data-service=<?=$service->id?> data-reviewed=<?=$order->hasReview ? 'true' : 'false' ?>>
+    <article class="order" id="<?php echo encode(strval($articleId)); ?>" data-order-id="<?= encode(strval($order->id)) ?>" data-client-id="<?= encode(strval($order->buyerId)) ?>" data-service=<?=$service->id?> data-reviewed=<?=$order->hasReview ? 'true' : 'false' ?>>
         <figure>
             <img
-                src="<?= $order->imagePath ? htmlspecialchars($order->imagePath) : '../uploads/default_service_pic.jpg' ?>"
+                src="<?= $order->imagePath ? encode($order->imagePath) : '../uploads/default_service_pic.jpg' ?>"
                 alt="Order Image">
-            <figcaption><?php echo htmlspecialchars($order->serviceDescription ?? '', ENT_QUOTES, 'UTF-8'); ?></figcaption>
+            <figcaption><?php echo encode($order->serviceDescription ?? '', ENT_QUOTES, 'UTF-8'); ?></figcaption>
         </figure>
-        <p><strong>Language:</strong> <?php echo htmlspecialchars($order->languageName ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
-        <p><strong>Price:</strong> €<?php echo htmlspecialchars(strval($order->negotiatedPrice)); ?> (<?php echo htmlspecialchars(strval($service->price - $order->negotiatedPrice)); ?>€ below the normal price)</p>
-        <p id="placedBy"><strong>Placed by:</strong> <?= $order->buyerName ? htmlspecialchars($order->buyerName) : "Not available" ?></p>
-        <p id="orderComment"><strong>Comment:</strong> <?= $order->comment ? htmlspecialchars($order->comment) : "No comment" ?></p>
+        <p><strong>Language:</strong> <?php echo encode($order->languageName ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+        <p><strong>Price:</strong> €<?php echo encode(strval($order->negotiatedPrice)); ?> (<?php echo encode(strval($service->price - $order->negotiatedPrice)); ?>€ below the normal price)</p>
+        <p id="placedBy"><strong>Placed by:</strong> <?= $order->buyerName ? encode($order->buyerName) : "Not available" ?></p>
+        <p id="orderComment"><strong>Comment:</strong> <?= $order->comment ? encode($order->comment) : "No comment" ?></p>
     </article>
 <?php
 }

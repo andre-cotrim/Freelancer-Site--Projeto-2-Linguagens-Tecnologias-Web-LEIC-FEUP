@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
+require_once(__DIR__ . '/../functions/encode.php');
 /**
  * Updates a service in the database
  * 
@@ -15,7 +16,7 @@ function updateService(PDO $db): bool
     $serviceId = isset($_POST['service_id']) ? (int)$_POST['service_id'] : null;
     $userId = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
     if (!$serviceId) {
-        echo json_encode(['success' => false, 'message' => 'Invalid service ID: ' . htmlspecialchars(strval($serviceId))]);
+        echo json_encode(['success' => false, 'message' => 'Invalid service ID: ' . encode(strval($serviceId))]);
         exit();
     }
     $service = Service::getService($db, $serviceId);

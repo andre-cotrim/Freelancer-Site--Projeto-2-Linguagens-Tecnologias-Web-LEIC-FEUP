@@ -6,6 +6,7 @@ require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/messages-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../functions/image-handler.php');
+require_once(__DIR__ . '/../functions/encode.php');
 ?>
 
 <?php function drawMessages(PDO $db, int $userId, ?int $contactId): void
@@ -24,36 +25,36 @@ require_once(__DIR__ . '/../functions/image-handler.php');
                     $user = User::getUserById($db, $c['id']);
                     $image = getImagePath($user->profilePic);
                 ?>
-                    <a href="?contact_id=<?= htmlspecialchars((string)$c['id']) ?>" class="contact-item <?= $contactId === (int)$c['id'] ? 'active' : '' ?>">
+                    <a href="?contact_id=<?= encode((string)$c['id']) ?>" class="contact-item <?= $contactId === (int)$c['id'] ? 'active' : '' ?>">
                         <img src="<?= $image ?>" class="profile-pic">
-                        <p><?= htmlspecialchars($c['username']) ?></p>
+                        <p><?= encode($c['username']) ?></p>
                     </a>
                 <?php endforeach; ?>
             </aside>
             <section class="message-view">
                 <?php if ($contactId !== 0): ?>
                     <section class='message-bar'>
-                        <a href="../pages/<?= $isFreelancer ? 'freelancerprofile.php?id=' : 'clientprofile.php?id=' ?><?=htmlspecialchars(strval($contactId))?>" class="contact-item">
+                        <a href="../pages/<?= $isFreelancer ? 'freelancerprofile.php?id=' : 'clientprofile.php?id=' ?><?=encode(strval($contactId))?>" class="contact-item">
                             <img src="<?= $profilePic ?>" class="profile-pic">
-                            <p><?= htmlspecialchars($contact->name) ?></p>
+                            <p><?= encode($contact->name) ?></p>
                         </a>
                     </section>
                     <div class="conversation">
                         <?php foreach ($messages as $message): ?>
                             <div class="message-bubble <?= $message->sender_id === $userId ? 'sent' : 'received' ?>">
                                 <?php if (!empty($message->content)): ?>
-                                    <p><?= htmlspecialchars($message->content) ?></p>
+                                    <p><?= encode($message->content) ?></p>
                                 <?php endif; ?>
 
                                 <?php if (!empty($message->file_path)): ?>
                                     <?php
                                     $fileExists = file_exists($message->file_path);
-                                    $fileName = $fileExists ? htmlspecialchars(basename($message->file_name)) : null;
+                                    $fileName = $fileExists ? encode(basename($message->file_name)) : null;
                                     ?>
                                     <p class="message-file">
                                         <?php if ($fileExists): ?>
-                                            <a href="<?= htmlspecialchars($message->file_path) ?>" download="<?= htmlspecialchars($fileName) ?>">
-                                                📎 <?= htmlspecialchars($fileName) ?>
+                                            <a href="<?= encode($message->file_path) ?>" download="<?= encode($fileName) ?>">
+                                                📎 <?= encode($fileName) ?>
                                             </a>
                                         <?php else: ?>
                                             <span class="file-error" title="File missing">
@@ -65,17 +66,17 @@ require_once(__DIR__ . '/../functions/image-handler.php');
 
                                 <?php if ($message->service_id ): ?>
                                     <p class="service-link">
-                                        <a href="../pages/service.php?id=<?= htmlspecialchars((string)$message->service_id) ?>">
+                                        <a href="../pages/service.php?id=<?= encode((string)$message->service_id) ?>">
                                             <strong>Related to an order on this service.</strong>
                                         </a>
                                     </p>
                                 <?php endif; ?>
-                                <small><?= htmlspecialchars($message->date) ?></small>
+                                <small><?= encode($message->date) ?></small>
                             </div>
                         <?php endforeach; ?>
                     </div>
                     <form class="send-message-form" id="sendMessageForm">
-                        <input type="hidden" name="receiver_id" value="<?= htmlspecialchars((string)$contactId) ?>">
+                        <input type="hidden" name="receiver_id" value="<?= encode((string)$contactId) ?>">
                         <textarea name="message" placeholder="Type your message..."></textarea>
                         <label for="messageFileInput" class="file-upload-icon" title="Attach file">📎</label>
                         <input id="messageFileInput"

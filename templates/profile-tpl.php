@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../functions/image-handler.php');
+require_once(__DIR__ . '/../functions/encode.php');
 
 ?>
 
@@ -27,18 +28,18 @@ function drawClientProfile(User $client, ?User $currentUser = null): void {
     </div>
 
     <div id="profile" class="tab-content active">
-      <h2 class="profile-name"><?= htmlspecialchars($client->name) ?></h2>
-      <h3 class="profile-username">@<?= htmlspecialchars($client->username) ?></h3>
+      <h2 class="profile-name"><?= encode($client->name) ?></h2>
+      <h3 class="profile-username">@<?= encode($client->username) ?></h3>
       <h4>Bio:</h4>
-      <p class="bio"><?= htmlspecialchars($client->bio) ?></p>
+      <p class="bio"><?= encode($client->bio) ?></p>
     </div>
 
     <div id="details" class="tab-content">
       <h4>Location:</h4>
-      <p id="location"><?= htmlspecialchars($client->location) ?></p>
+      <p id="location"><?= encode($client->location) ?></p>
 
       <h4>Timezone:</h4>
-      <p><?= htmlspecialchars($client->timezone) ?></p>
+      <p><?= encode($client->timezone) ?></p>
 
       <h4>Type of account:</h4>
       <p id="type">
@@ -82,18 +83,18 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
     </div>
 
     <div id="profile" class="tab-content active">
-      <h2 class="profile-name"><?= htmlspecialchars($freelancer->name) ?></h2>
-      <h3 class="profile-username">@<?= htmlspecialchars($freelancer->username) ?></h3>
+      <h2 class="profile-name"><?= encode($freelancer->name) ?></h2>
+      <h3 class="profile-username">@<?= encode($freelancer->username) ?></h3>
       <h4>Bio:</h4>
-      <p id="bio"><?= htmlspecialchars($freelancer->bio) ?></p>
+      <p id="bio"><?= encode($freelancer->bio) ?></p>
     </div>
 
     <div id="details" class="tab-content">
       <h4>Location:</h4>
-      <p><?= htmlspecialchars($freelancer->location) ?></p>
+      <p><?= encode($freelancer->location) ?></p>
 
       <h4>Timezone:</h4>
-      <p><?= htmlspecialchars($freelancer->timezone) ?></p>
+      <p><?= encode($freelancer->timezone) ?></p>
 
       <h4>Rating:</h4>
       <p>
@@ -134,9 +135,9 @@ function drawFreelancerProfile(User $freelancer, array $services = [], ?User $cu
             <li class="service-card-profile">
     <a href="/pages/service.php?id=<?= $service->id ?>">
       <img 
-        src="<?= htmlspecialchars($service->imagePath ?? '/uploads/default_service_pic.jpg') ?>" 
+        src="<?= encode($service->imagePath ?? '/uploads/default_service_pic.jpg') ?>" 
         alt="Service image">
-      <?= htmlspecialchars($service->description) ?>
+      <?= encode($service->description) ?>
     </a>
     <p class="price"><?= $service->price ?>€</p>
   </li>

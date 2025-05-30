@@ -136,7 +136,7 @@ class User
     try {
       $stmt = $db->prepare('
             UPDATE USER
-            SET name = ?, username = ?, email = ?, password_hash = ?, type = ?, , 
+            SET name = ?, username = ?, email = ?, password_hash = ?, type = ?,
                 profile_pic = ?, bio = ?, location = ?, timezone = ?, rating = ?
             WHERE id = ?
           ');
@@ -194,7 +194,7 @@ class User
 
   public static function deleteUser(PDO $db, int $userId) : bool
   {
-    $user = getUserById($db, $userId); // Ensure user exists
+    $user = User::getUserById($db, $userId);
     if (!$user) {
       return false;
     }
@@ -203,7 +203,7 @@ class User
   }
 
   public static function makeAdmin(PDO $db, int $userId) : bool{
-    $user = getUserById($db, $userId); // Ensure user exists
+    $user = User::getUserById($db, $userId);
     if (!$user) {
       return false;
     }

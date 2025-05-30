@@ -3,6 +3,7 @@
 declare(strict_types=1);
 session_start();
 header('Content-Type: application/json');
+require_once(__DIR__ . '/../functions/encode.php');
 
 /* ---------- 1.  Enforce POST and login ---------- */
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -61,11 +62,11 @@ try {
     }
 
     foreach ($orders as &$order) {
-        $order->buyerName = $order->buyerName !== null ? htmlspecialchars($order->buyerName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
-        $order->serviceDescription = $order->serviceDescription !== null ? htmlspecialchars($order->serviceDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
-        $order->languageName = $order->languageName !== null ? htmlspecialchars($order->languageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
-        $order->placedDate = $order->placedDate !== null ? htmlspecialchars($order->placedDate, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
-        $order->comment = $order->comment !== null ? htmlspecialchars($order->comment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->buyerName = $order->buyerName !== null ? encode($order->buyerName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->serviceDescription = $order->serviceDescription !== null ? encode($order->serviceDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->languageName = $order->languageName !== null ? encode($order->languageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->placedDate = $order->placedDate !== null ? encode($order->placedDate, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
+        $order->comment = $order->comment !== null ? encode($order->comment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : null;
     }
 
     echo json_encode(['success' => true, 'orders' => $orders]);

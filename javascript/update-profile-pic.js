@@ -40,10 +40,12 @@ document.getElementById('profile_picture').addEventListener('change', function (
 document.getElementById('deleteProfilePicBtn').addEventListener('click', function () {
   const uploadMessage = document.getElementById('uploadMessage');
   uploadMessage.textContent = ''; // clear old messages
+  const formData = new FormData();
+  formData.append('csrf_token', document.getElementById('csrf-token')?.value || '');
   fetch('../api/update-profile-picture.php', {
     method: 'POST',
     credentials: 'include', // include session cookie
-    body: JSON.stringify({csrf_token: document.getElementById('csrf-token')?.value || ''})
+    body: formData
   })
     .then(response => response.json())
     .then(data => {
@@ -56,7 +58,7 @@ document.getElementById('deleteProfilePicBtn').addEventListener('click', functio
         uploadMessage.textContent = 'Profile picture set to default!';
       } else {
         uploadMessage.style.color = 'red';
-        uploadMessage.textContent = 'Failed to delete image.';
+        uploadMessage.textContent = 'Failed to delete image.' + (data.message ? ': ' + data.message : '');
       }
     })
     .catch(error => {

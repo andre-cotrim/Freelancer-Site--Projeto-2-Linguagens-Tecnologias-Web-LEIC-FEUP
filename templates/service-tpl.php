@@ -7,6 +7,7 @@ require_once(__DIR__ . '/../classes/user-class.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../classes/language-class.php');
 require_once(__DIR__ . '/../classes/review-class.php');
+require_once(__DIR__ . '/../functions/encode.php');
 ?>
 
 <?php function drawServices(array $services, int $page = 1, int $limit = 14, int $totalPages = 1): void { ?>    
@@ -38,27 +39,27 @@ require_once(__DIR__ . '/../classes/review-class.php');
     <main class="service-page">
         <aside class="service-details">
             <p>Get your personalized <?=$service->categoryName?> for <strong>€<?= number_format($service->price, 2) ?></strong></p>
-            <p>🕒<?= htmlspecialchars(strval($service->minDeliveryTimeDays))?>-day delivery time</p>
+            <p>🕒<?= encode(strval($service->minDeliveryTimeDays))?>-day delivery time</p>
             <?php if($_SESSION['user_id'] !== $service->providerId): ?>
             <form action="transaction.php" method="POST">
-                <input type="hidden" name="service_id" value="<?= htmlspecialchars(strval($service->id)) ?>">
+                <input type="hidden" name="service_id" value="<?= encode(strval($service->id)) ?>">
                 <button type="submit" class="buy-btn">Buy Now</button> 
             </form>
             <?php endif; ?>
         </aside>
         <div class="service-layout">
             <section class="provider-info">
-                <h1><?= htmlspecialchars($service->description) ?></h1>
+                <h1><?= $service->description ? encode($service->description) : "not available" ?></h1>
                 <div class="provider-profile">
-                    <a href="../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($service->providerId))) ?>" class="profile-link">
-                        <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($provider->name) ?>'s profile picture" class="big-profile-pic">
+                    <a href="../pages/freelancerprofile.php?id=<?= encode(urlencode(strval($service->providerId))) ?>" class="profile-link">
+                        <img src="<?= $imagePath ?>" alt="<?= encode($provider->name) ?>'s profile picture" class="big-profile-pic">
                     </a>
                     <div class="profile-details">
-                        <h2><?= htmlspecialchars($provider->username) ?></h2>
+                        <h2><?= encode($provider->username) ?></h2>
                         <p><strong><?= renderStarRating($service->avgRating)?> (<?=$service->reviewCount?>)</strong></p>
-                        <em>📍<?= htmlspecialchars($provider->location) ?> 💬 <?= $languages?></em>
+                        <em>📍<?= encode($provider->location) ?> 💬 <?= $languages?></em>
                         <em><?= $service->servicesDone?> orders completed</em>
-                        <a href="messages.php?contact_id=<?= htmlspecialchars(urlencode(strval($provider->id))) ?>" class="button">Contact Me</a>
+                        <a href="messages.php?contact_id=<?= encode(urlencode(strval($provider->id))) ?>" class="button">Contact Me</a>
                     </div>
                 </div>
                 <div class="bio-info">
@@ -85,25 +86,25 @@ function drawEditableService(Service $service): void
 {
     $imagePath = getImagePath($service->imagePath);
 ?>
-    <article id="available-service-<?= htmlspecialchars(strval($service->id)) ?>">
+    <article id="available-service-<?= encode(strval($service->id)) ?>">
         <figure>
-            <a href="service.php?id=<?= htmlspecialchars(strval($service->id)) ?>">
-                <img src="<?= $imagePath ?>" alt="Image for <?= htmlspecialchars($service->description) ?>">
+            <a href="service.php?id=<?= encode(strval($service->id)) ?>">
+                <img src="<?= $imagePath ?>" alt="Image for <?= encode($service->description) ?>">
             </a>
-            <figcaption><?= htmlspecialchars($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
+            <figcaption><?= encode($service->description, ENT_QUOTES, 'UTF-8') ?></figcaption>
         </figure>
-        <p><strong>Price:</strong> <?= htmlspecialchars(strval($service->price), ENT_QUOTES, 'UTF-8') ?></p>
+        <p><strong>Price:</strong> <?= encode(strval($service->price), ENT_QUOTES, 'UTF-8') ?></p>
         <p><strong>Languages:</strong>
             <?php foreach ($service->languageNames as $language): ?>
-                <?= htmlspecialchars($language, ENT_QUOTES, 'UTF-8') ?>
+                <?= encode($language, ENT_QUOTES, 'UTF-8') ?>
             <?php endforeach; ?>
         </p>
         <div class="service-buttons">
             <form action="edit-service.php" method="get">
-                <input type="hidden" name="id" value="<?= htmlspecialchars(strval($service->id)) ?>">
+                <input type="hidden" name="id" value="<?= encode(strval($service->id)) ?>">
                 <button type="submit">Edit</button>
             </form>
-            <button class="delete-service-btn" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>">Delete</button>
+            <button class="delete-service-btn" data-service-id="<?= encode(strval($service->id)) ?>">Delete</button>
         </div>
     </article>
 <?php } ?>
@@ -169,38 +170,38 @@ function drawEditServiceForm(PDO $db, Service $service): void
             </div>
         </form>
 
-        <form id="editServiceForm" method="POST" data-service-id="<?= htmlspecialchars(strval($service->id)) ?>" class="service-form">
+        <form id="editServiceForm" method="POST" data-service-id="<?= encode(strval($service->id)) ?>" class="service-form">
             <label for="description">Description:</label><br>
-            <textarea id="description" name="description" maxlength="100" required><?= htmlspecialchars($service->description ?? '') ?></textarea><br><br>
+            <textarea id="description" name="description" maxlength="100" required><?= encode($service->description ?? '') ?></textarea><br><br>
 
             <label for="category">Category:</label><br>
             <select id="category" name="category" required>
                 <?php foreach ($categories as $cat): ?>
-                    <option value="<?= htmlspecialchars(strval($cat->id)) ?>" <?= ($service->category == $cat->id) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($cat->name) ?>
+                    <option value="<?= encode(strval($cat->id)) ?>" <?= ($service->category == $cat->id) ? 'selected' : '' ?>>
+                        <?= encode($cat->name) ?>
                     </option>
                 <?php endforeach; ?>
             </select><br><br>
 
             <label for="price">Price (EUR):</label><br>
             <input type="number" step="0.01" id="price" name="price" min="0.01"
-                value="<?= htmlspecialchars(strval($service->price) ?? '') ?>" required><br><br>
+                value="<?= encode(strval($service->price) ?? '') ?>" required><br><br>
 
             <label for="min_delivery_time_days">Minimum Delivery Time (days):</label><br>
             <input type="number" id="min_delivery_time_days" name="min_delivery_time_days" min="0"
-                value="<?= htmlspecialchars(strval($service->minDeliveryTimeDays) ?? '') ?>"><br><br>
+                value="<?= encode(strval($service->minDeliveryTimeDays) ?? '') ?>"><br><br>
 
             <label for="max_delivery_time_days">Maximum Delivery Time (days):</label><br>
             <input type="number" id="max_delivery_time_days" name="max_delivery_time_days" min="0"
-                value="<?= htmlspecialchars(strval($service->maxDeliveryTimeDays) ?? '') ?>"><br><br>
+                value="<?= encode(strval($service->maxDeliveryTimeDays) ?? '') ?>"><br><br>
 
             <label for="language_input">Languages:</label><br>
             <input type="text" id="language_input" placeholder="Type a language..."><br><br>
 
             <ul id="selected_languages_list">
                 <?php foreach ($service->languageIds as $i => $lang_id): ?>
-                    <li data-id="<?= htmlspecialchars(strval($lang_id)) ?>">
-                        <?= htmlspecialchars($service->languageNames[$i]) ?>
+                    <li data-id="<?= encode(strval($lang_id)) ?>">
+                        <?= encode($service->languageNames[$i]) ?>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -258,7 +259,7 @@ function drawNewServiceForm(PDO $db): void
             <label for="category">Category:</label><br>
             <select id="category" name="category" required>
                 <?php foreach ($categories as $cat): ?>
-                    <option value="<?= htmlspecialchars(strval($cat->id)) ?>"><?= htmlspecialchars($cat->name) ?></option>
+                    <option value="<?= encode(strval($cat->id)) ?>"><?= encode($cat->name) ?></option>
                 <?php endforeach; ?>
             </select><br><br>
 
@@ -297,18 +298,18 @@ function drawNewServiceForm(PDO $db): void
         ?>
             <article class="service-card">
               <a href="../../pages/service.php?id=<?= $s->id ?>" class="service-link">
-                <img src="<?= $serviceImage ?>" alt="Image for <?= htmlspecialchars($s->description) ?>" class="service-image">
+                <img src="<?= $serviceImage ?>" alt="Image for <?= encode($s->description) ?>" class="service-image">
               </a>
 
               <div class="profile-row">
-                <a href="../../pages/freelancerprofile.php?id=<?= htmlspecialchars(urlencode(strval($s->providerId))) ?>" class="user-profile">
-                  <img src="<?= $profileImage ?>" alt="Image for <?= htmlspecialchars($provider->bio) ?>" class="profile-pic">
-                  <p class="profile-name"><strong><?= htmlspecialchars($provider->name) ?></strong></p>
+                <a href="../../pages/freelancerprofile.php?id=<?= encode(urlencode(strval($s->providerId))) ?>" class="user-profile">
+                  <img src="<?= $profileImage ?>" alt="Image for <?= encode($provider->bio) ?>" class="profile-pic">
+                  <p class="profile-name"><strong><?= encode($provider->name) ?></strong></p>
                 </a>
               </div>
 
               <a href="../../pages/service.php?id=<?= $s->id ?>" class="service-link">
-                <p class="service-description"><?= htmlspecialchars($s->description) ?></p>
+                <p class="service-description"><?= encode($s->description) ?></p>
               </a>
 
               <p><?= renderStarRating($s->avgRating); number_format($s->avgRating, 1) ?> (<?= $s->reviewCount ?>)</p>
@@ -340,10 +341,10 @@ function drawNewServiceForm(PDO $db): void
             ?>
                 <article class="review-card <?= $isHidden ?>">
                   <div class="review-header">
-                    <img src="<?= $image ?>" alt="Image for <?= htmlspecialchars($reviewer->bio) ?>" class="profile-pic">
+                    <img src="<?= $image ?>" alt="Image for <?= encode($reviewer->bio) ?>" class="profile-pic">
                     <div>
-                      <p class="reviewer-name"><?= htmlspecialchars($reviewer->name) ?></p>
-                      <p class="reviewer-location"><?= htmlspecialchars($reviewer->location) ?></p>
+                      <p class="reviewer-name"><?= encode($reviewer->name) ?></p>
+                      <p class="reviewer-location"><?= encode($reviewer->location) ?></p>
                     </div>
                   </div>
 
@@ -351,7 +352,7 @@ function drawNewServiceForm(PDO $db): void
                     <span><?= renderStarRating($review->rating) ?></span>
                   </div>
 
-                  <p class="review-comment"><?= nl2br(htmlspecialchars($review->comment)) ?></p>
+                  <p class="review-comment"><?= nl2br(encode($review->comment)) ?></p>
 
                   <div class="review-footer">
                     <span class="review-date">· <?= date('F j, Y', strtotime($review->created_at)) ?></span>
@@ -400,9 +401,9 @@ function drawPagination(int $page, int $totalPages): void
     
     if (count($toShow) > 1) {
         $last = array_pop($toShow);
-        $result = 'Available in ' . htmlspecialchars(implode(', ', $toShow)) . ' and ' . htmlspecialchars($last);
+        $result = 'Available in ' . encode(implode(', ', $toShow)) . ' and ' . encode($last);
     } else {
-        $result = 'Available in ' . htmlspecialchars($toShow[0]);
+        $result = 'Available in ' . encode($toShow[0]);
     }
     
     if ($count > $maxToShow) {

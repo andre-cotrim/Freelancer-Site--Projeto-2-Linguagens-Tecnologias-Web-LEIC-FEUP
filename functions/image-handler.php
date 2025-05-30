@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+require_once(__DIR__ . '/../functions/encode.php');
 function storeUploadedImage(array $image): array
 {
     $uploadFolder = '../uploads/';
@@ -80,7 +81,7 @@ function getImagePath(?string $path): string
     if (!empty($path)) {
         $serverPath = __DIR__ . '/' . ltrim($path, '/');
         if (file_exists($serverPath)) {
-            $imagePath = htmlspecialchars($path);
+            $imagePath = encode($path);
         }
     }
     return $imagePath;

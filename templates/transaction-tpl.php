@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../database/db-connection.php');
 require_once(__DIR__ . '/../classes/service-class.php');
 require_once(__DIR__ . '/../classes/language-class.php');
+require_once(__DIR__ . '/../functions/encode.php');
 
 
 $db = getDatabase();
@@ -26,11 +27,11 @@ function drawTransactionForm(): void
     <main>
         <h2>Confirm Purchase</h2>
         <div>
-            <img src="<?= htmlspecialchars($imagePath) ?>" alt="Service Image" style="max-width:200px;">
-            <p><strong>Service:</strong> <?= htmlspecialchars($service->description) ?></p>
+            <img src="<?= encode($imagePath) ?>" alt="Service Image" style="max-width:200px;">
+            <p><strong>Service:</strong> <?= encode($service->description) ?></p>
         </div>
         <form id="transactionForm" onsubmit="return false;">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+            <input type="hidden" name="csrf_token" value="<?= encode($_SESSION['csrf_token']) ?>">
             <input type="hidden" name="service_id" value="<?= $service->id ?>">
             <input type="hidden" name="receiver_id" value="<?= $service->providerId ?>">
             <input type="hidden" id="selectedPaymentMethod" name="payment_method" value="">
@@ -39,7 +40,7 @@ function drawTransactionForm(): void
             <select id="service_language" name="service_language" required>
                 <?php foreach ($service->languageIds as $index => $langId): ?>
                     <option value="<?= (int)$langId ?>">
-                        <?= htmlspecialchars($service->languageNames[$index]) ?>
+                        <?= encode($service->languageNames[$index]) ?>
                     </option>
                 <?php endforeach; ?>
             </select><br><br>

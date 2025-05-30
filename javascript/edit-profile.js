@@ -48,7 +48,7 @@ document.getElementById('editpassword-form').addEventListener('submit', async fu
             }
     });
 
-    document.getElementById('editprofile-form').addEventListener('submit', async function (e) {
+document.getElementById('editprofile-form').addEventListener('submit', async function (e) {
     e.preventDefault(); 
 
     const form = e.target;

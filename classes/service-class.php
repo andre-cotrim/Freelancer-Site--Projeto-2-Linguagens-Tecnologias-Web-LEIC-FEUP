@@ -13,8 +13,8 @@ class Service
 {
     public int $id;
     public string $description;
-    public int $category;
-    public string $categoryName;
+    public ?int $category;
+    public ?string $categoryName;
     public float $price;
     public int $maxDeliveryTimeDays;
     public int $minDeliveryTimeDays;
@@ -30,8 +30,8 @@ class Service
     public function __construct(
         int $id,
         string $description,
-        int $category,
-        string $categoryName,
+        ?int $category,
+        ?string $categoryName,
         float $price,
         int $maxDeliveryTimeDays,
         int $minDeliveryTimeDays,

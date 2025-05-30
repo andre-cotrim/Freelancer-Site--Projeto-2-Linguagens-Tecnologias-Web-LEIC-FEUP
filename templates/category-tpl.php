@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../classes/category-class.php');
+require_once(__DIR__ . '/../functions/encode.php');
 ?>
 
 <?php function drawCategories(array $categories): void
@@ -17,9 +18,9 @@ require_once(__DIR__ . '/../classes/category-class.php');
     <?php foreach ($categories as $category): ?>
       <li>
         <form method="post" action="../../pages/index.php">
-          <input type="hidden" name="category_id" value="<?= htmlspecialchars((string)$category->id) ?>">
+          <input type="hidden" name="category_id" value="<?= encode((string)$category->id) ?>">
           <button type="submit" class="category-button">
-            <?= htmlspecialchars($category->name) ?>
+            <?= encode($category->name) ?>
           </button>
         </form>
       </li>
